@@ -7,7 +7,6 @@
 //   await ui.playDialogue('manager_back_to_work');
 
 import * as Phaser from 'phaser';
-import { GAME_WIDTH } from '../config.js';
 import { PALETTE } from '../data/palette.js';
 import { DialogueBox } from '../ui/DialogueBox.js';
 import { addText } from '../ui/text.js';
@@ -21,6 +20,12 @@ export class UIScene extends Phaser.Scene {
   create() {
     this.dialogueBox = new DialogueBox(this);
     this.createPrompt();
+
+    // Re-arrange when the screen size changes (e.g. a phone is rotated).
+    this.scale.on('resize', (gameSize) => {
+      this.dialogueBox.layout(gameSize.width);
+      this.prompt.x = gameSize.width / 2;
+    });
 
     // E / Space / Enter, a click or tap on the game, or the on-screen E button
     // all move the dialogue on.
@@ -40,16 +45,40 @@ export class UIScene extends Phaser.Scene {
       return Promise.resolve();
     }
     this.scene.bringToTop();   // always above the gameplay scene
-    return this.dialogueBox.play(entry);
+    // On touch screens the joystick and E button would cover the box, and a
+    // tap anywhere moves the text on, so they step aside while it's open.
+    touchControls.setDialogueOpen(true);
+    return this.dialogueBox.play(entry).then(() => touchControls.setDialogueOpen(false));
   }
 
   // Tutorial prompt: one short line at the top of the screen, e.g.
   // "WASD / Arrow keys to move." (brief section 9). It fades in and out.
   createPrompt() {
-    this.promptText = addText(this, GAME_WIDTH / 2, 7, '', { origin: [0.5, 0], colour: PALETTE.cream });
-    this.promptBacking = this.add.rectangle(GAME_WIDTH / 2, 4, 10, 14, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
-    this.promptBorder = this.add.rectangle(GAME_WIDTH / 2, 4, 10, 14).setOrigin(0.5, 0).setStrokeStyle(1, PALETTE.slate);
-    this.prompt = this.add.container(0, 0, [this.promptBacking, this.promptBorder, this.promptText]).setAlpha(0);
+    // Built around x = 0; the container is moved to the middle of the screen.
+    this.promptText = addText(this, 0, 7, '', { origin: [0.5, 0], colour: PALETTE.cream });
+    this.promptBacking = this.add.rectangle(0, 4, 10, 14, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
+    this.promptBorder = this.add.rectangle(0, 4, 10, 14).setOrigin(0.5, 0).setStrokeStyle(1, PALETTE.slate);
+    this.prompt = this.add.container(this.scale.width / 2, 0, [this.promptBacking, this.promptBorder, this.promptText]).setAlpha(0);
+  }
+
+  // A short message near the top of the screen that fades away, e.g.
+  // "Notebook updated". (Below the tutorial prompt, clear of the dialogue box
+  // and the corner buttons on phones.)
+  showToast(text) {
+    const x = this.scale.width / 2;
+    const label = addText(this, x, 24, text, { origin: [0.5, 0], colour: PALETTE.butter });
+    const backing = this.add.rectangle(x, 22, Math.ceil(label.width) + 8, 12, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
+    const toast = this.add.container(0, 0, [backing, label]).setAlpha(0);
+    this.scene.bringToTop();
+    this.tweens.chain({
+      targets: toast,
+      tweens: [
+        { alpha: 1, y: -2, duration: 250 },
+        { alpha: 1, duration: 1800 },
+        { alpha: 0, duration: 400 },
+      ],
+      onComplete: () => toast.destroy(),
+    });
   }
 
   showPrompt(text) {
@@ -70,6 +99,12 @@ export class UIScene extends Phaser.Scene {
   // True while something (e.g. dialogue) should stop the player moving.
   isBusy() {
     return this.dialogueBox.isOpen;
+  }
+
+  // True for a moment after a dialogue closes, so the key press that closed
+  // it doesn't also do something else (e.g. press a footage button).
+  justClosedDialogue(ms = 250) {
+    return performance.now() - (this.dialogueBox.closedAt ?? -Infinity) < ms;
   }
 
   // Closes everything; called when a gameplay scene ends.

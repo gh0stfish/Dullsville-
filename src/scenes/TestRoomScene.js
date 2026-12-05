@@ -3,8 +3,7 @@
 // debug menu open it. Milestone 5 turns this map into the real StoreScene.
 
 import * as Phaser from 'phaser';
-import { CAMERA_LERP, DEPTH, GAME_WIDTH } from '../config.js';
-import { PALETTE } from '../data/palette.js';
+import { CAMERA_LERP } from '../config.js';
 import { Player } from '../objects/Player.js';
 import { NPC } from '../objects/NPC.js';
 import { Controls } from '../systems/Controls.js';
@@ -12,8 +11,8 @@ import { InteractionSystem } from '../systems/InteractionSystem.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
+import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
-import { addText } from '../ui/text.js';
 
 export class TestRoomScene extends Phaser.Scene {
   constructor() {
@@ -31,6 +30,7 @@ export class TestRoomScene extends Phaser.Scene {
     this.controls = new Controls(this);
     // Until the pause menu exists (milestone 11), pause goes back to the menu.
     this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('notebook', () => openNotebook(this, this.controls));
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(room);
@@ -68,13 +68,8 @@ export class TestRoomScene extends Phaser.Scene {
   }
 
   showHints() {
-    const moveHint = touchControls.isTouchDevice ? 'Joystick to move, E to look' : 'WASD / Arrows to move, E to look';
-    const text = addText(this, GAME_WIDTH / 2, 6, moveHint, { origin: [0.5, 0], colour: PALETTE.cream });
-    // A dark strip behind the text keeps it readable over the light floor.
-    const backing = this.add.rectangle(GAME_WIDTH / 2, 4, Math.ceil(text.width) + 8, 13, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
-    this.hint = this.add.container(0, 0, [backing, text])
-      .setScrollFactor(0)    // stays put on screen while the camera moves
-      .setDepth(DEPTH.overlay);
+    this.ui = this.scene.get('UIScene');
+    this.ui.showPrompt(touchControls.isTouchDevice ? 'Joystick to move, E to look' : 'WASD / Arrows to move, E to look');
   }
 
   update(time) {
@@ -82,9 +77,9 @@ export class TestRoomScene extends Phaser.Scene {
     this.player.move(direction);
     this.interactions.update(time);
 
-    if (direction && this.hint && !this.hintFading) {
+    if (direction && !this.hintFading) {
       this.hintFading = true;
-      this.tweens.add({ targets: this.hint, alpha: 0, duration: 600, delay: 1500 });
+      this.time.delayedCall(1500, () => this.ui.hidePrompt());
     }
   }
 }

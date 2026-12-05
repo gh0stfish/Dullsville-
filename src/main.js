@@ -1,9 +1,10 @@
 // Entry point: creates the Phaser game with the brief's settings (section 4).
 
 import * as Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, DEBUG_ALLOWED } from './config.js';
+import { DEBUG_ALLOWED } from './config.js';
 import { DebugOverlay } from './systems/DebugOverlay.js';
 import { touchControls } from './systems/TouchControls.js';
+import { computeFit, fitGame, enableFullscreenOnFirstTap } from './systems/Screen.js';
 
 import { BootScene } from './scenes/BootScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
@@ -12,11 +13,18 @@ import { SettingsScene } from './scenes/SettingsScene.js';
 import { TestRoomScene } from './scenes/TestRoomScene.js';
 import { StoreScene } from './scenes/StoreScene.js';
 import { CCTVScene } from './scenes/CCTVScene.js';
+import { FootageScene } from './scenes/FootageScene.js';
+import { NotebookScene } from './scenes/NotebookScene.js';
 import { StreetScene } from './scenes/StreetScene.js';
 import { ApartmentScene } from './scenes/ApartmentScene.js';
 import { TitleRevealScene } from './scenes/TitleRevealScene.js';
 import { UIScene } from './scenes/UIScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
+
+function pickInitialSize() {
+  const { width, height, zoom } = computeFit();
+  return { width, height, zoom };
+}
 
 const config = {
   type: Phaser.WEBGL,
@@ -26,12 +34,10 @@ const config = {
   scale: {
     parent: 'game-container',
     fullscreenTarget: 'game-container',
-    width: GAME_WIDTH,
-    height: GAME_HEIGHT,
-    // NONE + MAX_ZOOM = scale up by the largest WHOLE number that fits the window,
-    // so every game pixel becomes an exact square of screen pixels.
+    // Size and zoom come from src/systems/Screen.js: the largest size that keeps
+    // every game pixel an exact square of real screen pixels.
+    ...pickInitialSize(),
     mode: Phaser.Scale.NONE,
-    zoom: Phaser.Scale.MAX_ZOOM,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   physics: {
@@ -41,22 +47,29 @@ const config = {
   // The first scene in the list starts automatically. The rest wait to be started.
   scene: [
     BootScene, PreloadScene, MainMenuScene, SettingsScene,
-    TestRoomScene, StoreScene, CCTVScene, StreetScene, ApartmentScene, TitleRevealScene,
+    TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TitleRevealScene,
     UIScene, PauseScene,
   ],
 };
 
 const game = new Phaser.Game(config);
 
-// Re-pick the whole-number zoom whenever the window size changes
-// (this also covers fullscreen, and turning a phone sideways).
-const refit = () => game.scale.setMaxZoom();
+// Re-fit whenever the window size changes (this also covers fullscreen,
+// and turning a phone sideways).
+const refit = () => fitGame(game);
 window.addEventListener('resize', refit);
 window.addEventListener('orientationchange', () => setTimeout(refit, 200));
 if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
 
 // On-screen joystick and buttons (only shown on touch screens).
 touchControls.init();
+enableFullscreenOnFirstTap(() => touchControls.isTouchDevice);
+
+// Install the service worker (sw.js), which makes browsers check for a newer
+// version of every file instead of using an old saved copy. See sw.js for why.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch((error) => console.warn('Service worker not installed:', error));
+}
 
 if (DEBUG_ALLOWED) new DebugOverlay(game);
 

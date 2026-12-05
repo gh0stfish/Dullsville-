@@ -7,7 +7,8 @@
 //
 // NPCs don't bump into walls: their paths are drawn around furniture in
 // Tiled. They DO watch out for the player: if he is standing in the way,
-// they wait until he moves (brief: "stop rather than walk through").
+// they stop, and if he stays put they step around him (brief: "stop or step
+// around the player rather than walking through them").
 
 import * as Phaser from 'phaser';
 
@@ -16,6 +17,8 @@ const FEET = { width: 10, height: 6, offsetX: 3, offsetY: 26 };
 const DEFAULT_SPEED = 36;                  // pixels per second (the player walks at 60)
 const LOOK_AHEAD = 14;                     // how far ahead an NPC checks for the player
 const BROWSE_PAUSE_MS = [1500, 3500];      // how long a browser looks at a shelf
+const WAIT_BEFORE_DETOUR_MS = 900;         // how long they wait before stepping around the player
+const DETOUR_SIDESTEP = 13;                // how far to the side they step to get past
 
 export class NPC extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y, sheetKey, { facing = 'down', speed = DEFAULT_SPEED } = {}) {
@@ -62,7 +65,8 @@ export class NPC extends Phaser.Physics.Arcade.Sprite {
   walkPath(points, { loop = false, pauseAt = [], speed = this.speed } = {}) {
     this.stopWalking();
     return new Promise((resolve) => {
-      this.route = { points, loop, pauseAt, speed, index: 0, waitMs: 0, resolve };
+      // detour: extra points to walk first, to get around the player.
+      this.route = { points, loop, pauseAt, speed, index: 0, waitMs: 0, blockedMs: 0, detour: [], resolve };
     });
   }
 
@@ -95,7 +99,8 @@ export class NPC extends Phaser.Physics.Arcade.Sprite {
     const route = this.route;
     if (route.waitMs > 0) { route.waitMs -= delta; return; }
 
-    const target = route.points[route.index];
+    const onDetour = route.detour.length > 0;
+    const target = onDetour ? route.detour[0] : route.points[route.index];
     const dx = target.x - this.x;
     const dy = target.y - this.y;
 
@@ -103,7 +108,8 @@ export class NPC extends Phaser.Physics.Arcade.Sprite {
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
       this.setPosition(target.x, target.y);
       this.halt();
-      this.arrive(route);
+      if (onDetour) route.detour.shift();
+      else this.arrive(route);
       return;
     }
 
@@ -112,8 +118,11 @@ export class NPC extends Phaser.Physics.Arcade.Sprite {
     if (this.isBlocked(direction)) {
       this.halt();
       this.faceDirection(direction);
+      route.blockedMs += delta;
+      if (route.blockedMs > WAIT_BEFORE_DETOUR_MS) this.planDetour(route, direction, target);
       return;
     }
+    route.blockedMs = 0;
     // Slow down on the last few pixels so he doesn't overshoot the point.
     const distance = Math.abs(direction === 'left' || direction === 'right' ? dx : dy);
     const speed = Math.min(route.speed, distance / Math.max(delta / 1000, 0.001));
@@ -139,6 +148,27 @@ export class NPC extends Phaser.Physics.Arcade.Sprite {
         this.route = null;
         route.resolve();
       }
+    }
+  }
+
+  // Steps to the side, walks past the player, and steps back onto the path.
+  planDetour(route, direction, target) {
+    route.blockedMs = 0;
+    const other = this.blocker;
+    const horizontal = direction === 'left' || direction === 'right';
+    const forward = direction === 'right' || direction === 'down' ? 1 : -1;
+    if (horizontal) {
+      // Go round on whichever side (above/below) is further from him.
+      const side = other.y > this.y ? -1 : 1;
+      const sideY = this.y + side * DETOUR_SIDESTEP;
+      // Get past him, but don't overshoot the point we were heading for.
+      const pastX = forward > 0 ? Math.min(other.x + 14, target.x) : Math.max(other.x - 14, target.x);
+      route.detour = [{ x: this.x, y: sideY }, { x: pastX, y: sideY }, { x: pastX, y: this.y }];
+    } else {
+      const side = other.x > this.x ? -1 : 1;
+      const sideX = this.x + side * DETOUR_SIDESTEP;
+      const pastY = forward > 0 ? Math.min(other.y + 10, target.y) : Math.max(other.y - 10, target.y);
+      route.detour = [{ x: sideX, y: this.y }, { x: sideX, y: pastY }, { x: this.x, y: pastY }];
     }
   }
 

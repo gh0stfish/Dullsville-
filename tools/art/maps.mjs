@@ -163,6 +163,13 @@ export function makeStoreMap() {
   path('browse_aisles', [[7 * T + 8, LANE_AISLE_1], [12 * T, LANE_AISLE_1], [18 * T, LANE_AISLE_1], [23 * T + 4, LANE_AISLE_1],
     [23 * T + 4, LANE_AISLE_2], [16 * T, LANE_AISLE_2], [11 * T, LANE_AISLE_2], [7 * T + 8, LANE_AISLE_2]], { loop: true, pauseAt: [1, 2, 5, 6] });
   path('browse_fridges', [[12 * T + 4, 4 * T + 8], [16 * T, 4 * T + 8], [20 * T, 4 * T + 8]], { loop: true, pauseAt: [1, 2] });
+  // The mysterious man (milestone 6): in, a slow loop of the store, the
+  // cereal shelf in aisle 2 (where he swaps a box), then back out.
+  const SWAP_X = 10 * T + 9;          // where he stands to reach the swapped box
+  path('stranger_loop', [[DOOR_X, H * T - 2], [DOOR_X, LANE_AISLE_3], [7 * T + 8, LANE_AISLE_3], [7 * T + 8, LANE_AISLE_1],
+    [14 * T, LANE_AISLE_1], [19 * T, LANE_AISLE_1], [23 * T + 4, LANE_AISLE_1], [23 * T + 4, LANE_AISLE_2], [SWAP_X, LANE_AISLE_2]], { pauseAt: [5] });
+  path('stranger_exit', [[SWAP_X, LANE_AISLE_2], [7 * T + 8, LANE_AISLE_2], [7 * T + 8, LANE_AISLE_3], [DOOR_X, LANE_AISLE_3], [DOOR_X, H * T - 2]]);
+
   // The manager: out of the back room to the counter, then to where he keeps an eye on things.
   path('manager_to_counter', [[3 * T - 1, 3 * T + 10], [3 * T - 1, 7 * T + 12]]);
   path('manager_to_post', [[3 * T - 1, 7 * T + 12], [6 * T + 4, 7 * T + 12], [6 * T + 4, 4 * T + 12]]);
@@ -173,11 +180,14 @@ export function makeStoreMap() {
   const spawnPoints = [
     point('player_start', 3 * T, 9 * T + 12),                       // behind the counter
     point('manager_start', 3 * T - 1, 3 * T + 10),                  // just out of the staff door
+    point('from_backroom', 3 * T - 1, 3 * T + 12),                  // coming back out of the back room
     point('customer_browse_1', 12 * T, LANE_AISLE_1),
     point('customer_browse_2', 16 * T, 4 * T + 8),
     point('mess_1', 9 * T + 8, 140),
     point('mess_2', 12 * T + 12, 132),
     point('mess_3', 18 * T + 10, 148),
+    // The box the mysterious man swaps: left edge, and the shelf board it stands on.
+    point('swap_box', SWAP_X - 3, 132),
     // Only used by the test room, to try out talking to someone.
     point('test_manager', 6 * T + 8, 6 * T + 4),
   ];

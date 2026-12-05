@@ -13,17 +13,27 @@ export const CHARACTER_SHEETS = [
   'civ_elderly',
   'civ_delivery',
   'civ_pedestrian',
+  'civ_night_scarf',
+  'civ_night_music',
+  'civ_night_bags',
+  'civ_night_reader',
+  'civ_jogger',
 ];
 
 // Tiled maps: key -> file.
 export const MAPS = {
   store: 'assets/maps/store.json',
+  backroom: 'assets/maps/backroom.json',
+  street: 'assets/maps/street.json',
+  apartment: 'assets/maps/apartment.json',
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.
 // BootScene loads it first so PreloadScene knows which prop images to load.
 export const PROPS_MANIFEST = 'assets/props/props.json';
 export const propTextureKey = (name) => `prop_${name}`;
+// The lit-up parts of a prop (windows, signs, lamps), drawn above the night darkness.
+export const propGlowKey = (name) => `prop_${name}_glow`;
 
 // Dialogue portraits (48x48): assets/portraits/<key>.png. The key is what
 // dialogue.json uses in "portrait", e.g. "manager_neutral".
@@ -38,3 +48,4 @@ export const UI_IMAGES = ['prompt_e', 'next_arrow'];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';
 export const OBJECTIVES_FILE = 'src/data/objectives.json';
+export const NOTEBOOK_FILE = 'src/data/notebook.json';

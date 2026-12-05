@@ -7,6 +7,7 @@ export const SPEAKERS = {
   protagonist: { name: '{protagonistName}', colour: PALETTE.butter },
   manager: { name: '{managerName}', colour: PALETTE.amber },
   customer: { name: 'Customer', colour: PALETTE.mint },
+  passerby: { name: 'Passer-by', colour: PALETTE.silver },
   // The mysterious man never gets a name (brief section 2).
   stranger: { name: '{strangerLabel}', colour: PALETTE.grey },
 };

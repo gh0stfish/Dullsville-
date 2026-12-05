@@ -66,9 +66,103 @@
     "lines": ["My shift isn't over yet."]
   },
 
+  "thought_backroom_enter": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Quiet back here. Just the hum of the monitors.", "Let's see what you were up to."]
+  },
+  "examine_monitors_idle": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Four angles of nothing much. As usual."]
+  },
+  "examine_monitors_done": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I've seen enough."]
+  },
+  "footage_help": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Find the moment he does it. Pause, and mark it.", "(Space: play/pause. Left/Right: rewind/fast-forward. C: switch camera. M: mark.)"]
+  },
+  "footage_help_touch": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Find the moment he does it. Pause, and mark it.", "(Tap the buttons below. Tap or drag the line above them to jump around.)"]
+  },
+  "footage_mark_wrong": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["No... something else. Keep watching."]
+  },
+  "footage_mark_wrong_angle": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Something's happening there... but I can't see it from this camera."]
+  },
+  "footage_hint_1": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["He spent a while in aisle two. Start there."]
+  },
+  "footage_hint_2": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Camera two. Near the end. Watch his hands."]
+  },
+  "thought_box_swap": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_shocked",
+    "lines": ["There. Out of the coat, onto the shelf. The real one goes in his pocket.", "A box swap... I haven't seen that trick in years."]
+  },
+  "thought_taking_box": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["I'm not a detective anymore.", "...So why am I taking it home?"]
+  },
+  "thought_box_in_hand": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Lighter than it should be."]
+  },
+  "examine_backroom_stock": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Stock. Mostly crisps. Someone ordered forty boxes of the lime ones."]
+  },
+  "examine_notice_board": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The staff rota. My name's on every Tuesday until the end of time."]
+  },
+  "examine_backroom_calendar": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Tuesday's circled. Every Tuesday's circled."]
+  },
+  "examine_lockers": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My locker. A spare shirt and a paperback I'll never finish."]
+  },
+  "examine_filing_cabinet": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Invoices. Years of them. Nobody's opened the bottom drawer since I started."]
+  },
+  "examine_safe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["The safe. Only {managerName} knows the code. He thinks."]
+  },
+  "examine_mop": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The mop. We've been through a lot together."]
+  },
+  "manager_end_shift": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": [
+      "Alright, that's your shift. Go home, get some sleep.",
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "...Night." }
+    ]
+  },
   "stranger_ignore": {
     "speaker": "stranger",
-    "lines": ["..."]
+    "lines": [
+      "...",
+      { "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking", "text": "Cap pulled low. A heavy coat, in this weather." }
+    ]
+  },
+  "thought_bought_nothing": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["He didn't buy anything. Who walks a full loop and buys nothing?"]
+  },
+  "examine_swapped_box": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["This box is a shade darker than the rest. And the label's crooked.", "It wasn't like that when I faced these shelves."]
   },
 
   "examine_register": {
@@ -114,5 +208,272 @@
   "examine_wet_floor": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
     "lines": ["The floor's been dry for three days. The sign stays anyway."]
+  },
+
+  "thought_street_enter": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Dark already.",
+      "Home's at the end of the street. Bed. Sleep. Forget about cereal."
+    ]
+  },
+
+  "street_store_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My shift's over. I'm not going back in there."]
+  },
+
+  "street_alley": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Nothing down there I want to find tonight."]
+  },
+
+  "street_laundry_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Closed. Even the laundromat gets to go home."]
+  },
+
+  "street_door_generic": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Not my building."]
+  },
+
+  "street_townhouse_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Not my building. Somebody left the porch light on for someone."]
+  },
+
+  "street_office_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Locked. One light still on upstairs.",
+      "Somebody's working late. Poor soul."
+    ]
+  },
+
+  "street_cafe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Shutters down. Decent coffee. Terrible chairs."]
+  },
+
+  "street_kiosk_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I already have a box of cereal. Apparently."]
+  },
+
+  "street_missing_cat": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "\"MISSING: Biscuit. Grey. Answers to her name.\"",
+      "Somebody out there is still looking. Good."
+    ]
+  },
+
+  "street_bench": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["If I sit down now, I won't get up again."]
+  },
+
+  "street_bus_stop": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Last bus left an hour ago. Of course it did."]
+  },
+
+  "street_newspaper": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Yesterday's paper. \"Council debates new bench.\"",
+      "Nothing ever happens here. That's the point."
+    ]
+  },
+
+  "thought_glance_1": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["..."]
+  },
+
+  "thought_glance_2": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Someone's back there.",
+      "Coat. Cap. Standing still. Watching?"
+    ]
+  },
+
+  "thought_glance_3": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "...Long day. I'm seeing things.",
+      "Just get home."
+    ]
+  },
+
+  "passerby_evening": {
+    "speaker": "passerby",
+    "lines": ["Evening."]
+  },
+
+  "passerby_busy": {
+    "speaker": "passerby",
+    "lines": ["Sorry, can't stop. Late for the late shift."]
+  },
+
+  "passerby_cold": {
+    "speaker": "passerby",
+    "lines": ["Cold one tonight, huh?"]
+  },
+
+  "passerby_headphones": {
+    "speaker": "passerby",
+    "lines": [
+      "Hm? Oh. Night.",
+      { "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral", "text": "Back to the music. Fair enough." }
+    ]
+  },
+
+  "passerby_delivery": {
+    "speaker": "passerby",
+    "lines": ["Number 40? No? Wrong street. Again."]
+  },
+
+  "passerby_jogger": {
+    "speaker": "passerby",
+    "lines": ["(puff) ...Evening! (puff)"]
+  },
+
+  "thought_home_arrive": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Home.",
+      "There. Now it's just a box of cereal on a kitchen table."
+    ]
+  },
+
+  "thought_box_m9": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Lighter than it should be. Something slides around inside when I tilt it."]
+  },
+
+  "apt_sink": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["One plate. One bowl. One spoon. Washed and put away."]
+  },
+
+  "apt_stove": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I should cook more. I say that every night."]
+  },
+
+  "apt_clipping": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "An old clipping, held on by a magnet.",
+      "\"CONVICTION OVERTURNED. QUESTIONS FOR CITY DETECTIVES.\"",
+      "I don't know why I keep it where I see it every morning."
+    ]
+  },
+
+  "apt_bathroom": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Bathroom. Nothing to investigate in there."]
+  },
+
+  "apt_table": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Two chairs. I only ever use the one."]
+  },
+
+  "apt_window": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The city never quite goes dark."]
+  },
+
+  "apt_tv": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Nothing on. There's never anything on."]
+  },
+
+  "apt_trainee_photo": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Me and the kid. First case together.",
+      "The sun caught the lens right over that face. Never did get a better one."
+    ]
+  },
+
+  "apt_crossword": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Yesterday's crossword. Seven across: \"Gone, but not forgotten.\"",
+      "I left that one blank."
+    ]
+  },
+
+  "apt_sofa": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I've fallen asleep on there in my clothes more nights than I'd admit."]
+  },
+
+  "apt_coat": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My good coat. I haven't had anywhere good to wear it."]
+  },
+
+  "apt_badge": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Keys. Wallet. Badge.",
+      "It doesn't open any doors now. I carry it anyway."
+    ]
+  },
+
+  "apt_front_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I'm not going back out there tonight."]
+  },
+
+  "apt_bed": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Soon.",
+      "...After I look at that box."
+    ]
+  },
+
+  "apt_frame": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Face down.",
+      "...I keep meaning to put it away."
+    ]
+  },
+
+  "apt_print": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "It came with the flat. I never took it down.",
+      "Never put anything up, either."
+    ]
+  },
+
+  "apt_wardrobe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Shirts. All the same shade of grey."]
+  },
+
+  "apt_case_file": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "The file. Taped shut. CLOSED, in my own handwriting.",
+      "Not tonight."
+    ]
+  },
+
+  "apt_award": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "A drawer of things I don't use.",
+      "\"Detective of the Year.\" It lives in here now."
+    ]
   }
 }

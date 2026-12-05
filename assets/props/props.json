@@ -4,188 +4,751 @@
   "width": 48,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_breakfast",
   "width": 48,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_snacks",
   "width": 48,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_cans",
   "width": 48,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_household",
   "width": 48,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_end",
   "width": 16,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "fridge",
   "width": 32,
   "height": 44,
   "base": 10,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "counter",
   "width": 64,
   "height": 36,
   "base": 16,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "freezer",
   "width": 32,
   "height": 22,
   "base": 14,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "magazine_rack",
   "width": 32,
   "height": 30,
   "base": 10,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "coffee_station",
   "width": 32,
   "height": 30,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "plant",
   "width": 14,
   "height": 24,
   "base": 6,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "trash_bin",
   "width": 12,
   "height": 16,
   "base": 6,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "wet_floor_sign",
   "width": 10,
   "height": 16,
   "base": 0,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "boxes_stack",
   "width": 18,
   "height": 22,
   "base": 10,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "basket_stack",
   "width": 14,
   "height": 12,
   "base": 8,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "staff_door",
   "width": 22,
   "height": 32,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "window",
   "width": 48,
   "height": 26,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "poster_sale",
   "width": 14,
   "height": 18,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "poster_lottery",
   "width": 14,
   "height": 18,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "clock",
   "width": 10,
   "height": 10,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "cctv_camera",
   "width": 12,
   "height": 10,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "price_board",
   "width": 30,
   "height": 14,
   "base": 0,
-  "wall": true
+  "wall": true,
+  "glow": false
  },
  {
   "name": "shelf_end_1",
   "width": 16,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_end_2",
   "width": 16,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
  },
  {
   "name": "shelf_end_3",
   "width": 16,
   "height": 32,
   "base": 12,
-  "wall": false
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "cereal_swapped",
+  "width": 7,
+  "height": 7,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "box_in_hand_new",
+  "width": 4,
+  "height": 6,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "box_in_hand_old",
+  "width": 4,
+  "height": 6,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "cctv_desk",
+  "width": 64,
+  "height": 40,
+  "base": 14,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "office_chair",
+  "width": 14,
+  "height": 18,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "metal_rack",
+  "width": 32,
+  "height": 42,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "lockers",
+  "width": 32,
+  "height": 38,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "filing_cabinet",
+  "width": 16,
+  "height": 28,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "mop_bucket",
+  "width": 14,
+  "height": 22,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "safe",
+  "width": 16,
+  "height": 18,
+  "base": 8,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "notice_board",
+  "width": 30,
+  "height": 20,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "wall_calendar",
+  "width": 12,
+  "height": 14,
+  "base": 0,
+  "wall": true,
+  "glow": false
  },
  {
   "name": "shelf_mess",
   "width": 18,
   "height": 7,
   "base": 0,
-  "wall": false
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bld_end_left",
+  "width": 32,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_store",
+  "width": 144,
+  "height": 80,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "alley",
+  "width": 32,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_laundry",
+  "width": 112,
+  "height": 72,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_brick_a",
+  "width": 112,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_townhouse",
+  "width": 48,
+  "height": 88,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_office",
+  "width": 128,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_cafe",
+  "width": 112,
+  "height": 64,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_brick_b",
+  "width": 112,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_kiosk",
+  "width": 96,
+  "height": 72,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_townhouse_b",
+  "width": 48,
+  "height": 88,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_home",
+  "width": 176,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "bld_end_right",
+  "width": 64,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "streetlight",
+  "width": 22,
+  "height": 64,
+  "base": 3,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "bench",
+  "width": 32,
+  "height": 18,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "street_bin",
+  "width": 12,
+  "height": 18,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bus_shelter",
+  "width": 56,
+  "height": 44,
+  "base": 5,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "bus_sign",
+  "width": 11,
+  "height": 40,
+  "base": 2,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "hydrant",
+  "width": 10,
+  "height": 14,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "newspaper_box",
+  "width": 14,
+  "height": 18,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "street_tree",
+  "width": 32,
+  "height": 58,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "dumpster",
+  "width": 36,
+  "height": 24,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "a_board",
+  "width": 12,
+  "height": 16,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "planter",
+  "width": 28,
+  "height": 16,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "car_blue",
+  "width": 48,
+  "height": 20,
+  "base": 0,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "car_red",
+  "width": 48,
+  "height": 20,
+  "base": 0,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "car_cream",
+  "width": 48,
+  "height": 20,
+  "base": 0,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "apt_window",
+  "width": 40,
+  "height": 32,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "radiator",
+  "width": 28,
+  "height": 12,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "kitchen_counter",
+  "width": 52,
+  "height": 28,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "wall_cupboards",
+  "width": 52,
+  "height": 14,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "stove",
+  "width": 18,
+  "height": 28,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "apt_fridge",
+  "width": 20,
+  "height": 40,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bathroom_door",
+  "width": 20,
+  "height": 34,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "dining_table",
+  "width": 34,
+  "height": 22,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "chair_left",
+  "width": 12,
+  "height": 20,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "chair_right",
+  "width": 12,
+  "height": 20,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "cereal_on_table",
+  "width": 8,
+  "height": 11,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "tv_unit",
+  "width": 44,
+  "height": 30,
+  "base": 9,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "bookshelf",
+  "width": 32,
+  "height": 40,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "sofa_back",
+  "width": 52,
+  "height": 24,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "coffee_table",
+  "width": 30,
+  "height": 14,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "rug",
+  "width": 64,
+  "height": 34,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "floor_lamp",
+  "width": 12,
+  "height": 40,
+  "base": 3,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "coat_rack",
+  "width": 14,
+  "height": 36,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "hall_table",
+  "width": 22,
+  "height": 18,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bed",
+  "width": 38,
+  "height": 46,
+  "base": 34,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "nightstand",
+  "width": 16,
+  "height": 24,
+  "base": 8,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "desk",
+  "width": 34,
+  "height": 24,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "wardrobe",
+  "width": 30,
+  "height": 44,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "shoe_mat",
+  "width": 32,
+  "height": 10,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "framed_print",
+  "width": 22,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "rug_small",
+  "width": 40,
+  "height": 22,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "book_stack",
+  "width": 14,
+  "height": 12,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "laundry_basket",
+  "width": 16,
+  "height": 14,
+  "base": 6,
+  "wall": false,
+  "glow": false
  }
 ]
