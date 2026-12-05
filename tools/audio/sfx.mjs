@@ -466,6 +466,110 @@ function trainDoor() {
   return finish(mono(out, { room: 0.25 }), 0.7);
 }
 
+
+// ---------------------------------------------------------------------------
+// Chapter 1, sequence 2: the motel
+// ---------------------------------------------------------------------------
+
+// Three knuckle knocks on a hollow motel door.
+function knock() {
+  const s = new Stereo(seconds(1.6));
+  [0, 0.22, 0.44].forEach((t, i) => {
+    const n = seconds(0.18);
+    const body = osc('sine', (tt) => 120 * (1 + 0.6 * Math.exp(-tt / 0.01)), n);
+    multiply(body, decayEnv(n, 0.04, 0.001));
+    const rap = burst(0.06, { band: 1400, q: 1.2, decay: 0.01, seed: 130 + i });
+    s.add(mixMono([body, 1], [rap, 0.5]), seconds(t), 0.9 - i * 0.05, -0.1);
+  });
+  s.addStereo(reverb(s, { room: 0.4, damp: 0.6 }), 0.2);
+  return finish(s, 0.75);
+}
+
+// A big breaker switch: a stiff lever, then a heavy clunk.
+function breaker() {
+  const n = seconds(0.5);
+  const out = new Float32Array(n);
+  addInto(out, burst(0.05, { band: 2200, q: 1.5, decay: 0.008, seed: 141 }), 0, 0.6);
+  const clunk = osc('sine', (t) => 90 * (1 + Math.exp(-t / 0.008)), seconds(0.2));
+  multiply(clunk, decayEnv(clunk.length, 0.05, 0.001));
+  addInto(out, clunk, seconds(0.04), 1);
+  addInto(out, burst(0.1, { band: 700, q: 1, decay: 0.03, seed: 142 }), seconds(0.04), 0.7);
+  return finish(mono(out, { room: 0.3 }), 0.75);
+}
+
+// A short circuit: a crackling zap that dies away.
+function spark() {
+  const n = seconds(0.6);
+  const out = crinkle(0.6, { density: 900, band: 4500, seed: 151, envelope: (m) => decayEnv(m, 0.12, 0.001) });
+  const zap = osc('saw', (t) => 180 + 60 * Math.sin(t * 300), n);
+  bandpass(zap, 2400, 1);
+  multiply(zap, decayEnv(n, 0.08, 0.001));
+  addInto(out, zap, 0, 0.5);
+  return finish(mono(out, { room: 0.2 }), 0.7);
+}
+
+// The receptionist's phone game: tinny little battle bleeps...
+function phoneBleeps() {
+  const s = new Stereo(seconds(1.4));
+  const notes = [880, 1320, 990, 1480, 660, 1760, 1175, 1568];
+  notes.forEach((f, i) => {
+    const b = osc('square', f, seconds(0.05));
+    multiply(b, decayEnv(b.length, 0.03, 0.001));
+    s.add(highpass(b, 900), seconds(i * 0.15 + (i % 3) * 0.02), 0.25, 0.2);
+  });
+  return finish(s, 0.4);
+}
+// ...and losing: a sad descending wah-wah.
+function phoneLose() {
+  const s = new Stereo(seconds(1.6));
+  [660, 620, 580, 440].forEach((f, i) => {
+    const len = i === 3 ? 0.6 : 0.22;
+    const b = osc('square', (t) => f * (1 - (i === 3 ? 0.08 * t : 0)), seconds(len));
+    multiply(b, adsr(b.length, { a: 0.01, d: 0.05, s: 0.7, r: 0.05 }));
+    s.add(highpass(b, 700), seconds(i * 0.26), 0.25, 0.2);
+  });
+  return finish(s, 0.4);
+}
+
+// A key ring handed over: small metal jingles.
+function keyJingle() {
+  const s = new Stereo(seconds(1.0));
+  const rng = makeRng(161);
+  for (let k = 0; k < 9; k++) {
+    s.add(I.bell(rng.pick(['C7', 'E7', 'G7', 'A7', 'D7']), { decay: 0.06, velocity: rng.range(0.15, 0.4) }), seconds(rng.range(0, 0.35)), 0.4, rng.range(-0.3, 0.3));
+  }
+  s.add(burst(0.06, { band: 1600, q: 1, decay: 0.02, seed: 162 }), seconds(0.4), 0.4);   // set down on the counter
+  return finish(s, 0.5);
+}
+
+// Fast typing on an old keyboard.
+function typing() {
+  const n = seconds(1.3);
+  const out = new Float32Array(n);
+  const rng = makeRng(171);
+  let t = 0.02;
+  while (t < 1.2) {
+    addInto(out, burst(0.03, { band: rng.range(1800, 3000), q: 2, decay: 0.005, seed: Math.round(t * 1000) }), seconds(t), rng.range(0.5, 1));
+    t += rng.range(0.06, 0.13);
+  }
+  return finish(mono(out, { room: 0.15 }), 0.55);
+}
+
+// A screwdriver turning a terminal screw: squeaky little ratchets.
+function screwdriver() {
+  const n = seconds(1.2);
+  const out = new Float32Array(n);
+  for (let k = 0; k < 6; k++) {
+    const m = seconds(0.12);
+    const squeak = osc('saw', (t) => 1500 + 900 * t / 0.12, m);
+    bandpass(squeak, 2500, 3);
+    multiply(squeak, adsr(m, { a: 0.02, d: 0.04, s: 0.5, r: 0.03 }));
+    addInto(out, squeak, seconds(k * 0.18), 0.4);
+    addInto(out, burst(0.02, { band: 3500, q: 2, decay: 0.004, seed: 180 + k }), seconds(k * 0.18 + 0.12), 0.5);
+  }
+  return finish(mono(out, { room: 0.15 }), 0.55);
+}
+
 export const SFX = {
   ui_move: () => blip(880, 'triangle', 0.04),
   ui_select: () => chime(['C6', 'G6'], { gap: 0.06, decay: 0.25, room: 0.2 }),
@@ -511,6 +615,15 @@ export const SFX = {
   pa_chime: paChime,
   train_brake: trainBrake,
   train_door: trainDoor,
+  // Chapter 1: the motel
+  knock,
+  breaker,
+  spark,
+  phone_bleeps: phoneBleeps,
+  phone_lose: phoneLose,
+  key_jingle: keyJingle,
+  typing,
+  screwdriver,
 };
 
 // ---------------------------------------------------------------------------
@@ -665,9 +778,62 @@ function trainAmbience() {
   return crossfadeLoop(s, loop).normalize(0.5);
 }
 
+
+// Dullsville in the morning: birds, a breeze in the trees, the odd car far off.
+function townAmbience() {
+  const len = 30;
+  const loop = seconds(len);
+  const n = loop + seconds(3);
+  const s = new Stereo(n);
+  s.add(filter(pinkNoise(n, makeRng(201)), 'bandpass', (t) => 600 + 350 * Math.sin(t * 0.21), { q: 0.6 }), 0, 0.07, -0.2);
+  s.add(lowpass(brownNoise(n, makeRng(202)), 220), 0, 0.2, 0.2);
+  const rng = makeRng(203);
+  // Birdsong: little chirps and trills from different trees.
+  for (let k = 0; k < 26; k++) {
+    const at = rng.range(0, len - 1);
+    const base = rng.range(2600, 4200);
+    const notes = rng.int(2, 6);
+    const pan = rng.range(-0.9, 0.9);
+    for (let j = 0; j < notes; j++) {
+      const m = seconds(rng.range(0.04, 0.09));
+      const up = rng.next() < 0.5;
+      const chirp = osc('sine', (t) => base * (up ? 1 + 4 * t : 1.2 - 3 * t), m);
+      multiply(chirp, adsr(m, { a: 0.01, d: 0.02, s: 0.6, r: 0.02 }));
+      s.add(chirp, seconds(at + j * 0.11), rng.range(0.02, 0.05), pan);
+    }
+  }
+  // A car on the main road, far away.
+  for (const at of [6, 19]) {
+    const car = lowpass(pinkNoise(seconds(5), makeRng(210 + at)), 600);
+    multiply(car, adsr(car.length, { a: 2.2, d: 0.2, s: 0.8, r: 2.2, gate: 2.6, curve: 1 }));
+    s.add(car, seconds(at), 0.12, at > 10 ? 0.6 : -0.6);
+  }
+  s.addStereo(reverb(s, { room: 0.7, damp: 0.5 }), 0.2);
+  return crossfadeLoop(s, loop).normalize(0.45);
+}
+
+// The motel office: a buzzing strip light, the vending machine humming, the
+// road outside.
+function motelAmbience() {
+  const len = 20;
+  const loop = seconds(len);
+  const n = loop + seconds(3);
+  const s = new Stereo(n);
+  s.add(mixMono([osc('sine', 50, n), 0.5], [osc('sine', 100, n), 0.3], [osc('sine', 150, n), 0.1]), 0, 0.1, 0.5);
+  s.add(bandpass(osc('saw', 120, n), 3200, 2), 0, 0.012, -0.3);
+  s.add(lowpass(brownNoise(n, makeRng(221)), 300), 0, 0.3, -0.4);
+  const car = lowpass(pinkNoise(seconds(5), makeRng(222)), 500);
+  multiply(car, adsr(car.length, { a: 2.2, d: 0.2, s: 0.8, r: 2.2, gate: 2.6, curve: 1 }));
+  s.add(car, seconds(9), 0.2, -0.7);
+  s.addStereo(reverb(s, { room: 0.3, damp: 0.7 }), 0.12);
+  return crossfadeLoop(s, loop).normalize(0.45);
+}
+
 export const AMBIENCE = {
   amb_store: storeAmbience,
   amb_street: streetAmbience,
   amb_apartment: apartmentAmbience,
   amb_train: trainAmbience,
+  amb_town: townAmbience,
+  amb_motel: motelAmbience,
 };

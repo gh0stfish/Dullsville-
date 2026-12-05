@@ -26,6 +26,7 @@ import { T } from './tiles.mjs';
 import { MapBuilder } from './mapBuilder.mjs';
 import { PROPS } from './props.mjs';
 import { makeRandom } from './random.mjs';
+import { MOTEL_OFFICE_DOOR } from './motel.mjs';
 
 export const TOWN = { W: 128, H: 96 };
 
@@ -133,6 +134,8 @@ export function makeTownMap() {
   for (let i = 0; i < 3; i++) set(MAIN_X + i, STATION_ROAD, 'town_road', 'road');
   // Parking in front of the motel.
   area(67, 82, 10, 3, (x) => (x % 2 ? 'town_road' : 'town_parking'), 'road');
+  // ...and on along to the motel office (chapter 1).
+  area(77, 82, 5, 3, (x) => (x % 2 ? 'town_road' : 'town_parking'), 'road');
 
   // The river last, so it runs under the roads (except on the bridges).
   area(0, RIVER.top, W, 1, 'town_bank_n', 'water');
@@ -250,6 +253,8 @@ export function makeTownMap() {
   for (const dx of [6, 28, 50]) put('town_gas_pump', 52 * T + dx, ROUTE_FRONT - 2, { keepClear: false });
   const motel = put('town_motel', 68 * T - 4, 82 * T);
   put('town_motel_sign', 76 * T + 4, ROUTE_FRONT);
+  // The motel office, just past the rooms (chapter 1, sequence 2).
+  const office = put('town_motel_office', 78 * T + 2, 82 * T);
   row(ROUTE_FRONT, [
     ['town_house_4', 26 * T], ['town_house_6', 30 * T + 4], ['town_house_2', 34 * T + 8],
     ['town_house_1', 3 * T], ['town_house_5', 8 * T], ['town_house_3', 13 * T],
@@ -309,6 +314,23 @@ export function makeTownMap() {
   m.path('walk_park', [[46 * T, 66 * T + 10], [82 * T, 66 * T + 10]]);
   m.path('walk_main', [[(MAIN_X - 1) * T + 6, 52 * T], [(MAIN_X - 1) * T + 6, 72 * T]]);
   m.point('train_track', 0, 12 * T + 4);   // the rails (the train runs along here)
+
+  // --- For walking around town (chapter 1, TownScene) --------------------------
+  // Nobody walks on the railway.
+  m.collision('railway', { x: 0, y: 11 * T, width: W * T, height: 2 * T });
+  // The station: off the platform, round the east end of the building.
+  m.point('from_station', station.x + station.width + 30, 18 * T);
+  // The motel office door (MotelScene), and Room 3's door (MotelRoomScene; the
+  // window above door 3 is the dark one). Their E prompts are set up in TownScene.
+  m.exit('motel_office', { x: office.x + MOTEL_OFFICE_DOOR.x, y: office.bottom, width: MOTEL_OFFICE_DOOR.w, height: 6 }, 'MotelScene', 'front_door');
+  m.point('from_motel_office', office.x + MOTEL_OFFICE_DOOR.x + MOTEL_OFFICE_DOOR.w / 2, office.bottom + 14);
+  m.point('room_3_door', motel.x + 44, motel.bottom);
+  m.point('from_room_3', motel.x + 44, motel.bottom + 14);
+  // The officer (sequence 2): walking along Station Road's sidewalk when Todd
+  // comes out of the station; the old lady who stops him comes from the east.
+  m.point('officer_start', 40 * T, (STATION_ROAD + 3) * T + 12);
+  m.point('officer_walk_to', 76 * T, (STATION_ROAD + 3) * T + 12);
+  m.point('interceptor_start', 84 * T, (STATION_ROAD + 3) * T + 12);
   m.point('train_stop', station.x + 64, 0);
 
   // Camera stops for the intro (the middle of the screen at each moment).
@@ -350,6 +372,7 @@ export function makeTownMap() {
     gas_station: middle(gas),
     motel: middle(motel),
   };
+  void office;
   for (const [name, [x, y]] of Object.entries(places)) m.point(`place_${name}`, Math.round(x), Math.round(y));
   return m.toJSON();
 }

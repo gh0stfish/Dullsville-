@@ -34,6 +34,11 @@ import { TrainInteriorScene } from './scenes/chapter1/TrainInteriorScene.js';
 import { FlashbackScene } from './scenes/chapter1/FlashbackScene.js';
 import { DreamScene } from './scenes/chapter1/DreamScene.js';
 import { TownMapScene } from './scenes/TownMapScene.js';
+// Chapter 1, sequence 2: the motel.
+import { TownScene } from './scenes/chapter1/TownScene.js';
+import { MotelScene } from './scenes/chapter1/MotelScene.js';
+import { BreakerPanelScene } from './scenes/chapter1/BreakerPanelScene.js';
+import { MotelRoomScene } from './scenes/chapter1/MotelRoomScene.js';
 
 function pickInitialSize() {
   const { width, height, zoom } = computeFit();
@@ -62,7 +67,8 @@ const config = {
   scene: [
     BootScene, PreloadScene, SplashScene, MainMenuScene, SettingsScene,
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TicketScene, TitleRevealScene, IntroScene,
-    TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene, TownMapScene,
+    TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene,
+    TownScene, MotelScene, MotelRoomScene, BreakerPanelScene, TownMapScene,
     UIScene, PauseScene,
   ],
 };

@@ -10,15 +10,17 @@
 //                    town map left on a bench. Picking it up opens the paper
 //                    map (TownMapScene): "I need to go to a motel", and the
 //                    motel gets circled. Folding it away ends sequence 1.
+//                    (Then sequence 2 carries straight on: see below.)
 //   spawn 'platform' Continue: Todd on the platform, the map still on the bench.
-//   spawn 'arrived'  Continue after the end: Todd on the empty platform,
-//                    then the end card. (Sequence 2 starts from this save.)
+//   spawn 'arrived'  (older saves) goes straight on to the town (TownScene).
+//
+// Folding the map away leads straight into sequence 2: the player walks him
+// into town (TownScene, on the same map, from where he is standing).
 
 import * as Phaser from 'phaser';
-import { GAME_HEIGHT, DEPTH } from '../../config.js';
+import { DEPTH } from '../../config.js';
 import { PALETTE } from '../../data/palette.js';
 import { propTextureKey } from '../../data/assets.js';
-import { addText } from '../../ui/text.js';
 import { buildTiledMap } from '../../systems/TiledMap.js';
 import { gameState } from '../../systems/GameState.js';
 import { saveGame } from '../../systems/SaveGame.js';
@@ -249,70 +251,17 @@ export class TrainExteriorScene extends Phaser.Scene {
     this.endSequence();
   }
 
-  // The end of sequence 1. Checkpoint: Todd at the station with the map and
-  // somewhere to go (sequence 2 starts from here).
+  // The end of sequence 1: he knows where he's going. Sequence 2 starts
+  // right away, the player walking him into town from where he stands.
   async endSequence() {
-    saveGame({ scene: 'TrainExteriorScene', spawn: 'arrived' });
-    this.cine.ui.showSaving();
-    gameState.setObjective(null);    // (saved; just not shown over the end card)
-    await this.cine.wait(1400);
-    this.showEndCard();
+    await this.cine.wait(500);
+    await this.cine.fadeOut(400);
+    this.cine.next('TownScene', { spawn: 'platform', at: { x: Math.round(this.todd.x), y: Math.round(this.todd.y) } });
   }
 
-  // Continue after the end: Todd alone on the platform, then the card.
-  async playArrived() {
-    Audio.ambience(null, { fade: 500 });
-    Audio.music('mus_train', { fade: 2000 });
-    this.trainFront = -400;
-    this.placeTrain();
-    this.footstepSurface = 'pavement';
-    this.todd = new Player(this, Math.round(this.carCentreXAtStop()), this.trackY + PLATFORM_STEP, 'player_coat');
-    this.todd.faceDirection('down');
-    this.cameras.main.centerOn(this.todd.x + 24, this.trackY + 46);
-    await this.cine.wait(2500);
-    this.showEndCard();
-  }
-
-  // The letterbox closes like a curtain and the end card comes up (like the
-  // intro's). A key press or tap goes back to the main menu.
-  async showEndCard() {
-    if (this.ending) return;
-    this.ending = true;
-    const cine = this.cine;
-    cine.letterbox(GAME_HEIGHT / 2 + 1, 1600);
-    await cine.wait(1700);
-    Audio.music(null, { fade: 3000 });
-    // The card is drawn in screen space by a second, still camera.
-    const cardCam = this.cameras.add(0, 0, this.scale.width, GAME_HEIGHT);
-    const cx = Math.round(this.scale.width / 2);
-    const card = this.add.container(0, 0).setDepth(DEPTH.overlay + 10);
-    this.cameras.main.ignore(card);
-    for (const child of this.children.list) if (child !== card) cardCam.ignore(child);
-    card.add(this.add.rectangle(0, 0, this.scale.width, GAME_HEIGHT, PALETTE.black).setOrigin(0));
-    const lines = [
-      [72, 'C H A P T E R   O N E', PALETTE.amber],
-      [86, 'The Train', PALETTE.silver],
-      [118, 'To be continued...', PALETTE.grey],
-      [160, touchControls.isTouchDevice ? 'Tap to return to the menu' : 'Press any key for the menu', PALETTE.greyDark],
-    ];
-    cine.ui.setLetterbox(0, 0);
-    lines.forEach(([y, text, colour], i) => {
-      const t = addText(this, cx, y, text, { origin: 0.5, colour }).setAlpha(0);
-      card.add(t);
-      this.tweens.add({ targets: t, alpha: 1, duration: 800, delay: i * 500 });
-      if (i === lines.length - 1) this.tweens.add({ targets: t, alpha: 0.3, duration: 800, yoyo: true, repeat: -1, delay: 2400 });
-    });
-    await cine.wait(1800);
-    const leave = () => {
-      if (this.isTransitioning) return;
-      this.isTransitioning = true;
-      Sfx.uiSelect();
-      for (const cam of this.cameras.cameras) cam.fadeOut(600, 0, 0, 0);
-      this.time.delayedCall(650, () => this.scene.start('MainMenuScene'));
-    };
-    this.input.keyboard.on('keydown', leave);
-    this.input.on('pointerdown', leave);
-    touchControls.setMode('menu');
+  // Continue from an older save made at the end of sequence 1: on into town.
+  playArrived() {
+    this.cine.next('TownScene', { spawn: 'from_station' });
   }
 
   update(time, delta) {

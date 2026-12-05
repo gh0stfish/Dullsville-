@@ -39,6 +39,8 @@ import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 import { makeStudioLogo, makeIcons } from './art/branding.mjs';
 import { CLOSEUP_IMAGES } from './art/closeup.mjs';
+import { MOTEL_UI_IMAGES } from './art/motel.mjs';
+import { makeMotelMap, makeMotelRoomMap } from './art/motelMap.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (relativePath) => {
@@ -84,6 +86,8 @@ for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui
 makeStudioLogo().save(out('assets/ui/studio_logo.png'));
 // The ending: box, ticket, card, flashback figure and the title (tools/art/closeup.mjs).
 for (const [name, make] of Object.entries(CLOSEUP_IMAGES)) make().save(out(`assets/ui/${name}.png`));
+// Chapter 1: the receptionist's phone game (tools/art/motel.mjs).
+for (const [name, make] of Object.entries(MOTEL_UI_IMAGES)) make().save(out(`assets/ui/${name}.png`));
 // App icons for "Add to Home Screen" / installing the game (see manifest.webmanifest).
 for (const [file, img] of Object.entries(makeIcons())) img.save(out(`assets/icons/${file}`));
 
@@ -91,6 +95,8 @@ writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null
 writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
 writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), null, 1));
 writeFileSync(out('assets/maps/apartment.json'), JSON.stringify(makeApartmentMap(), null, 1));
+writeFileSync(out('assets/maps/motel.json'), JSON.stringify(makeMotelMap(), null, 1));
+writeFileSync(out('assets/maps/motel_room.json'), JSON.stringify(makeMotelRoomMap(), null, 1));
 const town = makeTownMap();
 writeFileSync(out('assets/maps/town.json'), JSON.stringify(town));   // big: no indenting
 // The paper map of the town (chapter 1), drawn from the town map itself.

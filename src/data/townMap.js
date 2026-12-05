@@ -30,6 +30,7 @@ export const TOWN_LANDMARKS = [
 // Objectives that send you somewhere in town: the place gets circled on the map.
 export const OBJECTIVE_DESTINATIONS = {
   ch1_go_to_motel: 'motel',
+  ch1_go_to_room: 'motel',
 };
 
 // Town map pixels -> paper pixels (from the top-left corner of the paper).

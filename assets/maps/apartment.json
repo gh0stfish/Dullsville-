@@ -2921,7 +2921,7 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 155,
+   "tilecount": 178,
    "tilewidth": 360,
    "tileheight": 116,
    "grid": {
@@ -3859,6 +3859,144 @@
      "image": "../props/town_map_folded.png",
      "imagewidth": 10,
      "imageheight": 7
+    },
+    {
+     "id": 155,
+     "image": "../props/town_motel_office.png",
+     "imagewidth": 56,
+     "imageheight": 46
+    },
+    {
+     "id": 156,
+     "image": "../props/motel_desk.png",
+     "imagewidth": 76,
+     "imageheight": 30
+    },
+    {
+     "id": 157,
+     "image": "../props/motel_key_rack.png",
+     "imagewidth": 30,
+     "imageheight": 18
+    },
+    {
+     "id": 158,
+     "image": "../props/motel_vending.png",
+     "imagewidth": 24,
+     "imageheight": 42
+    },
+    {
+     "id": 159,
+     "image": "../props/motel_chairs.png",
+     "imagewidth": 36,
+     "imageheight": 22
+    },
+    {
+     "id": 160,
+     "image": "../props/motel_leaflets.png",
+     "imagewidth": 14,
+     "imageheight": 28
+    },
+    {
+     "id": 161,
+     "image": "../props/motel_poster.png",
+     "imagewidth": 22,
+     "imageheight": 28
+    },
+    {
+     "id": 162,
+     "image": "../props/motel_side_door.png",
+     "imagewidth": 16,
+     "imageheight": 40
+    },
+    {
+     "id": 163,
+     "image": "../props/motel_sign_electrical.png",
+     "imagewidth": 16,
+     "imageheight": 12
+    },
+    {
+     "id": 164,
+     "image": "../props/motel_breaker_panel.png",
+     "imagewidth": 24,
+     "imageheight": 30
+    },
+    {
+     "id": 165,
+     "image": "../props/motel_junction_box.png",
+     "imagewidth": 22,
+     "imageheight": 16
+    },
+    {
+     "id": 166,
+     "image": "../props/motel_junction_box_fixed.png",
+     "imagewidth": 22,
+     "imageheight": 16
+    },
+    {
+     "id": 167,
+     "image": "../props/motel_workbench.png",
+     "imagewidth": 44,
+     "imageheight": 26
+    },
+    {
+     "id": 168,
+     "image": "../props/motel_water_heater.png",
+     "imagewidth": 18,
+     "imageheight": 36
+    },
+    {
+     "id": 169,
+     "image": "../props/motel_shelf.png",
+     "imagewidth": 30,
+     "imageheight": 36
+    },
+    {
+     "id": 170,
+     "image": "../props/motel_bed.png",
+     "imagewidth": 46,
+     "imageheight": 48
+    },
+    {
+     "id": 171,
+     "image": "../props/motel_nightstand.png",
+     "imagewidth": 18,
+     "imageheight": 26
+    },
+    {
+     "id": 172,
+     "image": "../props/motel_tv.png",
+     "imagewidth": 40,
+     "imageheight": 34
+    },
+    {
+     "id": 173,
+     "image": "../props/motel_room_window.png",
+     "imagewidth": 44,
+     "imageheight": 30
+    },
+    {
+     "id": 174,
+     "image": "../props/motel_painting.png",
+     "imagewidth": 26,
+     "imageheight": 16
+    },
+    {
+     "id": 175,
+     "image": "../props/motel_armchair.png",
+     "imagewidth": 22,
+     "imageheight": 24
+    },
+    {
+     "id": 176,
+     "image": "../props/motel_room_door.png",
+     "imagewidth": 24,
+     "imageheight": 16
+    },
+    {
+     "id": 177,
+     "image": "../props/motel_room_door_open.png",
+     "imagewidth": 24,
+     "imageheight": 16
     }
    ]
   }
