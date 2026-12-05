@@ -33,6 +33,7 @@ import { TrainExteriorScene } from './scenes/chapter1/TrainExteriorScene.js';
 import { TrainInteriorScene } from './scenes/chapter1/TrainInteriorScene.js';
 import { FlashbackScene } from './scenes/chapter1/FlashbackScene.js';
 import { DreamScene } from './scenes/chapter1/DreamScene.js';
+import { TownMapScene } from './scenes/TownMapScene.js';
 
 function pickInitialSize() {
   const { width, height, zoom } = computeFit();
@@ -61,7 +62,7 @@ const config = {
   scene: [
     BootScene, PreloadScene, SplashScene, MainMenuScene, SettingsScene,
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TicketScene, TitleRevealScene, IntroScene,
-    TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene,
+    TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene, TownMapScene,
     UIScene, PauseScene,
   ],
 };

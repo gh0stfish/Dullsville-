@@ -36,6 +36,7 @@ export const STORY_FLAGS = [
   // Chapter 1, sequence 1: the train.
   'chapter1Started',
   'arrivedDullsville',   // got off the train at Dullsville station
+  'hasTownMap',          // picked up the paper town map at the station (M opens it)
 ];
 
 class GameState extends Phaser.Events.EventEmitter {

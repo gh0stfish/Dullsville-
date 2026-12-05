@@ -66,6 +66,7 @@ const PLACES = {
   StoreScene: 'The store', CCTVScene: 'The back room', StreetScene: 'The street',
   ApartmentScene: 'Home', IntroScene: 'Dullsville',
   TrainExteriorScene: 'The train', TrainInteriorScene: 'The train',
+  'TrainExteriorScene:platform': 'Dullsville station',
   'TrainExteriorScene:arrived': 'Dullsville station',
 };
 export function describeSave() {

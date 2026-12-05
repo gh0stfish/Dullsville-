@@ -57,6 +57,8 @@ export const UI_IMAGES = [
   'prompt_e', 'next_arrow', 'studio_logo',
   // The ending (milestone 10): close-ups and the title, from tools/art/closeup.mjs.
   'closeup_box', 'closeup_box_open', 'ticket', 'initials_card', 'flash_silhouette', 'title_logo',
+  // Chapter 1: the paper town map (tools/art/townPaperMap.mjs).
+  'town_map_paper',
 ];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';

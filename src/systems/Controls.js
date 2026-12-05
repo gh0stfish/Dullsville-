@@ -4,6 +4,7 @@
 //   controls.on('interact', fn)  -> E, Space, or the on-screen E button
 //   controls.on('pause', fn)     -> Esc, P, or the on-screen pause button
 //   controls.on('notebook', fn)  -> N, Tab, or the on-screen notebook button
+//   controls.on('map', fn)       -> M, or the on-screen map button (once he has the town map)
 //
 // The brief asks for 4-direction movement, so diagonals are not allowed.
 // When two keys are held, the one pressed most recently wins: this feels
@@ -21,6 +22,7 @@ const KEYS_FOR_DIRECTION = {
 const INTERACT_KEYS = ['E', 'SPACE'];
 const PAUSE_KEYS = ['ESC', 'P'];
 const NOTEBOOK_KEYS = ['N', 'TAB'];
+const MAP_KEYS = ['M'];
 
 export class Controls extends Phaser.Events.EventEmitter {
   constructor(scene) {
@@ -41,19 +43,23 @@ export class Controls extends Phaser.Events.EventEmitter {
     for (const name of INTERACT_KEYS) keyboard.addKey(name).on('down', () => this.emit('interact'));
     for (const name of PAUSE_KEYS) keyboard.addKey(name).on('down', () => this.emit('pause'));
     for (const name of NOTEBOOK_KEYS) keyboard.addKey(name).on('down', () => this.emit('notebook'));
+    for (const name of MAP_KEYS) keyboard.addKey(name).on('down', () => this.emit('map'));
 
     // Forward the on-screen buttons, and stop when the scene ends.
     const onTouchInteract = () => this.emit('interact');
     const onTouchPause = () => this.emit('pause');
     const onTouchNotebook = () => this.emit('notebook');
+    const onTouchMap = () => this.emit('map');
     touchControls.on('interact', onTouchInteract);
     touchControls.on('pause', onTouchPause);
     touchControls.on('notebook', onTouchNotebook);
+    touchControls.on('map', onTouchMap);
     touchControls.setMode('gameplay');
     scene.events.once('shutdown', () => {
       touchControls.off('interact', onTouchInteract);
       touchControls.off('pause', onTouchPause);
       touchControls.off('notebook', onTouchNotebook);
+      touchControls.off('map', onTouchMap);
       touchControls.setMode('menu');
       this.removeAllListeners();
     });

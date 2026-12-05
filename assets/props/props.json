@@ -1230,5 +1230,13 @@
   "base": 34,
   "wall": false,
   "glow": false
+ },
+ {
+  "name": "town_map_folded",
+  "width": 10,
+  "height": 7,
+  "base": 7,
+  "wall": false,
+  "glow": false
  }
 ]

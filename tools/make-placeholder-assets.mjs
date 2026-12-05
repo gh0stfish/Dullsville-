@@ -33,7 +33,8 @@ import { makeStoreMap } from './art/maps.mjs';
 import { makeBackroomMap } from './art/backroom.mjs';
 import { makeStreetMap } from './art/streetMap.mjs';
 import { makeApartmentMap } from './art/apartmentMap.mjs';
-import { makeTownMap } from './art/townMap.mjs';
+import { makeTownMap, PARK } from './art/townMap.mjs';
+import { makeTownPaperMap } from './art/townPaperMap.mjs';
 import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 import { makeStudioLogo, makeIcons } from './art/branding.mjs';
@@ -90,6 +91,9 @@ writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null
 writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
 writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), null, 1));
 writeFileSync(out('assets/maps/apartment.json'), JSON.stringify(makeApartmentMap(), null, 1));
-writeFileSync(out('assets/maps/town.json'), JSON.stringify(makeTownMap()));   // big: no indenting
+const town = makeTownMap();
+writeFileSync(out('assets/maps/town.json'), JSON.stringify(town));   // big: no indenting
+// The paper map of the town (chapter 1), drawn from the town map itself.
+makeTownPaperMap(town, { park: PARK }).save(out('assets/ui/town_map_paper.png'));
 makePaletteFiles();
 console.log('Placeholder assets written to /assets.');

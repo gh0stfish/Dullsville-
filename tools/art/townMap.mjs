@@ -34,6 +34,7 @@ const MAIN_X = 62;                        // Main Street: columns 62-64
 const WEST_X = 20, EAST_X = 105;          // the two avenues
 const STATION_ROAD = 21, ELM = 48, ROUTE9 = 86;   // top row of each street
 const RIVER = { top: 73, bottom: 78 };
+export const PARK = { x: 44, y: 60, w: 40, h: 13 };   // (tiles; also shaded on the paper town map)
 
 export function makeTownMap() {
   const { W, H } = TOWN;
@@ -81,7 +82,7 @@ export function makeTownMap() {
   area(SQ.x1 + 2, 32, W - SQ.x1 - 2, 1, 'town_sidewalk', 'walk');
 
   // --- The park, its pond and the river -------------------------------------------
-  area(44, 60, 40, 13, (x, y) => (hash(x, y) % 9 === 0 ? 'town_grass_flowers' : 'town_grass'), 'park');
+  area(PARK.x, PARK.y, PARK.w, PARK.h, (x, y) => (hash(x, y) % 9 === 0 ? 'town_grass_flowers' : 'town_grass'), 'park');
   // Footpaths across the park.
   area(45, 66, 38, 1, 'town_dirt', 'path');
   area(76, 60, 1, 13, 'town_dirt', 'path');
@@ -161,7 +162,7 @@ export function makeTownMap() {
   };
   const prop = (name) => PROPS.find((p) => p.name === name);
   // Buildings stand on the pavement line ("frontage", in pixels).
-  const row = (frontage, list) => { for (const [name, x] of list) put(name, x, frontage); };
+  const row = (frontage, list) => list.map(([name, x]) => put(name, x, frontage));   // returns what it placed
 
   // Farmland: the barn, the silo and the water tower.
   put('town_barn', 66 * T, 8 * T);
@@ -184,7 +185,7 @@ export function makeTownMap() {
 
   // The north side of the square (facing it, across the pavement).
   const SQUARE_FRONT = 32 * T;
-  row(SQUARE_FRONT, [
+  const squareRow = row(SQUARE_FRONT, [
     ['town_library', 44 * T + 4], ['town_diner', 49 * T + 4], ['town_cinema', 55 * T + 2],
     ['town_hall', 66 * T], ['town_bank', 73 * T + 4], ['town_post_office', 77 * T + 12],
     ['town_house_2', 24 * T + 8], ['town_house_4', 28 * T + 8], ['town_house_big', 33 * T],
@@ -222,7 +223,7 @@ export function makeTownMap() {
 
   // Elm Street, south side: the sheriff, the school and more houses.
   const ELM_FRONT = 59 * T;
-  row(ELM_FRONT, [
+  const elmRow = row(ELM_FRONT, [
     ['town_sheriff', 54 * T + 8], ['town_school', 67 * T], ['town_house_big', 44 * T + 8],
     ['town_house_1', 24 * T + 8], ['town_house_3', 28 * T + 8], ['town_house_5', 32 * T + 8], ['town_house_2', 36 * T + 8],
     ['town_house_6', 2 * T], ['town_house_4', 6 * T + 8], ['town_house_1', 11 * T], ['town_house_3', 15 * T],
@@ -245,7 +246,7 @@ export function makeTownMap() {
   // Between the river and Route 9: the gas station, the motel, a diner of
   // and the last houses and farms.
   const ROUTE_FRONT = (ROUTE9 - 1) * T;
-  put('town_gas_station', 52 * T, ROUTE_FRONT - 20);
+  const gas = put('town_gas_station', 52 * T, ROUTE_FRONT - 20);
   for (const dx of [6, 28, 50]) put('town_gas_pump', 52 * T + dx, ROUTE_FRONT - 2, { keepClear: false });
   const motel = put('town_motel', 68 * T - 4, 82 * T);
   put('town_motel_sign', 76 * T + 4, ROUTE_FRONT);
@@ -331,5 +332,24 @@ export function makeTownMap() {
   cam('shot_final_a', clock.x + 13, 34 * T);
   cam('shot_final_b', clock.x + 13, 40 * T);
   void fountain; void bandstand;
+
+  // Places named on the paper town map (chapter 1; labels in src/data/townMap.js):
+  // the middle of each one, in map pixels.
+  const middle = (p) => [p.x + p.width / 2, (p.top + p.bottom) / 2];
+  const named = (list, name) => list.find((p) => p.name === name);
+  const places = {
+    station: middle(station),
+    diner: middle(named(squareRow, 'town_diner')),
+    town_hall: middle(named(squareRow, 'town_hall')),
+    square: [clock.x + 13, 40 * T],
+    church: middle(church),
+    sheriff: middle(named(elmRow, 'town_sheriff')),
+    school: middle(named(elmRow, 'town_school')),
+    park: [66 * T, 66 * T],
+    river: [34 * T, (RIVER.top + RIVER.bottom + 1) / 2 * T],
+    gas_station: middle(gas),
+    motel: middle(motel),
+  };
+  for (const [name, [x, y]] of Object.entries(places)) m.point(`place_${name}`, Math.round(x), Math.round(y));
   return m.toJSON();
 }

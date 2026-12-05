@@ -2898,7 +2898,7 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 154,
+   "tilecount": 155,
    "tilewidth": 360,
    "tileheight": 116,
    "grid": {
@@ -3830,6 +3830,12 @@
      "image": "../props/bed_sleeping.png",
      "imagewidth": 38,
      "imageheight": 46
+    },
+    {
+     "id": 154,
+     "image": "../props/town_map_folded.png",
+     "imagewidth": 10,
+     "imageheight": 7
     }
    ]
   }

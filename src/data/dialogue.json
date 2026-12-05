@@ -585,7 +585,7 @@
   "_chapter1": "CHAPTER 1, SEQUENCE 1: THE TRAIN. Lines exactly as written in the storyboard.",
 
   "ch1_train_thoughts": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
     "lines": [
       "What am I doing here?",
       "I am looking for JC that's it",
@@ -594,12 +594,12 @@
   },
 
   "ch1_flashback_jc": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
     "lines": ["was that man in the store JC"]
   },
 
   "ch1_flashback_sleep": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
     "lines": ["Can't be JC has been missing for 5 years, the police said he was dead, again there was no body, I should get some sleep"]
   },
 
@@ -619,7 +619,11 @@
   },
 
   "ch1_arrival_thought": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
     "lines": ["What am I doing here?"]
+  },
+  "ch1_map_motel": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
+    "lines": ["I need to go to a motel."]
   }
 }

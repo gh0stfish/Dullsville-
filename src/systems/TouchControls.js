@@ -1,5 +1,6 @@
 // On-screen controls for phones and tablets: a joystick on the left, an
-// interact button (E), and pause and notebook buttons on the right.
+// interact button (E), and pause, notebook and (once he has it) town map
+// buttons on the right.
 //
 // They are plain HTML laid over the game, not Phaser objects, because:
 //  - they stay sharp at any screen size, and
@@ -10,6 +11,7 @@
 // them with the keyboard, so "press E" and "tap E" are the same thing.
 
 import * as Phaser from 'phaser';
+import { gameState } from './GameState.js';
 
 // How far (as a share of the joystick's radius) the thumb must move before
 // it counts as a direction. Stops tiny wobbles from walking the player.
@@ -37,6 +39,12 @@ const STYLE = `
   #touch-controls .notebook { right: calc(max(3vmin, env(safe-area-inset-right)) + 14vmin); top: 3vmin;
     width: 11vmin; height: 11vmin; }
   #touch-controls .notebook svg { width: 62%; height: 62%; }
+  #touch-controls .map { right: calc(max(3vmin, env(safe-area-inset-right)) + 28vmin); top: 3vmin;
+    width: 11vmin; height: 11vmin; display: none; }
+  #touch-controls .map svg { width: 66%; height: 66%; }
+  #touch-controls.has-map .map { display: flex; }
+  #touch-controls.has-map.menu .map, #touch-controls.has-map.dialogue .map,
+  #touch-controls.has-map.cinematic .map { display: none; }
   #touch-controls.menu .zone, #touch-controls.menu .stick, #touch-controls.menu .interact,
   #touch-controls.menu .pause, #touch-controls.menu .notebook { display: none; }
   #touch-controls.dialogue .zone, #touch-controls.dialogue .stick, #touch-controls.dialogue .interact,
@@ -71,6 +79,12 @@ class TouchControls extends Phaser.Events.EventEmitter {
         <svg viewBox="0 0 10 12" shape-rendering="crispEdges"><rect x="1" y="0" width="8" height="12" fill="#f2f0e5"/>
         <rect x="1" y="0" width="2" height="12" fill="#b45252"/><rect x="4" y="3" width="4" height="1" fill="#45444f"/>
         <rect x="4" y="5" width="4" height="1" fill="#45444f"/><rect x="4" y="7" width="3" height="1" fill="#45444f"/></svg>
+      </div>
+      <div class="button map" aria-label="Town map">
+        <svg viewBox="0 0 12 10" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="10" fill="#f1ebd0"/>
+        <rect x="0" y="4" width="12" height="2" fill="#b8b5b9"/><rect x="5" y="0" width="2" height="10" fill="#b8b5b9"/>
+        <rect x="8" y="1" width="3" height="2" fill="#8ab060"/><rect x="1" y="7" width="3" height="2" fill="#4b80ca"/>
+        <rect x="2" y="1" width="2" height="2" fill="#b45252"/></svg>
       </div>`;
     document.body.appendChild(root);
 
@@ -82,6 +96,8 @@ class TouchControls extends Phaser.Events.EventEmitter {
     this.setupButton(this.interactButton, 'interact');
     this.setupButton(root.querySelector('.pause'), 'pause');
     this.setupButton(root.querySelector('.notebook'), 'notebook');
+    this.setupButton(root.querySelector('.map'), 'map');
+    gameState.on('changed', () => this.refresh());   // the map button, once he has the map
     this.resetStickPosition();
 
     // A touch anywhere means this is a touch screen (catches tablets with a
@@ -128,6 +144,7 @@ class TouchControls extends Phaser.Events.EventEmitter {
     this.root.classList.toggle('menu', this.mode === 'menu');
     this.root.classList.toggle('cinematic', this.mode === 'cinematic');
     this.root.classList.toggle('dialogue', !!this.dialogueOpen);
+    this.root.classList.toggle('has-map', gameState.getFlag('hasTownMap'));
   }
 
   // --- Joystick ------------------------------------------------------------

@@ -32,6 +32,7 @@ this was added can still be up to 10 minutes old, once.
 | Enter / E / Space, or click | Choose a menu item |
 | Esc / P | Pause menu (resume, settings, quit to the main menu) |
 | N / Tab | Open or close the notebook |
+| M | Open or close the town map (chapter 1, once Todd has it) |
 | ` (backquote) or F2 | Debug overlay |
 
 ### Phones and tablets
@@ -42,6 +43,7 @@ portrait). On a touch device the game shows:
 - an **E button** (bottom right): examine, talk and move the dialogue on. It lights up when something is in reach
 - a **II button** (top right): pause (for now, back to the main menu)
 - a **notebook button** (next to pause): open the notebook
+- a **map button** (next to the notebook, once Todd has the town map): open the town map
 
 Tapping the dialogue box also moves it on. The page blocks pinch-zoom and scrolling so the game behaves
 like an app.
@@ -221,26 +223,34 @@ Press any key (or tap) twice to skip it.
 ## Chapter 1, sequence 1: The Train
 
 The intro's end card ("CHAPTER ONE / The Train") now leads straight into chapter 1. Sequence 1 is a cutscene
-with no gameplay, in four scenes under `src/scenes/chapter1/`:
+where the player takes over whenever Todd has to walk somewhere, in four scenes under `src/scenes/chapter1/`:
 
 | Scene | What happens |
 | --- | --- |
 | `TrainExteriorScene` `opening` | The train crosses the fields on the town map (checkpoint) |
 | `TrainInteriorScene` `ride` | Todd in his seat by the window, three thoughts; the camera drifts to the window |
-| `FlashbackScene` | The night before, in the prologue's apartment (faded colours): two thoughts, then lamp off and bed |
+| `FlashbackScene` | The night before, in the prologue's apartment (faded colours): two thoughts, then **you walk him to bed** (E at the bed): lamp off, sleep |
 | `DreamScene` | A blurred, warped dream; the woman is a silhouette with no name; Todd's answer is cut off on "D" |
-| `TrainInteriorScene` `arriving` | Awake. "Dullsville station", the train brakes until the station sign stops in his window, he gets off (checkpoint) |
-| `TrainExteriorScene` `arrival` | He steps onto the platform: "What am I doing here?" The train leaves; end card (checkpoint `arrived`) |
+| `TrainInteriorScene` `arriving` | Awake. "Dullsville station", the train brakes until the station sign stops in his window, he stands, **you walk him to the door** (E) (checkpoint) |
+| `TrainExteriorScene` `arrival` | He steps onto the platform: "What am I doing here?" The train leaves. **You walk him to the town map on a bench** (checkpoint `platform`) and pick it up: the paper map opens, "I need to go to a motel.", the motel is circled. Folding the map away ends the sequence (checkpoint `arrived`) |
 
 - Shared cutscene helpers live in `src/systems/Cinematic.js` (waits, tweens, dialogue, fades, the letterbox
   bars, which UIScene draws, and the camera looks for memories and dreams). Every chapter 1 scene uses them.
-- New story flags: `chapter1Started`, `arrivedDullsville`. Older saves simply have them switched off.
-- Sequence 2 starts from the `TrainExteriorScene` / `arrived` save: Todd standing on the platform.
+  `cine.playable(todd)` / `cine.giveControl(objective)` / `cine.takeControl()` hand Todd to the player and back,
+  with the usual controls, E prompts (InteractionSystem), objective, pause and notebook.
+- **The town map** (`TownMapScene`): a folded paper map of Dullsville, drawn from the town map itself by
+  `tools/art/townPaperMap.mjs` (`assets/ui/town_map_paper.png`). The place names are written on by the game
+  (`src/data/townMap.js`, placed at the `place_*` points in `town.json`). It shows **you are here** and circles
+  where the current objective sends him. Once he has it (flag `hasTownMap`), **M** opens it anywhere in town
+  (on phones, the map button next to the notebook): use `openTownMap()` from `src/systems/TownMap.js`.
+- New story flags: `chapter1Started`, `arrivedDullsville`, `hasTownMap`. Older saves simply have them switched off.
+- Sequence 2 starts from the `TrainExteriorScene` / `arrived` save: Todd on the platform with the town map,
+  objective `ch1_go_to_motel`.
 - `storyConfig.protagonistName` is now **Todd**, so his name tab in the prologue reads Todd too.
 - New art (all generated): Todd in his navy coat (`player_coat`, the coat from the apartment's coat rack)
   and its portraits; seated sprite sheets (`*_seated.png`, 2 frames: facing ahead, looking out of the window);
   the dream woman (always drawn as a silhouette); the carriage, its door and the views through the windows
-  (`tools/art/train.mjs`); the bed with Todd asleep. New sounds: `amb_train`, `pa_chime`, `train_brake`, `train_door`.
+  (`tools/art/train.mjs`); the bed with Todd asleep; the folded map on the bench and the paper town map. New sounds: `amb_train`, `pa_chime`, `train_brake`, `train_door`.
 - The debug overlay (` or F2) can jump to each chapter 1 scene.
 
 ## Maps (Tiled)

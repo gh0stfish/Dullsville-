@@ -13,6 +13,10 @@
   "go_home": "Walk home (end of the street)",
   "open_box": "Open the cereal box (kitchen table)",
   "examine_box": "Look inside the box",
+  "ch1_go_to_bed": "Go to bed (the bedroom)",
+  "ch1_get_off": "Get off the train (door at the end)",
+  "ch1_check_map": "Look at the map on the bench",
+  "ch1_go_to_motel": "Go to the motel (see the town map)",
   "close_store": {
     "text": "Close up the store",
     "checklist": [
