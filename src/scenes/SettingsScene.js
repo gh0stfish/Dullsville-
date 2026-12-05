@@ -1,5 +1,5 @@
 // Settings (brief section 15): music and sound volume (separate, as section 12
-// asks), text speed, the objective text, and fullscreen.
+// asks), text speed, the objective text, the navigation marker, and fullscreen.
 //
 // Opened over the main menu or the pause menu; that scene waits underneath.
 // Every change is saved straight away (Settings.js), separately from the
@@ -13,7 +13,7 @@ import { settings, saveSettings } from '../systems/Settings.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { Sfx } from '../systems/Sfx.js';
 
-const PANEL = { width: 210, height: 150 };
+const PANEL = { width: 210, height: 164 };
 const SPEEDS = ['slow', 'normal', 'instant'];
 const percent = (v) => `${Math.round(v * 100)}%`;
 
@@ -49,6 +49,7 @@ export class SettingsScene extends Phaser.Scene {
       volume('sfxVolume', () => Sfx.interact()),
       { ...row('Text speed', () => settings.textSpeed), onLeft: () => speed(-1), onRight: () => speed(1) },
       { ...row('Objective', () => (settings.showObjective ? 'on' : 'off')), onLeft: () => this.change('showObjective', !settings.showObjective), onRight: () => this.change('showObjective', !settings.showObjective) },
+      { ...row('Marker', () => (settings.showMarker ? 'on' : 'off')), onLeft: () => this.change('showMarker', !settings.showMarker), onRight: () => this.change('showMarker', !settings.showMarker) },
     ];
     // Fullscreen, where the browser allows it (iPhones don't, for web pages).
     if (this.scale.fullscreen.available && !touchControls.isTouchDevice) {   // phones go fullscreen on the first tap anyway

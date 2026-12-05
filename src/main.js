@@ -1,6 +1,7 @@
 // Entry point: creates the Phaser game with the brief's settings (section 4).
 
 import * as Phaser from 'phaser';
+import './systems/keyboardFix.js';   // each key press counts once (see the file)
 import { DEBUG_ALLOWED } from './config.js';
 import { DebugOverlay } from './systems/DebugOverlay.js';
 import { touchControls } from './systems/TouchControls.js';
