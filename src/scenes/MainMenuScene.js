@@ -1,6 +1,6 @@
 // The main menu (brief section 15): Continue (only when there's a save),
-// New Game, Settings. Also "Install" where the browser offers it, and the
-// movement test room in debug mode.
+// New Game, Settings, and the movement test room in debug mode. (Installing
+// the game is offered by the browser's own popup: see systems/Install.js.)
 //
 // Browsers only allow sound after the first click, tap or key press, so the
 // menu music starts then (Phaser unlocks the audio on that first input).
@@ -22,7 +22,7 @@ import { touchControls } from '../systems/TouchControls.js';
 import { centreStandardLayout } from '../systems/Screen.js';
 import { Audio } from '../systems/Audio.js';
 import { Sfx } from '../systems/Sfx.js';
-import { canInstall, promptInstall, onInstallChange, needsIosInstallHint } from '../systems/Install.js';
+import { needsIosInstallHint } from '../systems/Install.js';
 
 const FIRST_ITEM_Y = 94;
 const ITEM_SPACING = 14;
@@ -58,9 +58,6 @@ export class MainMenuScene extends Phaser.Scene {
 
     this.menu = new MenuList(this, { x: GAME_WIDTH / 2, y: FIRST_ITEM_Y, spacing: ITEM_SPACING, items: [] });
     this.buildItems();
-    // Chrome/Edge/Android may offer installation a moment after the page loads.
-    const stopListening = onInstallChange(() => this.buildItems());
-    this.events.once('shutdown', stopListening);
     // Back from the settings screen.
     const onResume = () => { touchControls.setMode('menu'); this.menu.enabled = true; };
     this.events.on('resume', onResume);
@@ -74,14 +71,13 @@ export class MainMenuScene extends Phaser.Scene {
     touchControls.setMode('menu');
   }
 
-  // (Re)creates the menu items: Continue only with a save, Install only when
-  // the browser allows it, the test room only in debug mode.
+  // (Re)creates the menu items: Continue only with a save, the test room
+  // only in debug mode.
   buildItems() {
     const items = [];
     if (hasSave()) items.push({ label: 'Continue', onChoose: () => this.continueGame() });
     items.push({ label: 'New Game', onChoose: () => this.newGame() });
     items.push({ label: 'Settings', onChoose: () => this.openSettings() });
-    if (canInstall()) items.push({ label: 'Install (play fullscreen)', onChoose: () => promptInstall() });
     if (DEBUG_ALLOWED) items.push({ label: 'Test room (debug)', colour: PALETTE.mint, onChoose: () => fadeToScene(this, 'TestRoomScene') });
     this.menu.setItems(items);
     this.saveNote?.destroy();
