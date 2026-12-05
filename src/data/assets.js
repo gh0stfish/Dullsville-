@@ -18,7 +18,14 @@ export const CHARACTER_SHEETS = [
   'civ_night_bags',
   'civ_night_reader',
   'civ_jogger',
+  // Chapter 1
+  'player_coat',     // the protagonist the next day, in his good coat
+  'dream_woman',     // the dream (only ever shown as a silhouette)
 ];
+
+// Sitting poses, side view facing right, 16x32 frames: 0 looking ahead,
+// 1 head turned to the window behind him (tools/art/characters.mjs).
+export const SEATED_SHEETS = ['player_coat_seated', 'civ_elderly_seated'];
 
 // Tiled maps: key -> file.
 export const MAPS = {
@@ -40,6 +47,7 @@ export const propGlowKey = (name) => `prop_${name}_glow`;
 // dialogue.json uses in "portrait", e.g. "manager_neutral".
 export const PORTRAITS = [
   'protagonist_neutral', 'protagonist_thinking', 'protagonist_shocked',
+  'protagonist_coat_neutral', 'protagonist_coat_thinking',
   'manager_neutral', 'manager_annoyed',
   'customer_friendly',
 ];

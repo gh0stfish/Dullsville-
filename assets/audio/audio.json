@@ -17,11 +17,23 @@
   "volume": 0.65,
   "seconds": 40
  },
+ "amb_train": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 12
+ },
  "mus_apartment": {
   "kind": "music",
   "loop": true,
   "volume": 0.55,
   "seconds": 64
+ },
+ "mus_dream": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.6,
+  "seconds": 38.4
  },
  "mus_intro": {
   "kind": "music",
@@ -52,6 +64,12 @@
   "loop": false,
   "volume": 0.9,
   "seconds": 9
+ },
+ "mus_train": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.5,
+  "seconds": 53.33
  },
  "advance": {
   "kind": "sfx",
@@ -203,6 +221,12 @@
   "volume": 1,
   "seconds": 0.15
  },
+ "pa_chime": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 3.2
+ },
  "page_turn": {
   "kind": "sfx",
   "loop": false,
@@ -298,6 +322,18 @@
   "loop": false,
   "volume": 1,
   "seconds": 1.56
+ },
+ "train_brake": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 4.35
+ },
+ "train_door": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.45
  },
  "train_horn": {
   "kind": "sfx",

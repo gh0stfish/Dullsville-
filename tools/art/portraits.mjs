@@ -146,6 +146,8 @@ const EXPRESSIONS = {
 
 const LOOKS = {
   protagonist: { skin: C.skin, hair: C.slate, greyTemples: true, top: C.cream, apron: C.teal, eyeBags: true },
+  // Chapter 1: the same face, in his navy coat instead of the store apron.
+  protagonist_coat: { skin: C.skin, hair: C.slate, greyTemples: true, top: C.navy, eyeBags: true },
   manager: { skin: C.amber, hair: C.brown, parting: true, top: C.butter, tie: C.red },
   customer: { skin: C.skin, hair: C.amber, longHair: true, top: C.mauve },
 };
@@ -153,6 +155,7 @@ const LOOKS = {
 // Which expressions each character needs (brief: protagonist needs at least 3).
 export const PORTRAITS = {
   protagonist: ['neutral', 'thinking', 'shocked'],
+  protagonist_coat: ['neutral', 'thinking'],
   manager: ['neutral', 'annoyed'],
   customer: ['friendly'],
 };

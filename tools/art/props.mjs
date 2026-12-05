@@ -17,8 +17,9 @@ import { shadowOf, highlightOf } from './shading.mjs';
 import { makeRandom } from './random.mjs';
 import { GLYPHS } from '../lib/fontGlyphs.mjs';
 import { STREET_PROPS } from './street.mjs';
-import { APARTMENT_PROPS } from './apartment.mjs';
+import { APARTMENT_PROPS, APARTMENT_CHAPTER1_PROPS } from './apartment.mjs';
 import { TOWN_PROPS } from './town.mjs';
+import { TRAIN_PROPS } from './train.mjs';
 
 // Draws one character of the game font (e.g. an aisle number) at (x, y).
 function drawGlyph(img, char, x, y, colour) {
@@ -466,6 +467,9 @@ export const PROPS = [
   ...APARTMENT_PROPS,
   // --- Dullsville (the intro) ---
   ...TOWN_PROPS,
+  // --- Chapter 1: the train ---
+  ...TRAIN_PROPS,
+  ...APARTMENT_CHAPTER1_PROPS,
 ];
 
 // Returns { img, glow }. glow is null unless the prop has lights (glow: true):

@@ -21,6 +21,7 @@ export class UIScene extends Phaser.Scene {
 
   create() {
     this.dialogueBox = new DialogueBox(this);
+    this.createLetterbox();
     this.createPrompt();
     this.createObjective();
 
@@ -28,6 +29,7 @@ export class UIScene extends Phaser.Scene {
     this.scale.on('resize', (gameSize) => {
       this.dialogueBox.layout(gameSize.width);
       this.prompt.x = gameSize.width / 2;
+      this.applyLetterbox();
     });
 
     // E / Space / Enter, a click or tap on the game, or the on-screen E button
@@ -52,6 +54,31 @@ export class UIScene extends Phaser.Scene {
     // tap anywhere moves the text on, so they step aside while it's open.
     touchControls.setDialogueOpen(true);
     return this.dialogueBox.play(entry).then(() => touchControls.setDialogueOpen(false));
+  }
+
+  // Black bars at the top and bottom of the screen for cutscenes (chapter 1),
+  // drawn under the dialogue box. setLetterbox(18) slides them in,
+  // setLetterbox(0) takes them away. They stay put whatever the gameplay
+  // camera does (zoom, shake...), because they live in this scene.
+  createLetterbox() {
+    this.letterbox = { size: 0 };
+    this.barTop = this.add.rectangle(0, 0, this.scale.width, 0, PALETTE.black).setOrigin(0).setDepth(-1);
+    this.barBottom = this.add.rectangle(0, 180, this.scale.width, 0, PALETTE.black).setOrigin(0).setDepth(-1);
+  }
+
+  setLetterbox(size, duration = 1200) {
+    this.tweens.killTweensOf(this.letterbox);
+    if (duration <= 0) { this.letterbox.size = size; this.applyLetterbox(); return; }
+    this.tweens.add({ targets: this.letterbox, size, duration, ease: 'Cubic.easeInOut', onUpdate: () => this.applyLetterbox(), onComplete: () => this.applyLetterbox() });
+  }
+
+  applyLetterbox() {
+    const size = Math.round(this.letterbox.size);
+    const width = this.scale.width;
+    this.barTop.setSize(width, size);
+    this.barBottom.setSize(width, size).setY(180 - size);
+    this.barTop.setVisible(size > 0);
+    this.barBottom.setVisible(size > 0);
   }
 
   // Tutorial prompt: one short line at the top of the screen, e.g.
@@ -134,6 +161,7 @@ export class UIScene extends Phaser.Scene {
     touchControls.setDialogueOpen(false);
     this.tweens.killTweensOf(this.prompt);
     this.prompt.setAlpha(0);
+    this.setLetterbox(0, 0);
   }
 
   // The current objective, small and faint in the top-left corner (brief

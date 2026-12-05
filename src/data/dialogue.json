@@ -5,7 +5,8 @@
     "type: 'thought' for inner monologue, otherwise spoken.",
     "lines: each item is either a string (said by the entry's speaker) or an object",
     "  { speaker, portrait, type, text } to switch speaker mid-conversation.",
-    "Placeholders like {storeName} are filled in from src/data/storyConfig.js."
+    "Placeholders like {storeName} are filled in from src/data/storyConfig.js.",
+    "A line can be { text, interrupt: true }: it is cut off as soon as it has typed out, with no key press."
   ],
 
   "thought_intro": {
@@ -579,5 +580,46 @@
       "...No.",
       "It can't be."
     ]
+  },
+
+  "_chapter1": "CHAPTER 1, SEQUENCE 1: THE TRAIN. Lines exactly as written in the storyboard.",
+
+  "ch1_train_thoughts": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "lines": [
+      "What am I doing here?",
+      "I am looking for JC that's it",
+      "I am not investigating, just a quick stop to see what's going on, I am not following any rabbit hole."
+    ]
+  },
+
+  "ch1_flashback_jc": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["was that man in the store JC"]
+  },
+
+  "ch1_flashback_sleep": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Can't be JC has been missing for 5 years, the police said he was dead, again there was no body, I should get some sleep"]
+  },
+
+  "ch1_dream_woman": {
+    "speaker": "dreamWoman",
+    "lines": ["promise me, promise me you will always love me and nothing bad will happen to us"]
+  },
+
+  "ch1_dream_reply": {
+    "speaker": "protagonist",
+    "lines": [{ "text": "I won't let anything go wrong I will protect us D-", "interrupt": true }]
+  },
+
+  "ch1_announcement": {
+    "speaker": "announcer",
+    "lines": ["Dullsville station"]
+  },
+
+  "ch1_arrival_thought": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "lines": ["What am I doing here?"]
   }
 }

@@ -238,6 +238,12 @@ const ACCESSORIES = {
   nameTag: {
     down:  { firstRow: 17, rows: ['.....QQ.........'] },
   },
+  // Hair down past the shoulders (chapter 1's dream figure).
+  longHair: {
+    down:  { firstRow: 3, rows: ['.....HHHHHH.....', '....HHLLHHHH....', '...HHHHHHHHhh...', '...HhSSSShhhh...', '...HSSSSSSShh...', '...H........h...', '...H........h...', '...h........h...', '...h........h...', '...h........h...', '..hh........hh..', '..hh........hh..'] },
+    up:    { firstRow: 3, rows: ['.....HHHHHH.....', '....HHHLHHHH....', '...HHHHHHHHHh...', '...HHHHHHHHHh...', '...HHHHHHHHHh...', '...HHHHHHHHHh...', '...hHHHHHHHHh...', '...hHHHHHHHHh...', '...hhHHHHHHhh...', '....hHHHHHHh....', '....hhhhhhhh....', '.....hhhhhh.....'] },
+    right: { firstRow: 3, rows: ['.....HHHHH......', '...HHHHLLHH.....', '...HHHHHHHHH....', '...HHHHH........', '...HHHH.........', '...HHHH.........', '...hHHh.........', '...hHhh.........', '...hhhh.........', '...hhhh.........', '....hhh.........', '....hh..........'] },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -293,7 +299,7 @@ function framePattern(spec, dir, column) {
 
   // Accessories, in the order they should stack.
   const reaching = column === 'interact';
-  const wear = ['longCoat', 'scarf', 'cap', 'headphones', 'glasses', 'nameTag', 'bags', 'clipboard', 'parcel']
+  const wear = ['longCoat', 'longHair', 'scarf', 'cap', 'headphones', 'glasses', 'nameTag', 'bags', 'clipboard', 'parcel']
     .filter((name) => spec[name])
     .filter((name) => !(reaching && ['bags', 'clipboard', 'parcel'].includes(name)));
   for (const name of wear) {
@@ -345,6 +351,12 @@ export function makeCharacterSheet(spec) {
 export const CHARACTERS = {
   // The protagonist: store apron with name tag, dark hair going grey.
   player: { hair: C.slate, hairHighlight: C.silver, skin: C.skin, top: C.cream, apron: C.teal, nameTag: true, pants: C.indigo, shoes: C.brown },
+  // Chapter 1: the same man the next day, in his good navy coat (the one on
+  // the coat rack in the apartment) instead of the store apron.
+  player_coat: { hair: C.slate, hairHighlight: C.silver, skin: C.skin, top: C.navy, longCoat: true, pants: C.indigo, shoes: C.brown },
+  // Chapter 1's dream: a woman seen only as a silhouette. Her face is never
+  // drawn (hideEyes) and the game shows her as a dark shape against the light.
+  dream_woman: { hair: C.plumDark, skin: C.tan, top: C.plum, longCoat: true, longHair: true, pants: C.plum, shoes: C.plumDark, hideEyes: true },
   // Store manager: pale yellow shirt, red tie, clipboard.
   manager: { hair: C.brown, skin: C.amber, top: C.butter, tie: C.red, pants: C.navy, clipboard: C.tan },
   // The mysterious man: long dark coat, cap shading his eyes, mustard scarf
@@ -364,3 +376,52 @@ export const CHARACTERS = {
   civ_night_reader: { hair: C.slate, skin: C.brown, top: C.sage, pants: C.indigo, glasses: true, shoes: C.brown },
   civ_jogger:       { hair: C.amber, skin: C.skin, top: C.cyan, pants: C.black, shoes: C.cream },
 };
+
+// ---------------------------------------------------------------------------
+// Sitting down (chapter 1, the train). Side view, facing right, 16x32 frames:
+//   0  sitting, looking ahead        1  sitting, head turned to the window
+//      (the window is in the back wall, so we see the back of his head)
+// Built from the same body template, so it always matches the walking sheet.
+// ---------------------------------------------------------------------------
+
+// Rows 22-31: hips, thighs along the seat (rows 23-24), shins, shoes.
+const SEATED_LEGS = [
+  '.....bbbbbbb....',
+  '.....PPPPPPPPPp.',
+  '.....pPPPPPPPPp.',
+  '...........PPp..',
+  '...........PPp..',
+  '...........PPp..',
+  '...........PPp..',
+  '...........PPp..',
+  '...........FFFFF',
+  '...........FFFFg',
+];
+
+export const SEATED_FRAMES = ['ahead', 'window'];
+
+function seatedPattern(spec, frame) {
+  let rows = [...RIGHT.slice(0, 22), ...SEATED_LEGS];
+  if (frame === 'window') {
+    // The back of the head (from the walking-away template), on the side-on body.
+    rows = [...UP.slice(0, 12), ...rows.slice(12)];
+  }
+  if (spec.longCoat) {
+    // The coat's tails fall over the seat behind him.
+    rows = overlay(rows, { firstRow: 22, rows: ['.....TTTTTTt....', '....tTT.........', '....tt..........'] });
+  }
+  return rows;
+}
+
+export function makeSeatedSheet(spec) {
+  const img = new PixelImage(FRAME_W * SEATED_FRAMES.length, FRAME_H);
+  const colours = colourMap(spec);
+  SEATED_FRAMES.forEach((frame, col) => {
+    img.drawPattern(col * FRAME_W, 0, seatedPattern(spec, frame), colours);
+    img.outline(col * FRAME_W, 0, FRAME_W, FRAME_H, OUTLINE);
+  });
+  return img;
+}
+
+// Which characters get a sitting sheet: <name>_seated.png.
+export const SEATED_CHARACTERS = ['player_coat', 'civ_elderly'];

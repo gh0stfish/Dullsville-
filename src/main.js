@@ -28,6 +28,11 @@ import { TitleRevealScene } from './scenes/TitleRevealScene.js';
 import { IntroScene } from './scenes/IntroScene.js';
 import { UIScene } from './scenes/UIScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
+// Chapter 1, sequence 1: the train.
+import { TrainExteriorScene } from './scenes/chapter1/TrainExteriorScene.js';
+import { TrainInteriorScene } from './scenes/chapter1/TrainInteriorScene.js';
+import { FlashbackScene } from './scenes/chapter1/FlashbackScene.js';
+import { DreamScene } from './scenes/chapter1/DreamScene.js';
 
 function pickInitialSize() {
   const { width, height, zoom } = computeFit();
@@ -56,6 +61,7 @@ const config = {
   scene: [
     BootScene, PreloadScene, SplashScene, MainMenuScene, SettingsScene,
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TicketScene, TitleRevealScene, IntroScene,
+    TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene,
     UIScene, PauseScene,
   ],
 };

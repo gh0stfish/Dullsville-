@@ -75,6 +75,8 @@ All lines live in **`src/data/dialogue.json`**, by id. An entry looks like:
 - `speaker` is a key in `src/data/speakers.js` (name + name colour)
 - `"type": "thought"` shows the line as **inner monologue**: dotted bluish box, no name tab, pale green text
 - `{protagonistName}`, `{storeName}` etc. are filled in from `storyConfig.js`
+- `"interrupt": true` on a line makes it cut itself off when it finishes typing (no arrow, no key press):
+  the next line or the end of the conversation follows at once. Used for Todd's last word in the dream.
 - In Tiled, an object in the `interactables` layer with a `dialogue` property plays that entry when examined.
   Optional properties: `showIf` / `hideIf` (a story flag), `setFlag` (set after reading), `promptY`
 
@@ -175,7 +177,7 @@ milestone 12). The door is locked until the shift ends (milestone 7).
 ## Saving
 
 The game saves itself at story checkpoints (after the manager talks to you, after the footage is marked,
-on arriving home, and at the title); a small **Saved** sign shows in the corner. **Continue** on the main
+on arriving home, at the title, and in chapter 1 at the start of the train ride, on waking before the station and on arriving); a small **Saved** sign shows in the corner. **Continue** on the main
 menu picks up from the last save. Saves live in the browser (`localStorage`, key `dullsville.save`), so they
 stay on that device and browser. Settings (volume, text speed, objective, marker, fullscreen) are saved separately,
 so they survive starting a new game. `src/systems/SaveGame.js` has a version number and an `upgradeSave` hook
@@ -204,6 +206,8 @@ the **Sounds** volume. Music and ambience load when first needed, so the game st
 | `mus_apartment` | Home: felt piano |
 | `mus_title` | The title sting (the logo lands on its big hit) |
 | `mus_intro` | The Dullsville intro: a lo-fi hip-hop beat with a horn hook, a drop, a breakdown and a tape stop |
+| `mus_train` | Chapter 1, the train: slow Rhodes over brushes; the melody never quite resolves |
+| `mus_dream` | Chapter 1, the dream: beatless pads and bells, slightly warped |
 
 ## The Dullsville intro
 
@@ -213,6 +217,31 @@ the motel and the road out of town) while short title cards appear in time with 
 their timing are in `src/data/intro.json` (in bars of the music) and can be reworded freely. The camera
 shots are points named `shot_<name>_a` / `_b` in the map, set in `tools/art/townMap.mjs`.
 Press any key (or tap) twice to skip it.
+
+## Chapter 1, sequence 1: The Train
+
+The intro's end card ("CHAPTER ONE / The Train") now leads straight into chapter 1. Sequence 1 is a cutscene
+with no gameplay, in four scenes under `src/scenes/chapter1/`:
+
+| Scene | What happens |
+| --- | --- |
+| `TrainExteriorScene` `opening` | The train crosses the fields on the town map (checkpoint) |
+| `TrainInteriorScene` `ride` | Todd in his seat by the window, three thoughts; the camera drifts to the window |
+| `FlashbackScene` | The night before, in the prologue's apartment (faded colours): two thoughts, then lamp off and bed |
+| `DreamScene` | A blurred, warped dream; the woman is a silhouette with no name; Todd's answer is cut off on "D" |
+| `TrainInteriorScene` `arriving` | Awake. "Dullsville station", the train brakes until the station sign stops in his window, he gets off (checkpoint) |
+| `TrainExteriorScene` `arrival` | He steps onto the platform: "What am I doing here?" The train leaves; end card (checkpoint `arrived`) |
+
+- Shared cutscene helpers live in `src/systems/Cinematic.js` (waits, tweens, dialogue, fades, the letterbox
+  bars, which UIScene draws, and the camera looks for memories and dreams). Every chapter 1 scene uses them.
+- New story flags: `chapter1Started`, `arrivedDullsville`. Older saves simply have them switched off.
+- Sequence 2 starts from the `TrainExteriorScene` / `arrived` save: Todd standing on the platform.
+- `storyConfig.protagonistName` is now **Todd**, so his name tab in the prologue reads Todd too.
+- New art (all generated): Todd in his navy coat (`player_coat`, the coat from the apartment's coat rack)
+  and its portraits; seated sprite sheets (`*_seated.png`, 2 frames: facing ahead, looking out of the window);
+  the dream woman (always drawn as a silhouette); the carriage, its door and the views through the windows
+  (`tools/art/train.mjs`); the bed with Todd asleep. New sounds: `amb_train`, `pa_chime`, `train_brake`, `train_door`.
+- The debug overlay (` or F2) can jump to each chapter 1 scene.
 
 ## Maps (Tiled)
 
@@ -238,4 +267,5 @@ adds the tutorial, customers and manager.
 - [x] 10. The box at home: close-up, the ticket, the initials card, the flashback, the title reveal
 - [x] 11. Main menu, pause menu, settings, saving and Continue
 - [x] Extra: music and sound effects for every scene; the town of Dullsville and its intro
+- [x] Chapter 1, sequence 1: The Train
 - [ ] 12–15. See the brief, section 18

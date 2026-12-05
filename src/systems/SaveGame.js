@@ -61,11 +61,15 @@ export function deleteSave() {
 }
 
 // A short description of the save for the main menu, e.g. "Home".
+// "Scene:spawn" entries win over plain "Scene" ones.
 const PLACES = {
   StoreScene: 'The store', CCTVScene: 'The back room', StreetScene: 'The street',
   ApartmentScene: 'Home', IntroScene: 'Dullsville',
+  TrainExteriorScene: 'The train', TrainInteriorScene: 'The train',
+  'TrainExteriorScene:arrived': 'Dullsville station',
 };
 export function describeSave() {
   const data = readSave();
-  return data ? PLACES[data.resume.scene] ?? '' : '';
+  if (!data) return '';
+  return PLACES[`${data.resume.scene}:${data.resume.spawn}`] ?? PLACES[data.resume.scene] ?? '';
 }

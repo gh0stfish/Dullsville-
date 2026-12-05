@@ -418,6 +418,54 @@ function storeChime() {
   return finish(s, 0.6);
 }
 
+// ---------------------------------------------------------------------------
+// Chapter 1: the train
+// ---------------------------------------------------------------------------
+
+// The station announcement's chime: three falling notes through a small,
+// boxy loudspeaker.
+function paChime() {
+  const s = new Stereo(seconds(3.2));
+  [['E5', 0], ['C5', 0.42], ['G4', 0.84]].forEach(([n, at]) => s.add(I.bell(n, { decay: 1.1, velocity: 0.7 }), seconds(at), 1, 0));
+  s.apply((ch) => { highpass(ch, 380, 0.8); lowpass(ch, 3200, 0.9); saturate(ch, 1.4); });
+  s.addStereo(reverb(s, { room: 0.55, damp: 0.6 }), 0.35);
+  return finish(s, 0.6);
+}
+
+// Brakes: a long metal squeal that wobbles and fades, the rumble dying away,
+// and a sigh of air as the train comes to rest.
+function trainBrake() {
+  const len = 4.2;
+  const n = seconds(len);
+  const squeal = osc('sine', (t) => 2150 + 60 * Math.sin(t * 23) + 25 * Math.sin(t * 61) - 90 * t, n);
+  const squeal2 = osc('sine', (t) => 3240 + 40 * Math.sin(t * 17), n);
+  const metal = mixMono([squeal, 1], [squeal2, 0.35]);
+  multiply(metal, adsr(n, { a: 0.6, d: 0.4, s: 0.7, r: 0.9, gate: 3.1, curve: 2 }));
+  for (let i = 0; i < n; i++) metal[i] *= 0.75 + 0.25 * Math.sin((i / SR) * 9.3);
+  const rumble = lowpass(brownNoise(n, makeRng(41)), 180);
+  for (let i = 0; i < n; i++) rumble[i] *= Math.max(0, 1 - (i / SR) / 3.4);
+  const air = highpass(noise(seconds(1.1), makeRng(42)), 2500);
+  multiply(air, adsr(air.length, { a: 0.02, d: 0.3, s: 0.5, r: 0.6, gate: 0.4 }));
+  const out = mixMono([metal, 0.16], [rumble, 0.9]);
+  addInto(out, air, seconds(3.2), 0.25);
+  return finish(mono(out, { room: 0.35 }), 0.6);
+}
+
+// The sliding door: a hiss of air, then the panel rolling along its runner.
+function trainDoor() {
+  const hiss = highpass(noise(seconds(0.5), makeRng(51)), 1800);
+  multiply(hiss, adsr(hiss.length, { a: 0.01, d: 0.15, s: 0.4, r: 0.2, gate: 0.25 }));
+  const n = seconds(0.6);
+  const roll = bandpass(pinkNoise(n, makeRng(52)), 700, 1.5);
+  multiply(roll, adsr(n, { a: 0.05, d: 0.2, s: 0.7, r: 0.15, gate: 0.4 }));
+  const thunk = burst(0.12, { band: 260, q: 1.4, decay: 0.03, seed: 53 });
+  const out = new Float32Array(seconds(1.1));
+  addInto(out, hiss, 0, 0.5);
+  addInto(out, roll, seconds(0.15), 0.6);
+  addInto(out, thunk, seconds(0.72), 0.9);
+  return finish(mono(out, { room: 0.25 }), 0.7);
+}
+
 export const SFX = {
   ui_move: () => blip(880, 'triangle', 0.04),
   ui_select: () => chime(['C6', 'G6'], { gap: 0.06, decay: 0.25, room: 0.2 }),
@@ -460,6 +508,9 @@ export const SFX = {
   coffee_off: coffeeOff,
   light_switch: lightSwitch,
   clock_bell: clockBell,
+  pa_chime: paChime,
+  train_brake: trainBrake,
+  train_door: trainDoor,
 };
 
 // ---------------------------------------------------------------------------
@@ -592,8 +643,31 @@ function apartmentAmbience() {
   return crossfadeLoop(s, loop).normalize(0.5);
 }
 
+// Inside the train: the rumble of the wheels, the wind, and the clack of the
+// rail joints (two pairs of wheels each time: da-dum... da-dum).
+function trainAmbience() {
+  const len = 12;
+  const loop = seconds(len);
+  const n = loop + seconds(3);
+  const s = new Stereo(n);
+  s.add(lowpass(brownNoise(n, makeRng(61)), 160), 0, 0.9, 0);
+  s.add(bandpass(pinkNoise(n, makeRng(62)), 900, 0.6), 0, 0.05, 0.4);     // wind past the windows
+  s.add(mixMono([osc('sine', 46, n), 0.6], [osc('sine', 92, n), 0.2]), 0, 0.05, 0);
+  const clack = (seed) => mixMono([burst(0.08, { band: 900, q: 1.2, decay: 0.02, seed }), 1], [burst(0.12, { band: 220, q: 1, decay: 0.04, seed: seed + 1 }), 1.2]);
+  // One joint every 1.5 s, so the pattern repeats exactly when the loop does.
+  for (let t = 0.2; t < len + 2; t += 1.5) {
+    s.add(clack(Math.round(t * 10)), seconds(t), 0.32, -0.15);
+    s.add(clack(Math.round(t * 10) + 5), seconds(t + 0.17), 0.26, -0.15);
+    s.add(clack(Math.round(t * 10) + 9), seconds(t + 0.72), 0.2, 0.2);
+    s.add(clack(Math.round(t * 10) + 13), seconds(t + 0.89), 0.16, 0.2);
+  }
+  s.addStereo(reverb(s, { room: 0.35, damp: 0.8 }), 0.12);
+  return crossfadeLoop(s, loop).normalize(0.5);
+}
+
 export const AMBIENCE = {
   amb_store: storeAmbience,
   amb_street: streetAmbience,
   amb_apartment: apartmentAmbience,
+  amb_train: trainAmbience,
 };

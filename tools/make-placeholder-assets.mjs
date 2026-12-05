@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { PixelImage } from './lib/PixelImage.mjs';
 import { PALETTE } from '../src/data/palette.js';
 import { makeFont } from './art/font.mjs';
-import { CHARACTERS, makeCharacterSheet } from './art/characters.mjs';
+import { CHARACTERS, makeCharacterSheet, SEATED_CHARACTERS, makeSeatedSheet } from './art/characters.mjs';
 import { makeTileset } from './art/tiles.mjs';
 import { PROPS, makeProp } from './art/props.mjs';
 import { makeStoreMap } from './art/maps.mjs';
@@ -62,6 +62,8 @@ function makePaletteFiles() {
 
 makeFont(out);
 for (const [name, spec] of Object.entries(CHARACTERS)) makeCharacterSheet(spec).save(out(`assets/sprites/${name}.png`));
+// Sitting poses (chapter 1, the train): assets/sprites/<name>_seated.png.
+for (const name of SEATED_CHARACTERS) makeSeatedSheet(CHARACTERS[name]).save(out(`assets/sprites/${name}_seated.png`));
 makeTileset().save(out('assets/tilesets/placeholder-tiles.png'));
 
 // Props, plus a small list the game reads to know their sizes and footprints.

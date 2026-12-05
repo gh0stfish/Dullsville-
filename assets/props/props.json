@@ -1182,5 +1182,53 @@
   "base": 0,
   "wall": false,
   "glow": false
+ },
+ {
+  "name": "train_interior",
+  "width": 360,
+  "height": 96,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "train_door",
+  "width": 14,
+  "height": 44,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "train_view_far",
+  "width": 160,
+  "height": 36,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "train_view_near",
+  "width": 192,
+  "height": 36,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "train_view_platform",
+  "width": 320,
+  "height": 36,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "bed_sleeping",
+  "width": 38,
+  "height": 46,
+  "base": 34,
+  "wall": false,
+  "glow": false
  }
 ]

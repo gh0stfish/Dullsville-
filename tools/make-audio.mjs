@@ -25,7 +25,7 @@ const filters = process.argv.slice(2);
 // kind: which volume setting controls it. loop: plays round and round.
 // volume: its level in the mix (so the game sounds balanced at 100%).
 const JOBS = [
-  ...Object.entries(MUSIC).map(([key, make]) => ({ key, make, kind: 'music', loop: key !== 'mus_intro' && key !== 'mus_title', volume: { mus_store_radio: 0.32, mus_street: 0.42, mus_apartment: 0.55, mus_menu: 0.7 }[key] ?? 0.9 })),
+  ...Object.entries(MUSIC).map(([key, make]) => ({ key, make, kind: 'music', loop: key !== 'mus_intro' && key !== 'mus_title', volume: { mus_store_radio: 0.32, mus_street: 0.42, mus_apartment: 0.55, mus_menu: 0.7, mus_train: 0.5, mus_dream: 0.6 }[key] ?? 0.9 })),
   ...Object.entries(AMBIENCE).map(([key, make]) => ({ key, make, kind: 'ambience', loop: true, volume: 0.65 })),
   ...Object.entries(SFX).map(([key, make]) => ({ key, make, kind: 'sfx', loop: false, volume: 1 })),
 ];

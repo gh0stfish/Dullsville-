@@ -20,6 +20,9 @@ const MAX_BOX_WIDTH = 352;                  // on wide screens, keep lines a com
 const PORTRAIT_SIZE = 48;
 const BLIP_EVERY = 3;                       // letters between blips
 const PUNCTUATION_PAUSE_MS = { '.': 160, '!': 160, '?': 160, ',': 70 };
+// An "interrupt" line (see dialogue.json) is cut off this soon after its last
+// letter appears, without waiting for a key press.
+const INTERRUPT_HOLD_MS = 160;
 
 const COLOURS = {
   speech: { fill: PALETTE.plumDark, alpha: 0.95, border: PALETTE.cream, text: PALETTE.cream },
@@ -76,6 +79,7 @@ export class DialogueBox {
       this.finishTyping();
       return;
     }
+    if (this.line?.interrupt) return;   // it cuts itself off (see cutOff)
     Sfx.advance();
     this.lineIndex += 1;
     if (this.lineIndex < this.lines.length) this.showLine(this.lines[this.lineIndex]);
@@ -86,6 +90,7 @@ export class DialogueBox {
   // to end (used when a scene ends: its story must not carry on into the next one).
   close({ notify = true } = {}) {
     this.isOpen = false;
+    this.cancelCutOff();
     // Remembered so other scenes can ignore the same key press that closed it
     // (their keyboard handlers run in the same frame, after this one).
     this.closedAt = performance.now();
@@ -100,6 +105,8 @@ export class DialogueBox {
     const BOX = this.box;
     const shownBefore = this.shownLetters;
     const isThought = line.type === 'thought';
+    if (!keepProgress) this.cancelCutOff();
+    this.line = line;
     const colours = isThought ? COLOURS.thought : COLOURS.speech;
     const speaker = SPEAKERS[line.speaker] ?? { name: line.speaker ?? '', colour: PALETTE.cream };
     this.isThought = isThought;
@@ -139,7 +146,7 @@ export class DialogueBox {
       // Re-wrapping can move letters between lines, but the count still matches.
       this.shownLetters = Math.min(shownBefore, this.fullText.length);
       this.body.setText(this.fullText.slice(0, this.shownLetters));
-      this.nextArrow.setVisible(!this.isTyping());
+      this.nextArrow.setVisible(!this.isTyping() && !line.interrupt);
     }
     if (TEXT_SPEEDS[settings.textSpeed] === Infinity) this.finishTyping();
   }
@@ -166,7 +173,29 @@ export class DialogueBox {
   finishTyping() {
     this.shownLetters = this.fullText.length;
     this.body.setText(this.fullText);
-    this.nextArrow.setVisible(true);
+    this.lineFinished();
+  }
+
+  // The whole line is showing: wait for the player, or (an interrupt line)
+  // cut it off straight away.
+  lineFinished() {
+    if (!this.line?.interrupt) { this.nextArrow.setVisible(true); return; }
+    this.nextArrow.setVisible(false);
+    if (this.cutOffTimer) return;
+    this.cutOffTimer = this.scene.time.delayedCall(INTERRUPT_HOLD_MS, () => this.cutOff());
+  }
+
+  cutOff() {
+    this.cutOffTimer = null;
+    if (!this.isOpen) return;
+    this.lineIndex += 1;
+    if (this.lineIndex < this.lines.length) this.showLine(this.lines[this.lineIndex]);
+    else this.close();
+  }
+
+  cancelCutOff() {
+    this.cutOffTimer?.remove();
+    this.cutOffTimer = null;
   }
 
   // Called every frame by UIScene.
@@ -192,7 +221,7 @@ export class DialogueBox {
       if (pause && this.fullText[this.shownLetters] === ' ') { this.waitMs = pause; this.letterProgress = 0; break; }
     }
     this.body.setText(this.fullText.slice(0, this.shownLetters));
-    if (!this.isTyping()) this.nextArrow.setVisible(true);
+    if (!this.isTyping()) this.lineFinished();
   }
 }
 

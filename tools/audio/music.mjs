@@ -458,6 +458,78 @@ export function titleSting() {
   return s.normalize(0.9);
 }
 
+// ---------------------------------------------------------------------------
+// CHAPTER 1: THE TRAIN. Morning, a long way from the city. Soft Rhodes over a
+// slow pad, a brushed pulse like the rails, the motif asking its question.
+// ---------------------------------------------------------------------------
+
+export function trainTrack() {
+  const work = new Song({ bpm: 72, bars: 16, tail: 6, swing: 0.58 });
+  const length = seconds(work.duration);
+  const rng = makeRng(303);
+  for (let bar = 0; bar < 16; bar++) {
+    const { root, chord } = PROGRESSION[bar % 4];
+    chord.forEach((n, i) => work.put('pads', I.pad(n, work.beats(4.2), { attack: 1.4, release: 2.4, cutoff: 1100, seed: bar * 4 + i }), bar, 0, 0.12, (i - 1.5) * 0.45));
+    work.put('bass', I.subBass(up(root, 12), work.beats(3.6), { drive: 1.1, tone: 380 }), bar, 0, 0.3);
+    // Rhodes: the chord broken up, gently, a little different each bar.
+    [0, 1.5, 2.5].forEach((b, k) => {
+      if (k > 0 && rng.chance(0.3)) return;
+      work.put('keys', I.epiano(chord[(k + bar) % chord.length], work.beats(1.8), { velocity: 0.35 + 0.15 * rng.next(), bright: 0.7 }), bar, b, 0.45, rng.range(-0.5, 0.5));
+    });
+    // A soft brushed pulse, like the rail joints going by.
+    if (bar >= 2) {
+      work.put('drums', I.brush({ seed: bar * 3 }), bar, 0, 0.22, -0.2);
+      work.put('drums', I.brush({ seed: bar * 3 + 1 }), bar, 0.5, 0.12, -0.2);
+      work.put('drums', I.brush({ seed: bar * 3 + 2 }), bar, 2, 0.2, 0.2);
+      work.put('drums', I.brush({ seed: bar * 3 + 2 }), bar, 2.5, 0.1, 0.2);
+    }
+  }
+  // The motif, unresolved (it stops on the G and waits).
+  for (const start of [4, 12]) {
+    [[0, 1, 'C5'], [1, 1, 'Eb5'], [2, 1.5, 'F5'], [4, 3, 'G5']].forEach(([b, len, n]) =>
+      work.put('lead', I.vibes(n, work.beats(len), { velocity: 0.5 }), start, b, 0.45, 0.25));
+  }
+  work.bus('keys').apply((ch) => wow(ch, { depth: 0.0018, rate: 0.4 }));
+  const verbIn = new Stereo(work.length);
+  verbIn.addStereo(work.bus('keys'), 0.6); verbIn.addStereo(work.bus('lead'), 0.9); verbIn.addStereo(work.bus('pads'), 0.3);
+  const verb = reverb(verbIn, { room: 0.9, damp: 0.5 });
+  const out = master(work, { lofi: 7500, glue: false, drive: 1 });
+  send(out, verb, 0.8);
+  const looped = foldTail(out, length);
+  looped.addStereo(noiseBed(length, (n) => I.vinyl(n / SR, { crackles: 3, hiss: 0.006 }), 0.5));
+  return looped.normalize(0.7);
+}
+
+// ---------------------------------------------------------------------------
+// CHAPTER 1: THE DREAM. No beat: a warm haze of pads, slow bells, the motif
+// far away and slightly out of tune, everything drowned in reverb.
+// ---------------------------------------------------------------------------
+
+export function dreamTrack() {
+  const work = new Song({ bpm: 50, bars: 8, tail: 10 });
+  const length = seconds(work.duration);
+  const CHORDS = [
+    I.chord('F3 Ab3 C4 G4'), I.chord('Db3 F3 Ab3 C4'), I.chord('Bb2 Db3 F3 C4'), I.chord('Db3 F3 Ab3 Eb4'),
+  ];
+  for (let bar = 0; bar < 8; bar++) {
+    const chord = CHORDS[Math.floor(bar / 2) % 4];
+    if (bar % 2 === 0) chord.forEach((n, i) => work.put('pads', I.pad(n, work.beats(8.5), { attack: 3, release: 4, cutoff: 1500, detune: 0.012, seed: 70 + bar + i }), bar, 0, 0.14, (i - 1.5) * 0.6));
+    work.put('bells', I.bell(up(chord[(bar * 3) % 4], 24), { decay: 3, velocity: 0.3 }), bar, 1, 0.25, bar % 2 ? 0.5 : -0.5);
+  }
+  [[2, 0, 'C6'], [2, 1, 'Eb6'], [2, 2, 'F6'], [6, 0, 'C6'], [6, 1.5, 'Eb6']].forEach(([bar, b, n]) =>
+    work.put('bells', I.vibes(n, work.beats(2), { velocity: 0.35, tremolo: 3 }), bar, b, 0.35, 0.2));
+  work.bus('bells').apply((ch) => wow(ch, { depth: 0.006, rate: 0.25, flutter: 0.001 }));
+  work.bus('pads').apply((ch) => wow(ch, { depth: 0.004, rate: 0.18 }));
+  const verb = reverb(work.bus('bells'), { room: 0.97, damp: 0.3 });
+  const padVerb = reverb(work.bus('pads'), { room: 0.95, damp: 0.5 });
+  const out = master(work, { lofi: 5000, glue: false, drive: 1 });
+  send(out, verb, 1.1);
+  send(out, padVerb, 0.6);
+  const looped = foldTail(out, length);
+  looped.addStereo(noiseBed(length, (n) => lowpass(pinkNoise(n), 1200), 0.05));
+  return looped.normalize(0.65);
+}
+
 export const MUSIC = {
   mus_intro: introTrack,
   mus_menu: menuTrack,
@@ -465,4 +537,6 @@ export const MUSIC = {
   mus_street: streetTrack,
   mus_apartment: apartmentTrack,
   mus_title: titleSting,
+  mus_train: trainTrack,
+  mus_dream: dreamTrack,
 };

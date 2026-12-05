@@ -10,7 +10,7 @@ import * as Phaser from 'phaser';
 // upgraded or safely ignored instead of breaking the game (milestone 11).
 export const SAVE_VERSION = 1;
 
-// Every story flag in the prologue, in story order. Using a flag name that is
+// Every story flag, in story order. Using a flag name that is
 // not listed here prints a warning, which catches typos early.
 export const STORY_FLAGS = [
   'customerServed',   // served the tutorial customer
@@ -33,6 +33,9 @@ export const STORY_FLAGS = [
   'arrivedHome',
   'openedBox',
   'prologueComplete',
+  // Chapter 1, sequence 1: the train.
+  'chapter1Started',
+  'arrivedDullsville',   // got off the train at Dullsville station
 ];
 
 class GameState extends Phaser.Events.EventEmitter {
