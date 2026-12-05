@@ -11,6 +11,7 @@ import { InteractionSystem } from '../systems/InteractionSystem.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
+import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 
 export class TestRoomScene extends Phaser.Scene {
@@ -29,6 +30,7 @@ export class TestRoomScene extends Phaser.Scene {
     this.controls = new Controls(this);
     // Until the pause menu exists (milestone 11), pause goes back to the menu.
     this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('notebook', () => openNotebook(this, this.controls));
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(room);

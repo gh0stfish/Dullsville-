@@ -339,5 +339,141 @@
   "passerby_jogger": {
     "speaker": "passerby",
     "lines": ["(puff) ...Evening! (puff)"]
+  },
+
+  "thought_home_arrive": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Home.",
+      "There. Now it's just a box of cereal on a kitchen table."
+    ]
+  },
+
+  "thought_box_m9": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Lighter than it should be. Something slides around inside when I tilt it."]
+  },
+
+  "apt_sink": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["One plate. One bowl. One spoon. Washed and put away."]
+  },
+
+  "apt_stove": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I should cook more. I say that every night."]
+  },
+
+  "apt_clipping": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "An old clipping, held on by a magnet.",
+      "\"CONVICTION OVERTURNED. QUESTIONS FOR CITY DETECTIVES.\"",
+      "I don't know why I keep it where I see it every morning."
+    ]
+  },
+
+  "apt_bathroom": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Bathroom. Nothing to investigate in there."]
+  },
+
+  "apt_table": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Two chairs. I only ever use the one."]
+  },
+
+  "apt_window": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The city never quite goes dark."]
+  },
+
+  "apt_tv": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Nothing on. There's never anything on."]
+  },
+
+  "apt_trainee_photo": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Me and the kid. First case together.",
+      "The sun caught the lens right over that face. Never did get a better one."
+    ]
+  },
+
+  "apt_crossword": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Yesterday's crossword. Seven across: \"Gone, but not forgotten.\"",
+      "I left that one blank."
+    ]
+  },
+
+  "apt_sofa": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I've fallen asleep on there in my clothes more nights than I'd admit."]
+  },
+
+  "apt_coat": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My good coat. I haven't had anywhere good to wear it."]
+  },
+
+  "apt_badge": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Keys. Wallet. Badge.",
+      "It doesn't open any doors now. I carry it anyway."
+    ]
+  },
+
+  "apt_front_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I'm not going back out there tonight."]
+  },
+
+  "apt_bed": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Soon.",
+      "...After I look at that box."
+    ]
+  },
+
+  "apt_frame": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Face down.",
+      "...I keep meaning to put it away."
+    ]
+  },
+
+  "apt_print": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "It came with the flat. I never took it down.",
+      "Never put anything up, either."
+    ]
+  },
+
+  "apt_wardrobe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Shirts. All the same shade of grey."]
+  },
+
+  "apt_case_file": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "The file. Taped shut. CLOSED, in my own handwriting.",
+      "Not tonight."
+    ]
+  },
+
+  "apt_award": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "A drawer of things I don't use.",
+      "\"Detective of the Year.\" It lives in here now."
+    ]
   }
 }

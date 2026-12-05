@@ -161,4 +161,5 @@ adds the tutorial, customers and manager.
 - [x] 6. The mysterious man (loop, box swap, recorded for the footage)
 - [x] 7. CCTV back room and footage viewer (three cameras, scrub, mark the swap)
 - [x] 8. Night street: lit shop fronts, pedestrians, passing cars, the figure at the far end
-- [ ] 9–15. See the brief, section 18
+- [x] 9. Apartment: arrival cutscene, six storytelling objects, notebook screen (N / Tab, or the notebook button on phones)
+- [ ] 10–15. See the brief, section 18

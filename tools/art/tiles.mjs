@@ -42,11 +42,13 @@ export const TILES = [
   { name: 'floor_backroom', draw: (d) => {
     d.fill(C.greyDark); d.speckle(C.grey, 10, 4); d.speckle(C.slate, 10, 5);
   } },
+  // Wooden floorboards: two long boards per tile, joints far apart, a little grain.
   { name: 'floor_apartment', draw: (d) => {
     d.fill(C.tan);
-    for (const y of [3, 7, 11, 15]) d.rect(0, y, 16, 1, C.brown);
-    d.rect(5, 0, 1, 3, C.brown); d.rect(12, 4, 1, 3, C.brown); d.rect(2, 8, 1, 3, C.brown); d.rect(9, 12, 1, 3, C.brown);
-    d.speckle(C.amber, 8, 6);
+    d.rect(0, 8, 16, 7, C.amber); d.speckle(C.tan, 10, 6);
+    d.rect(0, 7, 16, 1, C.brown); d.rect(0, 15, 16, 1, C.brown);    // gaps between boards
+    d.rect(11, 0, 1, 7, C.brown); d.rect(4, 8, 1, 7, C.brown);      // board ends
+    d.rect(2, 3, 5, 1, C.amber); d.rect(13, 11, 2, 1, C.tan); d.rect(7, 12, 3, 1, C.tan);   // grain
   } },
   { name: 'pavement', draw: (d) => {
     d.fill(C.grey); d.rect(0, 7, 16, 1, C.greyDark); d.rect(0, 15, 16, 1, C.greyDark);
@@ -120,6 +122,32 @@ export const TILES = [
     d.fill(C.slate); d.speckle(C.greyDark, 12, 50);
     d.rect(4, 4, 8, 8, C.greyDark); d.rect(3, 5, 10, 6, C.greyDark); d.rect(5, 5, 6, 6, C.slate);
     d.rect(5, 7, 6, 1, C.greyDark); d.rect(5, 9, 6, 1, C.greyDark);
+  } },
+
+  // --- The apartment (milestone 9): cool blue-grey walls, a little worn ---
+  { name: 'wall_apt_upper', collides: true, draw: (d) => {
+    d.fill(C.navy); d.speckle(C.indigo, 14, 51);
+    d.rect(0, 0, 16, 2, C.indigo);                                     // shadow under the ceiling
+    d.rect(3, 4, 1, 1, C.indigo); d.rect(11, 8, 1, 1, C.indigo); d.rect(7, 12, 1, 1, C.indigo);   // faint wallpaper dots
+  } },
+  { name: 'wall_apt_lower', collides: true, draw: (d) => {
+    d.fill(C.navy); d.speckle(C.indigo, 10, 52);
+    d.rect(0, 5, 16, 1, C.cream); d.rect(0, 6, 16, 1, C.silver);      // dado rail
+    d.rect(0, 7, 16, 6, C.dusk); d.rect(0, 7, 16, 1, C.mauve); d.speckle(C.plum, 4, 53);
+    d.rect(0, 13, 16, 2, C.cream); d.rect(0, 15, 16, 1, C.silver);    // skirting board
+  } },
+  { name: 'floor_kitchen', draw: (d) => {
+    d.fill(C.silver); d.rect(0, 0, 8, 8, C.grey); d.rect(8, 8, 8, 8, C.grey);   // chequered lino
+    d.speckle(C.cream, 4, 54); d.speckle(C.greyDark, 3, 55);
+  } },
+  // A second floorboard tile with the board ends elsewhere, mixed in so the
+  // floor doesn't look like a brick pattern.
+  { name: 'floor_apartment_b', draw: (d) => {
+    d.fill(C.tan);
+    d.rect(0, 8, 16, 7, C.amber); d.speckle(C.tan, 10, 56);
+    d.rect(0, 7, 16, 1, C.brown); d.rect(0, 15, 16, 1, C.brown);
+    d.rect(14, 8, 1, 7, C.brown);
+    d.rect(6, 2, 4, 1, C.amber); d.rect(1, 11, 3, 1, C.tan);
   } },
 ];
 

@@ -6,5 +6,11 @@
   ],
   "loop_no_purchase": { "kind": "case", "text": "A man walked a full loop of the store and bought nothing.", "tags": ["stranger", "store"] },
   "box_swap": { "kind": "case", "text": "He swapped a cereal box. Old trick.", "tags": ["stranger", "cereal_box"] },
-  "took_box": { "kind": "case", "text": "Took the swapped box home. Not sure why.", "tags": ["cereal_box"] }
+  "took_box": { "kind": "case", "text": "Took the swapped box home. Not sure why.", "tags": ["cereal_box"] },
+  "award": { "kind": "personal", "text": "Detective of the Year. Kept in a drawer, not on a wall.", "tags": ["past", "career"] },
+  "trainee_photo": { "kind": "personal", "text": "Photo: me and my trainee, first case. Glare hides the face.", "tags": ["past", "trainee"] },
+  "clipping": { "kind": "personal", "text": "Clipping: \"Conviction overturned.\" Still on the fridge.", "tags": ["past", "wrongful_conviction"] },
+  "badge": { "kind": "personal", "text": "My old badge. Still carry it. Habit.", "tags": ["past", "career"] },
+  "case_file": { "kind": "personal", "text": "The last case file. Taped shut. CLOSED. Not tonight.", "tags": ["past", "wrongful_conviction"] },
+  "frame": { "kind": "personal", "text": "A photo frame, face down. Leave it.", "tags": ["past", "girlfriend"] }
 }

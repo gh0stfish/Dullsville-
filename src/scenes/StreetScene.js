@@ -16,6 +16,7 @@ import { Controls } from '../systems/Controls.js';
 import { InteractionSystem } from '../systems/InteractionSystem.js';
 import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
+import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 
 // Pedestrians: who can appear, how many at once, and how often.
@@ -66,6 +67,7 @@ export class StreetScene extends Phaser.Scene {
 
     this.controls = new Controls(this);
     this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('notebook', () => openNotebook(this, this.controls));
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(this.room);
     this.addHomeDoor();

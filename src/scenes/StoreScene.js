@@ -33,7 +33,7 @@ import { buildTiledMap } from '../systems/TiledMap.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { Sfx } from '../systems/Sfx.js';
 import { FootageRecorder } from '../systems/Footage.js';
-import { addNotebookEntry } from '../systems/Notebook.js';
+import { addNotebookEntry, openNotebook } from '../systems/Notebook.js';
 
 // Timings, in milliseconds.
 const INTRO_DELAY = 700;             // after the fade-in, before the first thought
@@ -69,6 +69,7 @@ export class StoreScene extends Phaser.Scene {
     this.controls = new Controls(this);
     // Until the pause menu exists (milestone 11), pause goes back to the menu.
     this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('notebook', () => openNotebook(this, this.controls));
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(this.room);

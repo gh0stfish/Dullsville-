@@ -1,5 +1,5 @@
 // On-screen controls for phones and tablets: a joystick on the left, an
-// interact button (E) and a pause button on the right.
+// interact button (E), and pause and notebook buttons on the right.
 //
 // They are plain HTML laid over the game, not Phaser objects, because:
 //  - they stay sharp at any screen size, and
@@ -34,9 +34,13 @@ const STYLE = `
   #touch-controls .interact.highlight { border-color: #d3a068; box-shadow: 0 0 0 3px rgba(211,160,104,0.45); }
   #touch-controls .pause { right: max(3vmin, env(safe-area-inset-right)); top: 3vmin;
     width: 11vmin; height: 11vmin; font-size: 4.5vmin; }
+  #touch-controls .notebook { right: calc(max(3vmin, env(safe-area-inset-right)) + 14vmin); top: 3vmin;
+    width: 11vmin; height: 11vmin; }
+  #touch-controls .notebook svg { width: 62%; height: 62%; }
   #touch-controls.menu .zone, #touch-controls.menu .stick, #touch-controls.menu .interact,
-  #touch-controls.menu .pause { display: none; }
-  #touch-controls.dialogue .zone, #touch-controls.dialogue .stick, #touch-controls.dialogue .interact { display: none; }
+  #touch-controls.menu .pause, #touch-controls.menu .notebook { display: none; }
+  #touch-controls.dialogue .zone, #touch-controls.dialogue .stick, #touch-controls.dialogue .interact,
+  #touch-controls.dialogue .notebook { display: none; }
 `;
 
 class TouchControls extends Phaser.Events.EventEmitter {
@@ -59,7 +63,12 @@ class TouchControls extends Phaser.Events.EventEmitter {
       <div class="zone"></div>
       <div class="stick"><div class="knob"></div></div>
       <div class="button interact" aria-label="Interact">E</div>
-      <div class="button pause" aria-label="Pause">II</div>`;
+      <div class="button pause" aria-label="Pause">II</div>
+      <div class="button notebook" aria-label="Notebook">
+        <svg viewBox="0 0 10 12" shape-rendering="crispEdges"><rect x="1" y="0" width="8" height="12" fill="#f2f0e5"/>
+        <rect x="1" y="0" width="2" height="12" fill="#b45252"/><rect x="4" y="3" width="4" height="1" fill="#45444f"/>
+        <rect x="4" y="5" width="4" height="1" fill="#45444f"/><rect x="4" y="7" width="3" height="1" fill="#45444f"/></svg>
+      </div>`;
     document.body.appendChild(root);
 
     this.root = root;
@@ -69,6 +78,7 @@ class TouchControls extends Phaser.Events.EventEmitter {
     this.setupJoystick(root.querySelector('.zone'));
     this.setupButton(this.interactButton, 'interact');
     this.setupButton(root.querySelector('.pause'), 'pause');
+    this.setupButton(root.querySelector('.notebook'), 'notebook');
     this.resetStickPosition();
 
     // A touch anywhere means this is a touch screen (catches tablets with a

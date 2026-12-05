@@ -25,6 +25,7 @@ export const MAPS = {
   store: 'assets/maps/store.json',
   backroom: 'assets/maps/backroom.json',
   street: 'assets/maps/street.json',
+  apartment: 'assets/maps/apartment.json',
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.

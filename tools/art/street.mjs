@@ -17,7 +17,7 @@ import { shadowOf, highlightOf } from './shading.mjs';
 // ---------------------------------------------------------------------------
 
 // Draws text in the game font; returns its width in pixels.
-function text(img, str, x, y, colour) {
+export function text(img, str, x, y, colour) {
   let cx = x;
   for (const ch of str) {
     if (ch === ' ') { cx += 3; continue; }
@@ -27,17 +27,17 @@ function text(img, str, x, y, colour) {
   }
   return cx - x - 1;
 }
-function textWidth(str) {
+export function textWidth(str) {
   return [...str].reduce((w, ch) => w + (ch === ' ' ? 3 : GLYPHS[ch].split('|')[0].length + 1), 0) - 1;
 }
 
 // Something that gives off light: drawn in the picture AND the glow image.
-function lit(img, glow, x, y, w, h, colour, glowAlpha = 255) {
+export function lit(img, glow, x, y, w, h, colour, glowAlpha = 255) {
   img.fillRect(x, y, w, h, colour);
   glow.fillRect(x, y, w, h, colour, glowAlpha);
 }
 // Takes a spot back out of the glow image (e.g. a window bar in front of a lit pane).
-function unlit(glow, x, y, w, h) {
+export function unlit(glow, x, y, w, h) {
   glow.fillRect(x, y, w, h, 0, 0);
 }
 

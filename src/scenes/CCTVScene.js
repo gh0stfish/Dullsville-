@@ -15,6 +15,7 @@ import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { addExits } from '../systems/Exits.js';
+import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 
 export class CCTVScene extends Phaser.Scene {
@@ -36,6 +37,7 @@ export class CCTVScene extends Phaser.Scene {
 
     this.controls = new Controls(this);
     this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('notebook', () => openNotebook(this, this.controls));
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(room);
     this.addMonitors(room);

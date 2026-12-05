@@ -526,5 +526,229 @@
   "base": 0,
   "wall": false,
   "glow": true
+ },
+ {
+  "name": "apt_window",
+  "width": 40,
+  "height": 32,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "radiator",
+  "width": 28,
+  "height": 12,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "kitchen_counter",
+  "width": 52,
+  "height": 28,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "wall_cupboards",
+  "width": 52,
+  "height": 14,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "stove",
+  "width": 18,
+  "height": 28,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "apt_fridge",
+  "width": 20,
+  "height": 40,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bathroom_door",
+  "width": 20,
+  "height": 34,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "dining_table",
+  "width": 34,
+  "height": 22,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "chair_left",
+  "width": 12,
+  "height": 20,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "chair_right",
+  "width": 12,
+  "height": 20,
+  "base": 5,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "cereal_on_table",
+  "width": 8,
+  "height": 11,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "tv_unit",
+  "width": 44,
+  "height": 30,
+  "base": 9,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "bookshelf",
+  "width": 32,
+  "height": 40,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "sofa_back",
+  "width": 52,
+  "height": 24,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "coffee_table",
+  "width": 30,
+  "height": 14,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "rug",
+  "width": 64,
+  "height": 34,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "floor_lamp",
+  "width": 12,
+  "height": 40,
+  "base": 3,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "coat_rack",
+  "width": 14,
+  "height": 36,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "hall_table",
+  "width": 22,
+  "height": 18,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "bed",
+  "width": 38,
+  "height": 46,
+  "base": 34,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "nightstand",
+  "width": 16,
+  "height": 24,
+  "base": 8,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "desk",
+  "width": 34,
+  "height": 24,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "wardrobe",
+  "width": 30,
+  "height": 44,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "shoe_mat",
+  "width": 32,
+  "height": 10,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "framed_print",
+  "width": 22,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "rug_small",
+  "width": 40,
+  "height": 22,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "book_stack",
+  "width": 14,
+  "height": 12,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "laundry_basket",
+  "width": 16,
+  "height": 14,
+  "base": 6,
+  "wall": false,
+  "glow": false
  }
 ]

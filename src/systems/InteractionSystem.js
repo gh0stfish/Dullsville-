@@ -12,6 +12,7 @@
 //      showIf    only available once this story flag is true
 //      hideIf    no longer available once this story flag is true
 //      setFlag   story flag to switch on after interacting
+//      notebook  id of a notebook entry (src/data/notebook.json) to add after it
 //      promptY   where to show the "E" (defaults to the top of the rectangle)
 //  - code, with add(), for characters and scripted objects.
 
@@ -20,6 +21,7 @@ import { gameState } from './GameState.js';
 import { touchControls } from './TouchControls.js';
 import { Sfx } from './Sfx.js';
 import { readProperties } from './TiledMap.js';
+import { addNotebookEntry } from './Notebook.js';
 
 // How far in front of his feet the player can reach, in pixels.
 const REACH = 12;
@@ -63,6 +65,7 @@ export class InteractionSystem {
         onInteract: async () => {
           if (props.dialogue) await this.say(props.dialogue);
           if (props.setFlag) gameState.setFlag(props.setFlag);
+          if (props.notebook) addNotebookEntry(this.scene, props.notebook);
           if (obj.name) gameState.markExamined(obj.name);
         },
       });

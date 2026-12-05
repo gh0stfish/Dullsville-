@@ -32,6 +32,7 @@ import { PROPS, makeProp } from './art/props.mjs';
 import { makeStoreMap } from './art/maps.mjs';
 import { makeBackroomMap } from './art/backroom.mjs';
 import { makeStreetMap } from './art/streetMap.mjs';
+import { makeApartmentMap } from './art/apartmentMap.mjs';
 import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 
@@ -78,5 +79,6 @@ for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui
 writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null, 1));
 writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
 writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), null, 1));
+writeFileSync(out('assets/maps/apartment.json'), JSON.stringify(makeApartmentMap(), null, 1));
 makePaletteFiles();
 console.log('Placeholder assets written to /assets.');
