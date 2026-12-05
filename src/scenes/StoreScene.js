@@ -52,6 +52,15 @@ export class StoreScene extends Phaser.Scene {
   }
 
   create(data = {}) {
+    // Phaser reuses this scene object every time the scene starts, so clear
+    // anything left over from a previous visit (or a previous game).
+    this.customer = null;
+    this.customerTimer = null;
+    this.stranger = null;
+    this.recorder = null;
+    this.swappedBox = null;
+    this.messLeft = 0;
+
     gameState.currentScene = 'StoreScene';
     fadeIn(this);
     this.ui = this.scene.get('UIScene');

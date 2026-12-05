@@ -11,6 +11,7 @@ import { PALETTE } from '../data/palette.js';
 import { DialogueBox } from '../ui/DialogueBox.js';
 import { addText } from '../ui/text.js';
 import { touchControls } from '../systems/TouchControls.js';
+import { gameState } from '../systems/GameState.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -20,6 +21,7 @@ export class UIScene extends Phaser.Scene {
   create() {
     this.dialogueBox = new DialogueBox(this);
     this.createPrompt();
+    this.createObjective();
 
     // Re-arrange when the screen size changes (e.g. a phone is rotated).
     this.scale.on('resize', (gameSize) => {
@@ -109,12 +111,42 @@ export class UIScene extends Phaser.Scene {
 
   // Closes everything; called when a gameplay scene ends.
   reset() {
-    if (this.dialogueBox.isOpen) this.dialogueBox.close();
+    if (this.dialogueBox.isOpen) this.dialogueBox.close({ notify: false });
+    touchControls.setDialogueOpen(false);
     this.tweens.killTweensOf(this.prompt);
     this.prompt.setAlpha(0);
   }
 
+  // The current objective, small and faint in the top-left corner (brief
+  // section 9), e.g. "> Check the cameras". It brightens for a moment when it
+  // changes. Hidden during dialogue, tutorial prompts, the footage viewer and
+  // the notebook, and when there is no objective.
+  createObjective() {
+    this.objectiveText = addText(this, 7, 5, '', { colour: PALETTE.silver });
+    this.objectiveBacking = this.add.rectangle(3, 3, 10, 11, PALETTE.black, 0.55).setOrigin(0);
+    this.objective = this.add.container(0, 0, [this.objectiveBacking, this.objectiveText]).setVisible(false);
+    this.shownObjective = null;
+    gameState.on('changed', () => this.refreshObjective());
+  }
+
+  refreshObjective() {
+    const id = gameState.objective;
+    if (id === this.shownObjective) return;
+    this.shownObjective = id;
+    const text = id ? this.cache.json.get('objectives')?.[id] : null;
+    this.objectiveText.setText(text ? `> ${text}` : '');
+    this.objectiveBacking.width = Math.ceil(this.objectiveText.width) + 8;
+    if (!text) return;
+    // Catch the eye: bright, then back to faint.
+    this.objectiveText.setTint(PALETTE.butter);
+    this.time.delayedCall(2500, () => this.objectiveText.setTint(PALETTE.silver));
+  }
+
   update(time, delta) {
     this.dialogueBox.update(time, delta);
+    const scenes = this.scene.manager;
+    const playing = gameState.currentScene && scenes.isActive(gameState.currentScene)
+      && !scenes.isActive('FootageScene') && !scenes.isActive('NotebookScene');
+    this.objective.setVisible(!!this.shownObjective && playing && !this.dialogueBox.isOpen && this.prompt.alpha < 0.05);
   }
 }

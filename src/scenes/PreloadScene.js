@@ -52,6 +52,6 @@ export class PreloadScene extends Phaser.Scene {
     // The UI scene (dialogue box, prompts...) runs for the whole game, drawn
     // on top of whichever scene is playing.
     this.scene.launch('UIScene');
-    this.scene.start('MainMenuScene');
+    this.scene.start('SplashScene');   // studio logo, then the main menu
   }
 }

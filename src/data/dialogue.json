@@ -158,7 +158,10 @@
   },
   "thought_bought_nothing": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
-    "lines": ["He didn't buy anything. Who walks a full loop and buys nothing?"]
+    "lines": [
+      "He didn't buy anything. Who walks a full loop and buys nothing?",
+      "The cameras would have caught him. The monitors are in the back room, through the STAFF ONLY door."
+    ]
   },
   "examine_swapped_box": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",

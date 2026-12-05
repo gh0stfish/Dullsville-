@@ -3,10 +3,10 @@
     "Objective texts by id (brief section 9). gameState.setObjective(id) picks one;",
     "milestone 12 shows the text faintly in a corner of the screen."
   ],
-  "serve_customer": "Serve the customer",
+  "serve_customer": "Serve the customer at the counter",
   "face_shelves": "Face the shelves in aisle 2",
-  "check_cameras": "Check the cameras",
-  "watch_footage": "Check the footage on the monitors",
+  "check_cameras": "Check the cameras: STAFF ONLY door, back left",
+  "watch_footage": "Use the monitors on the desk",
   "take_box": "Take the swapped cereal box (aisle 2)",
   "go_home": "Walk home (end of the street)",
   "open_box": "Open the cereal box (kitchen table)"

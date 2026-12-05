@@ -5,9 +5,14 @@ import { DEBUG_ALLOWED } from './config.js';
 import { DebugOverlay } from './systems/DebugOverlay.js';
 import { touchControls } from './systems/TouchControls.js';
 import { computeFit, fitGame, enableFullscreenOnFirstTap } from './systems/Screen.js';
+import { listenForInstallPrompt } from './systems/Install.js';
+
+// Must start listening before the browser offers installation (it can be very early).
+listenForInstallPrompt();
 
 import { BootScene } from './scenes/BootScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
+import { SplashScene } from './scenes/SplashScene.js';
 import { MainMenuScene } from './scenes/MainMenuScene.js';
 import { SettingsScene } from './scenes/SettingsScene.js';
 import { TestRoomScene } from './scenes/TestRoomScene.js';
@@ -46,7 +51,7 @@ const config = {
   },
   // The first scene in the list starts automatically. The rest wait to be started.
   scene: [
-    BootScene, PreloadScene, MainMenuScene, SettingsScene,
+    BootScene, PreloadScene, SplashScene, MainMenuScene, SettingsScene,
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TitleRevealScene,
     UIScene, PauseScene,
   ],
