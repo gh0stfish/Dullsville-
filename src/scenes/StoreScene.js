@@ -528,7 +528,7 @@ export class StoreScene extends Phaser.Scene {
     const job = (config) => this.interactions.add({ priority: 3, ...config, isAvailable: () => closing() && config.isAvailable() });
 
     // The mop and bucket, in the corner by the staff door.
-    this.mopBucket = this.add.image(MOP_BUCKET.x, MOP_BUCKET.bottom, 'prop_mop_bucket').setOrigin(0, 1).setDepth(MOP_BUCKET.bottom);
+    this.mopBucket = this.add.image(MOP_BUCKET.x, MOP_BUCKET.bottom, 'prop_store_mop_bucket').setOrigin(0, 1).setDepth(MOP_BUCKET.bottom);
     this.heldMop = this.add.image(0, 0, 'prop_held_mop').setOrigin(0.5, 1).setVisible(false);
     job({
       x: MOP_BUCKET.x - 2, y: MOP_BUCKET.bottom - 12, width: 20, height: 14, promptY: MOP_BUCKET.bottom - 30,

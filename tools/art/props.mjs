@@ -433,7 +433,7 @@ export const PROPS = [
     img.fillRect(20, 5, 5, 3, C.red); img.hLine(20, 5, 5, C.blush); img.vLine(24, 5, 3, C.silver);   // the can
   } },
   // Mop and bucket, kept by the staff door.
-  { name: 'mop_bucket', w: 16, h: 24, base: 6, draw: (img) => {
+  { name: 'store_mop_bucket', w: 16, h: 24, base: 6, draw: (img) => {
     img.vLine(9, 0, 17, C.tan); img.vLine(10, 0, 17, C.brown);                 // handle
     img.fillRect(2, 12, 12, 11, C.butter); img.hLine(2, 12, 12, highlightOf(C.butter));
     img.fillRect(3, 13, 10, 2, C.cyan); img.hLine(4, 13, 7, C.mint);           // dirty water

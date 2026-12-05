@@ -320,7 +320,7 @@
   "glow": false
  },
  {
-  "name": "mop_bucket",
+  "name": "store_mop_bucket",
   "width": 16,
   "height": 24,
   "base": 6,
