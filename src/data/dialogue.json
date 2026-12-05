@@ -66,6 +66,89 @@
     "lines": ["My shift isn't over yet."]
   },
 
+  "thought_backroom_enter": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Quiet back here. Just the hum of the monitors.", "Let's see what you were up to."]
+  },
+  "examine_monitors_idle": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Four angles of nothing much. As usual."]
+  },
+  "examine_monitors_done": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I've seen enough."]
+  },
+  "footage_help": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Find the moment he does it. Pause, and mark it.", "(Space: play/pause. Left/Right: rewind/fast-forward. C: switch camera. M: mark.)"]
+  },
+  "footage_help_touch": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Find the moment he does it. Pause, and mark it.", "(Tap the buttons below. Tap or drag the line above them to jump around.)"]
+  },
+  "footage_mark_wrong": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["No... something else. Keep watching."]
+  },
+  "footage_mark_wrong_angle": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Something's happening there... but I can't see it from this camera."]
+  },
+  "footage_hint_1": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["He spent a while in aisle two. Start there."]
+  },
+  "footage_hint_2": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Camera two. Near the end. Watch his hands."]
+  },
+  "thought_box_swap": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_shocked",
+    "lines": ["There. Out of the coat, onto the shelf. The real one goes in his pocket.", "A box swap... I haven't seen that trick in years."]
+  },
+  "thought_taking_box": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["I'm not a detective anymore.", "...So why am I taking it home?"]
+  },
+  "thought_box_in_hand": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Lighter than it should be."]
+  },
+  "examine_backroom_stock": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Stock. Mostly crisps. Someone ordered forty boxes of the lime ones."]
+  },
+  "examine_notice_board": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The staff rota. My name's on every Tuesday until the end of time."]
+  },
+  "examine_backroom_calendar": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Tuesday's circled. Every Tuesday's circled."]
+  },
+  "examine_lockers": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My locker. A spare shirt and a paperback I'll never finish."]
+  },
+  "examine_filing_cabinet": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Invoices. Years of them. Nobody's opened the bottom drawer since I started."]
+  },
+  "examine_safe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["The safe. Only {managerName} knows the code. He thinks."]
+  },
+  "examine_mop": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The mop. We've been through a lot together."]
+  },
+  "manager_end_shift": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": [
+      "Alright, that's your shift. Go home, get some sleep.",
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "...Night." }
+    ]
+  },
   "stranger_ignore": {
     "speaker": "stranger",
     "lines": [

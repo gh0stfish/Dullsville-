@@ -18,6 +18,7 @@ export const CHARACTER_SHEETS = [
 // Tiled maps: key -> file.
 export const MAPS = {
   store: 'assets/maps/store.json',
+  backroom: 'assets/maps/backroom.json',
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.
@@ -38,3 +39,4 @@ export const UI_IMAGES = ['prompt_e', 'next_arrow'];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';
 export const OBJECTIVES_FILE = 'src/data/objectives.json';
+export const NOTEBOOK_FILE = 'src/data/notebook.json';

@@ -180,6 +180,7 @@ export function makeStoreMap() {
   const spawnPoints = [
     point('player_start', 3 * T, 9 * T + 12),                       // behind the counter
     point('manager_start', 3 * T - 1, 3 * T + 10),                  // just out of the staff door
+    point('from_backroom', 3 * T - 1, 3 * T + 12),                  // coming back out of the back room
     point('customer_browse_1', 12 * T, LANE_AISLE_1),
     point('customer_browse_2', 16 * T, 4 * T + 8),
     point('mess_1', 9 * T + 8, 140),

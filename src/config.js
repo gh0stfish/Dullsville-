@@ -46,4 +46,4 @@ export const DEBUG_ALLOWED = isLocalhost || hasDebugParam;
 // Shown small in the corner of the main menu, so you can tell which build a
 // browser has loaded (GitHub Pages can serve an old copy for a few minutes).
 // Update it whenever a milestone is finished.
-export const BUILD_LABEL = 'Build: milestone 5';
+export const BUILD_LABEL = 'Build: milestone 7';

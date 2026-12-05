@@ -84,6 +84,9 @@ export class DialogueBox {
 
   close() {
     this.isOpen = false;
+    // Remembered so other scenes can ignore the same key press that closed it
+    // (their keyboard handlers run in the same frame, after this one).
+    this.closedAt = performance.now();
     this.container.setVisible(false);
     const resolve = this.resolve;
     this.resolve = null;

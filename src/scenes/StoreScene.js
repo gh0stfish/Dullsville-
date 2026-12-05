@@ -13,6 +13,9 @@
 //      box in aisle 2 and leaves without buying anything. His visit is
 //      recorded for the CCTV footage.            -> strangerEntered, strangerLeft
 //   7. Thought: "He didn't buy anything..." Objective: check the cameras.
+//      The STAFF ONLY door now leads to the back room (CCTVScene).
+//   8. Back from the footage: he takes the swapped box, the manager ends
+//      the shift, fade out to the street.          -> tookBox, shiftEnded
 //
 // Every step checks and sets story flags (GameState), never hidden variables,
 // so the debug overlay can skip ahead by switching flags on.
@@ -30,6 +33,7 @@ import { buildTiledMap } from '../systems/TiledMap.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { Sfx } from '../systems/Sfx.js';
 import { FootageRecorder } from '../systems/Footage.js';
+import { addNotebookEntry } from '../systems/Notebook.js';
 
 // Timings, in milliseconds.
 const INTRO_DELAY = 700;             // after the fade-in, before the first thought
@@ -47,7 +51,7 @@ export class StoreScene extends Phaser.Scene {
     super('StoreScene');
   }
 
-  create() {
+  create(data = {}) {
     gameState.currentScene = 'StoreScene';
     fadeIn(this);
     this.ui = this.scene.get('UIScene');
@@ -55,7 +59,9 @@ export class StoreScene extends Phaser.Scene {
     this.room = buildTiledMap(this, 'store');
     this.addLighting();
 
-    const start = this.room.getSpawnPoint('player_start');
+    // Usually behind the counter; just outside the staff door when coming
+    // back from the back room.
+    const start = this.room.getSpawnPoint(data.spawn ?? 'player_start');
     this.player = new Player(this, start.x, start.y);
     this.player.faceDirection('down');
     this.room.addColliders(this.player);
@@ -66,6 +72,7 @@ export class StoreScene extends Phaser.Scene {
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(this.room);
+    this.addStaffDoor();
 
     this.cameras.main.startFollow(this.player, true, CAMERA_LERP, CAMERA_LERP);
     this.cameras.main.setFollowOffset(0, 16);   // centre on his body, not his feet
@@ -147,6 +154,8 @@ export class StoreScene extends Phaser.Scene {
       // Coming back, or skipped ahead with the debug overlay: carry on from
       // wherever the story flags say we are.
       this.beginShelfTask();
+      if (gameState.getFlag('footageMarked') && !gameState.getFlag('tookBox')) gameState.setObjective('take_box');
+      else if (gameState.getFlag('strangerLeft') && !gameState.getFlag('footageMarked')) gameState.setObjective('check_cameras');
       if (gameState.getFlag('shelvesFaced') && !gameState.getFlag('strangerEntered')) {
         this.time.delayedCall(STRANGER_DELAY, () => this.strangerArrives());
       }
@@ -340,8 +349,27 @@ export class StoreScene extends Phaser.Scene {
     this.controls.setEnabled(false);
     this.player.stop();
     await this.ui.playDialogue('thought_bought_nothing');
+    addNotebookEntry(this, 'loop_no_purchase');
     this.controls.setEnabled(true);
     gameState.setObjective('check_cameras');
+  }
+
+  // The STAFF ONLY door: just a thought at first; after the mysterious man
+  // has left, it leads to the back room and its camera monitors.
+  addStaffDoor() {
+    const door = this.room.getObjects('interactables').find((o) => o.name === 'staff_door');
+    this.interactions.add({
+      x: door.x, y: door.y, width: door.width, height: door.height,
+      promptY: door.properties?.find((p) => p.name === 'promptY')?.value ?? door.y,
+      priority: 1,
+      isAvailable: () => gameState.getFlag('strangerLeft') && !gameState.getFlag('shiftEnded'),
+      onInteract: () => {
+        Sfx.door();
+        this.controls.setEnabled(false);
+        this.player.stop();
+        fadeToScene(this, 'CCTVScene', { spawn: 'from_store' });
+      },
+    });
   }
 
   // He takes a box out of his coat, puts it on the shelf and pockets the
@@ -385,11 +413,35 @@ export class StoreScene extends Phaser.Scene {
       priority: 2,
       isAvailable: () => !!this.swappedBox && !gameState.getFlag('tookBox'),
       onInteract: async () => {
-        // Before the footage: just a feeling. After it: he takes the box (milestone 7).
+        // Before the footage: just a feeling. After it: he takes the box.
+        if (gameState.getFlag('footageMarked')) { this.takeBox(); return; }
         gameState.markExamined('swapped_box');
         await this.interactions.say('examine_swapped_box');
       },
     });
+  }
+
+  // 8. He takes the box off the shelf, and the manager calls time on the shift.
+  async takeBox() {
+    this.controls.setEnabled(false);
+    this.player.faceDirection('up');
+    await this.player.playInteract(500);
+    Sfx.shelf();
+    this.removeFootageProp(this.swappedBox);
+    this.swappedBox = null;
+    gameState.setFlag('tookBox');
+    gameState.setObjective(null);
+    await this.ui.playDialogue('thought_box_in_hand');
+    addNotebookEntry(this, 'took_box');
+
+    await this.wait(600);
+    this.manager.faceTowards(this.player);
+    this.player.faceTowards(this.manager.x, this.manager.y);
+    await this.ui.playDialogue('manager_end_shift');
+    gameState.setFlag('shiftEnded');
+    await this.wait(300);
+    this.cameras.main.fadeOut(900, 0, 0, 0);   // a slower fade: the end of the day
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('StreetScene', { spawn: 'from_store' }));
   }
 
   // Images the security cameras should record (they need a sheetKey).

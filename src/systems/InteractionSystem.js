@@ -50,6 +50,9 @@ export class InteractionSystem {
   // Reads the map's "interactables" layer.
   addFromMap(room) {
     for (const obj of room.getObjects('interactables')) {
+      // Only plain "examine" objects; doorways and special objects (like the
+      // CCTV monitors) are set up by their scene.
+      if (obj.type && obj.type !== 'examine') continue;
       const props = readProperties(obj);
       this.add({
         name: obj.name,

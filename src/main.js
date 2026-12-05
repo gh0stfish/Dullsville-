@@ -13,6 +13,7 @@ import { SettingsScene } from './scenes/SettingsScene.js';
 import { TestRoomScene } from './scenes/TestRoomScene.js';
 import { StoreScene } from './scenes/StoreScene.js';
 import { CCTVScene } from './scenes/CCTVScene.js';
+import { FootageScene } from './scenes/FootageScene.js';
 import { StreetScene } from './scenes/StreetScene.js';
 import { ApartmentScene } from './scenes/ApartmentScene.js';
 import { TitleRevealScene } from './scenes/TitleRevealScene.js';
@@ -45,7 +46,7 @@ const config = {
   // The first scene in the list starts automatically. The rest wait to be started.
   scene: [
     BootScene, PreloadScene, MainMenuScene, SettingsScene,
-    TestRoomScene, StoreScene, CCTVScene, StreetScene, ApartmentScene, TitleRevealScene,
+    TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, TitleRevealScene,
     UIScene, PauseScene,
   ],
 };

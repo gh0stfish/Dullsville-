@@ -61,6 +61,26 @@ export class UIScene extends Phaser.Scene {
     this.prompt = this.add.container(this.scale.width / 2, 0, [this.promptBacking, this.promptBorder, this.promptText]).setAlpha(0);
   }
 
+  // A short message near the top of the screen that fades away, e.g.
+  // "Notebook updated". (Below the tutorial prompt, clear of the dialogue box
+  // and the corner buttons on phones.)
+  showToast(text) {
+    const x = this.scale.width / 2;
+    const label = addText(this, x, 24, text, { origin: [0.5, 0], colour: PALETTE.butter });
+    const backing = this.add.rectangle(x, 22, Math.ceil(label.width) + 8, 12, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
+    const toast = this.add.container(0, 0, [backing, label]).setAlpha(0);
+    this.scene.bringToTop();
+    this.tweens.chain({
+      targets: toast,
+      tweens: [
+        { alpha: 1, y: -2, duration: 250 },
+        { alpha: 1, duration: 1800 },
+        { alpha: 0, duration: 400 },
+      ],
+      onComplete: () => toast.destroy(),
+    });
+  }
+
   showPrompt(text) {
     this.promptText.setText(text);
     const width = Math.ceil(this.promptText.width) + 10;
@@ -79,6 +99,12 @@ export class UIScene extends Phaser.Scene {
   // True while something (e.g. dialogue) should stop the player moving.
   isBusy() {
     return this.dialogueBox.isOpen;
+  }
+
+  // True for a moment after a dialogue closes, so the key press that closed
+  // it doesn't also do something else (e.g. press a footage button).
+  justClosedDialogue(ms = 250) {
+    return performance.now() - (this.dialogueBox.closedAt ?? -Infinity) < ms;
   }
 
   // Closes everything; called when a gameplay scene ends.

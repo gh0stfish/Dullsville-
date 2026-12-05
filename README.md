@@ -158,4 +158,6 @@ adds the tutorial, customers and manager.
 - [x] 3. Player movement, collisions and camera in a test room
 - [x] 4. Interaction system, dialogue box, inner monologue style, story flags (+ mobile/touch support)
 - [x] 5. Store map (Tiled) with tutorial, customers and manager
-- [ ] 6–15. See the brief, section 18
+- [x] 6. The mysterious man (loop, box swap, recorded for the footage)
+- [x] 7. CCTV back room and footage viewer (three cameras, scrub, mark the swap)
+- [ ] 8–15. See the brief, section 18

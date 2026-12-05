@@ -5,5 +5,7 @@
   ],
   "serve_customer": "Serve the customer",
   "face_shelves": "Face the shelves in aisle 2",
-  "check_cameras": "Check the cameras"
+  "check_cameras": "Check the cameras",
+  "watch_footage": "Check the footage on the monitors",
+  "take_box": "Take the swapped cereal box (aisle 2)"
 }

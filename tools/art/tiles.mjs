@@ -55,6 +55,20 @@ export const TILES = [
   { name: 'road', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 8); } },
   { name: 'road_line', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 9); d.rect(1, 7, 10, 2, C.butter); } },
   { name: 'void', collides: true, draw: (d) => { d.fill(C.black); } },
+
+  // --- Back room (milestone 7): bare painted concrete, a pipe along the top ---
+  { name: 'wall_back_upper', collides: true, draw: (d) => {
+    d.fill(C.teal); d.speckle(C.moss, 10, 31); d.speckle(C.dusk, 4, 32);
+    d.rect(0, 0, 16, 2, C.moss);
+    d.rect(0, 4, 16, 3, C.grey); d.rect(0, 4, 16, 1, C.silver); d.rect(0, 6, 16, 1, C.greyDark);   // pipe
+    d.rect(12, 3, 2, 5, C.greyDark);                                                               // pipe bracket
+  } },
+  { name: 'wall_back_lower', collides: true, draw: (d) => {
+    d.fill(C.teal); d.speckle(C.moss, 10, 33);
+    d.rect(0, 9, 16, 1, C.moss);                                       // paint line
+    d.rect(0, 10, 16, 6, C.moss); d.speckle(C.greyDark, 6, 34);
+    d.rect(0, 15, 16, 1, C.black);
+  } },
 ];
 
 function tileDrawer(img, ox, oy) {

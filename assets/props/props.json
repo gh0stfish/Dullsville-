@@ -203,6 +203,69 @@
   "wall": false
  },
  {
+  "name": "cctv_desk",
+  "width": 64,
+  "height": 40,
+  "base": 14,
+  "wall": false
+ },
+ {
+  "name": "office_chair",
+  "width": 14,
+  "height": 18,
+  "base": 5,
+  "wall": false
+ },
+ {
+  "name": "metal_rack",
+  "width": 32,
+  "height": 42,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "lockers",
+  "width": 32,
+  "height": 38,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "filing_cabinet",
+  "width": 16,
+  "height": 28,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "mop_bucket",
+  "width": 14,
+  "height": 22,
+  "base": 6,
+  "wall": false
+ },
+ {
+  "name": "safe",
+  "width": 16,
+  "height": 18,
+  "base": 8,
+  "wall": false
+ },
+ {
+  "name": "notice_board",
+  "width": 30,
+  "height": 20,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "wall_calendar",
+  "width": 12,
+  "height": 14,
+  "base": 0,
+  "wall": true
+ },
+ {
   "name": "shelf_mess",
   "width": 18,
   "height": 7,

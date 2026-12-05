@@ -1,0 +1,10 @@
+{
+  "_readme": [
+    "Notebook entries (brief section 11). gameState.notebook lists the ids found, in order.",
+    "text: the note as shown. kind: 'case' (the mystery) or 'personal' (his past, from the apartment).",
+    "tags: keywords for a future deduction system (not used yet). {trainee} etc. come from storyConfig.js."
+  ],
+  "loop_no_purchase": { "kind": "case", "text": "A man walked a full loop of the store and bought nothing.", "tags": ["stranger", "store"] },
+  "box_swap": { "kind": "case", "text": "He swapped a cereal box. Old trick.", "tags": ["stranger", "cereal_box"] },
+  "took_box": { "kind": "case", "text": "Took the swapped box home. Not sure why.", "tags": ["cereal_box"] }
+}

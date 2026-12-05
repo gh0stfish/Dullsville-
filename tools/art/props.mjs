@@ -335,6 +335,79 @@ export const PROPS = [
   { name: 'box_in_hand_old', w: 4, h: 6, base: 0, draw: (img) => {
     img.fillRect(0, 0, 4, 6, C.red); img.vLine(3, 0, 6, shadowOf(C.red)); img.hLine(1, 2, 2, C.cream);
   } },
+  // --- Back room / CCTV room (milestone 7) ---
+  // The security desk: three monitors showing grey-green camera feeds.
+  { name: 'cctv_desk', w: 64, h: 40, base: 14, draw: (img) => {
+    img.fillRect(0, 24, 64, 6, C.tan); img.hLine(0, 24, 64, highlightOf(C.tan)); img.hLine(0, 29, 64, C.brown);   // desk top
+    img.fillRect(0, 30, 64, 10, C.brown); img.fillRect(2, 30, 3, 10, shadowOf(C.brown)); img.fillRect(59, 30, 3, 10, shadowOf(C.brown));
+    img.fillRect(40, 31, 16, 7, shadowOf(C.brown)); img.hLine(46, 34, 4, C.tan);                                   // drawer
+    for (const [x, y, w, h] of [[3, 6, 18, 14], [23, 2, 18, 18], [43, 6, 18, 14]]) {                              // monitors
+      img.fillRect(x, y, w, h, C.black); img.fillRect(x + 1, y + 1, w - 2, h - 3, C.moss);
+      for (let ly = y + 2; ly < y + h - 2; ly += 2) img.hLine(x + 1, ly, w - 2, shadowOf(C.moss));                // scan lines
+      img.fillRect(x + 4, y + h - 7, 3, 4, C.sage); img.fillRect(x + w - 8, y + 4, 4, 3, C.sage);                // little figures on screen
+      img.setPixel(x + w - 3, y + 2, C.red);                                                                     // REC light
+      img.fillRect(x + w / 2 - 1, y + h, 2, 4, C.greyDark);                                                     // stand
+    }
+    img.fillRect(18, 22, 26, 3, C.greyDark); img.hLine(19, 23, 24, C.grey);                                      // keyboard
+    img.fillRect(50, 20, 4, 4, C.cream); img.vLine(54, 21, 2, C.cream); img.hLine(50, 20, 4, C.brown);           // mug
+    img.fillRect(5, 22, 9, 3, C.cream); img.hLine(6, 23, 6, C.grey);                                             // papers
+  } },
+  { name: 'office_chair', w: 14, h: 18, base: 5, draw: (img) => {
+    img.fillRect(2, 0, 10, 9, C.plum); img.hLine(2, 0, 10, highlightOf(C.plum)); img.fillRect(3, 9, 8, 3, shadowOf(C.plum));
+    img.vLine(7, 12, 3, C.greyDark); img.hLine(2, 15, 11, C.greyDark); img.setPixel(1, 16, C.black); img.setPixel(13, 16, C.black); img.setPixel(7, 16, C.black);
+  } },
+  { name: 'metal_rack', w: 32, h: 42, base: 10, draw: (img, rng) => {
+    img.fillRect(0, 0, 2, 42, C.grey); img.fillRect(30, 0, 2, 42, C.grey);
+    for (const sy of [10, 22, 34]) {
+      img.hLine(0, sy, 32, C.silver); img.hLine(0, sy + 1, 32, C.greyDark);
+      let x = 3;
+      while (x < 27) {                                                // cardboard boxes on each shelf
+        const w = rng.int(6, 10), h = rng.int(5, 9);
+        if (x + w > 29) break;
+        img.fillRect(x, sy - h, w, h, C.amber); img.vLine(x + w - 1, sy - h, h, C.tan); img.hLine(x, sy - h, w, highlightOf(C.amber));
+        img.hLine(x + 1, sy - h + 2, w - 3, C.tan);                    // tape
+        x += w + 1;
+      }
+    }
+    img.fillRect(0, 40, 32, 2, C.greyDark);
+  } },
+  { name: 'lockers', w: 32, h: 38, base: 10, draw: (img) => {
+    for (const x of [0, 16]) {
+      img.fillRect(x, 0, 16, 38, C.navy); img.strokeRect(x, 0, 16, 38, C.indigo);
+      for (const vy of [4, 6, 8]) img.hLine(x + 4, vy, 8, C.indigo);  // vents
+      img.fillRect(x + 12, 16, 2, 5, C.silver);                       // handle
+      img.hLine(x + 1, 1, 14, highlightOf(C.navy));
+    }
+    img.fillRect(3, 26, 6, 4, C.cream);                               // name label
+  } },
+  { name: 'filing_cabinet', w: 16, h: 28, base: 10, draw: (img) => {
+    img.fillRect(0, 0, 16, 28, C.grey); img.strokeRect(0, 0, 16, 28, C.greyDark); img.hLine(1, 1, 14, C.silver);
+    for (const dy of [3, 11, 19]) { img.strokeRect(2, dy, 12, 7, C.greyDark); img.hLine(6, dy + 3, 4, C.silver); }
+  } },
+  { name: 'mop_bucket', w: 14, h: 22, base: 6, draw: (img) => {
+    img.vLine(9, 0, 14, C.tan); img.vLine(10, 0, 14, C.brown);         // mop handle
+    img.fillRect(1, 12, 12, 9, C.butter); img.hLine(1, 12, 12, highlightOf(C.butter)); img.vLine(12, 13, 8, C.amber);
+    img.fillRect(3, 13, 8, 2, C.blue);                                 // dirty water
+    img.fillRect(8, 9, 5, 4, C.silver);                                // mop head
+  } },
+  { name: 'safe', w: 16, h: 18, base: 8, draw: (img) => {
+    img.fillRect(0, 0, 16, 18, C.greyDark); img.strokeRect(0, 0, 16, 18, C.black); img.hLine(1, 1, 14, C.grey);
+    img.fillRect(5, 6, 6, 6, C.slate); img.setPixel(8, 9, C.silver); img.setPixel(7, 8, C.silver); img.vLine(13, 7, 4, C.silver);
+  } },
+  { name: 'notice_board', w: 30, h: 20, base: 0, wall: true, draw: (img) => {
+    img.fillRect(0, 0, 30, 20, C.brown); img.fillRect(1, 1, 28, 18, C.tan);
+    img.fillRect(3, 3, 8, 10, C.cream); for (const y of [5, 7, 9, 11]) img.hLine(4, y, 6, C.grey);        // staff rota
+    img.fillRect(13, 4, 7, 6, C.butter); img.hLine(14, 6, 5, C.amber);                                     // sticky note
+    img.fillRect(21, 3, 6, 8, C.cream); img.fillRect(22, 4, 4, 3, C.blue);                                 // flyer
+    img.fillRect(13, 12, 12, 5, C.cream); img.hLine(14, 14, 10, C.red);                                    // "SAFETY FIRST"
+    for (const [x, y] of [[6, 3], [16, 4], [24, 3], [19, 12]]) img.setPixel(x, y, C.red);                   // pins
+  } },
+  { name: 'wall_calendar', w: 12, h: 14, base: 0, wall: true, draw: (img) => {
+    img.fillRect(0, 0, 12, 14, C.cream); img.fillRect(0, 0, 12, 4, C.red); img.setPixel(3, 0, C.black); img.setPixel(8, 0, C.black);
+    for (let y = 6; y < 13; y += 2) for (let x = 1; x < 11; x += 2) img.setPixel(x, y, C.grey);
+    img.setPixel(5, 8, C.red);                                         // today, circled
+  } },
+
   // A messy patch of shelf: products knocked over and pushed to the back.
   // Not placed in the map: StoreScene lays it over a shelf level until the
   // player tidies ("faces") it. Its bottom row sits on the shelf board.

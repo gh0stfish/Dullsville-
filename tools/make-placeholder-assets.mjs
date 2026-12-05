@@ -30,6 +30,7 @@ import { CHARACTERS, makeCharacterSheet } from './art/characters.mjs';
 import { makeTileset } from './art/tiles.mjs';
 import { PROPS, makeProp } from './art/props.mjs';
 import { makeStoreMap } from './art/maps.mjs';
+import { makeBackroomMap } from './art/backroom.mjs';
 import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 
@@ -69,5 +70,6 @@ for (const [speaker, expressions] of Object.entries(PORTRAITS)) {
 for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui/${name}.png`));
 
 writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null, 1));
+writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
 makePaletteFiles();
 console.log('Placeholder assets written to /assets.');
