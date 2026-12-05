@@ -33,6 +33,7 @@ export class NotebookScene extends Phaser.Scene {
   create(data = {}) {
     this.from = data.from;
     this.pageIndex = 0;
+    this.closing = false;                // (Phaser reuses this scene object: reset every time)
     touchControls.setMode('menu');
     Sfx.interact();
 

@@ -74,6 +74,7 @@ export class FootageScene extends Phaser.Scene {
     this.hintsGiven = 0;
     this.wrongMarks = 0;
     this.done = false;
+    this.closing = false;                // (Phaser reuses this scene object: reset every time)
 
     // The feed camera shows the store through the CCTV filter.
     this.feed = this.cameras.main;

@@ -82,7 +82,9 @@ export class DialogueBox {
     else this.close();
   }
 
-  close() {
+  // notify: false = close without telling whoever is waiting for the dialogue
+  // to end (used when a scene ends: its story must not carry on into the next one).
+  close({ notify = true } = {}) {
     this.isOpen = false;
     // Remembered so other scenes can ignore the same key press that closed it
     // (their keyboard handlers run in the same frame, after this one).
@@ -90,7 +92,7 @@ export class DialogueBox {
     this.container.setVisible(false);
     const resolve = this.resolve;
     this.resolve = null;
-    if (resolve) resolve();
+    if (resolve && notify) resolve();
   }
 
   // keepProgress: redraw (after a resize) without restarting the typing.

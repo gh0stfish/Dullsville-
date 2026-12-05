@@ -43,6 +43,8 @@ export class MainMenuScene extends Phaser.Scene {
     centreStandardLayout(this);   // laid out for 320 wide; stays centred on wider screens
     fadeIn(this);
     this.selected = 0;
+    this.items = null;          // (Phaser reuses this scene object: reset every time)
+    this.vanishing = false;
 
     this.drawBackdrop();
     this.createFigure();

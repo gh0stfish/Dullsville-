@@ -19,6 +19,7 @@ export class SplashScene extends Phaser.Scene {
   }
 
   create() {
+    this.leaving = false;
     centreStandardLayout(this);
     touchControls.setMode('menu');
     const centreX = GAME_WIDTH / 2;
