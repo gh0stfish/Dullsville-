@@ -9,5 +9,6 @@
   "watch_footage": "Use the monitors on the desk",
   "take_box": "Take the swapped cereal box (aisle 2)",
   "go_home": "Walk home (end of the street)",
-  "open_box": "Open the cereal box (kitchen table)"
+  "open_box": "Open the cereal box (kitchen table)",
+  "examine_box": "Look inside the box"
 }

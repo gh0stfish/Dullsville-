@@ -13,8 +13,8 @@ import { DEPTH } from '../config.js';
 
 // Scenes you can jump to. Boot, Preload and the overlay scenes (UI, Pause) are left out.
 const JUMP_TARGETS = [
-  'MainMenuScene', 'SettingsScene', 'TestRoomScene', 'StoreScene', 'CCTVScene',
-  'StreetScene', 'ApartmentScene', 'TitleRevealScene',
+  'MainMenuScene', 'TestRoomScene', 'StoreScene', 'CCTVScene',
+  'StreetScene', 'ApartmentScene', 'TicketScene', 'TitleRevealScene', 'IntroScene',
 ];
 const REFRESH_MS = 250;
 

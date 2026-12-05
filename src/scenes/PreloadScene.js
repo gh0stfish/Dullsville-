@@ -5,9 +5,10 @@ import * as Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 import { centreStandardLayout } from '../systems/Screen.js';
 import { PALETTE } from '../data/palette.js';
-import { CHARACTER_SHEETS, MAPS, PORTRAITS, UI_IMAGES, DIALOGUE_FILE, OBJECTIVES_FILE, NOTEBOOK_FILE, propTextureKey, propGlowKey } from '../data/assets.js';
+import { CHARACTER_SHEETS, MAPS, PORTRAITS, UI_IMAGES, DIALOGUE_FILE, OBJECTIVES_FILE, NOTEBOOK_FILE, INTRO_FILE, propTextureKey, propGlowKey } from '../data/assets.js';
 import { createCharacterAnimations } from '../systems/CharacterAnimations.js';
 import { addText } from '../ui/text.js';
+import { Audio, audioUrls } from '../systems/Audio.js';
 
 const BAR_WIDTH = 160;
 const BAR_HEIGHT = 6;
@@ -35,6 +36,12 @@ export class PreloadScene extends Phaser.Scene {
     this.load.json('dialogue', DIALOGUE_FILE);
     this.load.json('objectives', OBJECTIVES_FILE);
     this.load.json('notebook', NOTEBOOK_FILE);
+    this.load.json('intro', INTRO_FILE);
+    // Sound effects are small, so they all load now. Music and ambience load
+    // when first needed (see src/systems/Audio.js), except the menu music.
+    for (const [key, info] of Object.entries(this.cache.json.get('audio') ?? {})) {
+      if (info.kind === 'sfx' || key === 'mus_menu') this.load.audio(key, audioUrls(key));
+    }
   }
 
   drawLoadingBar() {
@@ -52,6 +59,7 @@ export class PreloadScene extends Phaser.Scene {
     // The UI scene (dialogue box, prompts...) runs for the whole game, drawn
     // on top of whichever scene is playing.
     this.scene.launch('UIScene');
+    Audio.init(this.game);
     this.scene.start('SplashScene');   // studio logo, then the main menu
   }
 }

@@ -12,7 +12,9 @@ import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { openNotebook } from '../systems/Notebook.js';
-import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
+import { fadeIn } from '../systems/SceneTransition.js';
+import { openPause } from '../systems/Pause.js';
+import { Audio } from '../systems/Audio.js';
 
 export class TestRoomScene extends Phaser.Scene {
   constructor() {
@@ -21,6 +23,9 @@ export class TestRoomScene extends Phaser.Scene {
 
   create() {
     fadeIn(this);
+    Audio.music(null);
+    Audio.ambience('amb_store');
+    this.footstepSurface = 'tile';
 
     const room = buildTiledMap(this, 'store');
     const start = room.getSpawnPoint('player_start');
@@ -29,7 +34,7 @@ export class TestRoomScene extends Phaser.Scene {
 
     this.controls = new Controls(this);
     // Until the pause menu exists (milestone 11), pause goes back to the menu.
-    this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('pause', () => openPause(this, this.controls));
     this.controls.on('notebook', () => openNotebook(this, this.controls));
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);

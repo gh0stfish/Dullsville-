@@ -1,0 +1,308 @@
+{
+ "amb_apartment": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 24
+ },
+ "amb_store": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 30
+ },
+ "amb_street": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 40
+ },
+ "mus_apartment": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.55,
+  "seconds": 64
+ },
+ "mus_intro": {
+  "kind": "music",
+  "loop": false,
+  "volume": 0.9,
+  "seconds": 95.3
+ },
+ "mus_menu": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.7,
+  "seconds": 60
+ },
+ "mus_store_radio": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.32,
+  "seconds": 34.29
+ },
+ "mus_street": {
+  "kind": "music",
+  "loop": true,
+  "volume": 0.42,
+  "seconds": 41.74
+ },
+ "mus_title": {
+  "kind": "music",
+  "loop": false,
+  "volume": 0.9,
+  "seconds": 9
+ },
+ "advance": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.04
+ },
+ "blip": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.04
+ },
+ "blip_thought": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.05
+ },
+ "box_open": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.52
+ },
+ "box_pickup": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.43
+ },
+ "car_pass": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 3
+ },
+ "cctv_click": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.04
+ },
+ "cctv_mark": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.44
+ },
+ "cctv_rewind": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.2
+ },
+ "cctv_static": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.35
+ },
+ "clock_bell": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 5
+ },
+ "door_chime": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 2.5
+ },
+ "door_close": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.47
+ },
+ "door_open": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.19
+ },
+ "flash": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.6
+ },
+ "heartbeat": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 2.84
+ },
+ "interact": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.72
+ },
+ "lamp_flicker": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.7
+ },
+ "low_tone": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 6
+ },
+ "notebook_open": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.15
+ },
+ "page_turn": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.3
+ },
+ "paper": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.07
+ },
+ "register": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.6
+ },
+ "shelf": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.37
+ },
+ "splash_chime": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 4
+ },
+ "step_pavement_0": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.12
+ },
+ "step_pavement_1": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.12
+ },
+ "step_pavement_2": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.12
+ },
+ "step_tile_0": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.91
+ },
+ "step_tile_1": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.91
+ },
+ "step_tile_2": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.91
+ },
+ "step_wood_0": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.02
+ },
+ "step_wood_1": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.02
+ },
+ "step_wood_2": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.02
+ },
+ "ticket": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.98
+ },
+ "toast": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.56
+ },
+ "train_horn": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 3.83
+ },
+ "transition": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.55
+ },
+ "ui_back": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.92
+ },
+ "ui_move": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.04
+ },
+ "ui_select": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.12
+ },
+ "ui_toggle": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.03
+ }
+}

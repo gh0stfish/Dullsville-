@@ -76,7 +76,19 @@ class GameState extends Phaser.Events.EventEmitter {
     if (!STORY_FLAGS.includes(name)) console.warn(`Unknown story flag "${name}". Add it to STORY_FLAGS in GameState.js.`);
   }
 
-  // Plain data for saving (milestone 11 writes this to localStorage).
+  // Restores everything from a save (see SaveGame.js). Unknown or missing
+  // flags are ignored / left false, so saves from older versions still load.
+  fromSaveData(data) {
+    this.reset();
+    this.timeline = data.timeline ?? 'present';
+    for (const name of STORY_FLAGS) this.flags[name] = data.flags?.[name] === true;
+    this.objective = data.objective ?? null;
+    this.examined = { ...(data.examined ?? {}) };
+    this.notebook = [...(data.notebook ?? [])];
+    this.emit('changed');
+  }
+
+  // Plain data for saving (SaveGame.js writes this to localStorage).
   toSaveData() {
     return {
       version: SAVE_VERSION,

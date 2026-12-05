@@ -26,6 +26,7 @@ export const MAPS = {
   backroom: 'assets/maps/backroom.json',
   street: 'assets/maps/street.json',
   apartment: 'assets/maps/apartment.json',
+  town: 'assets/maps/town.json',
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.
@@ -44,8 +45,14 @@ export const PORTRAITS = [
 ];
 
 // Interface images: assets/ui/<key>.png
-export const UI_IMAGES = ['prompt_e', 'next_arrow', 'studio_logo'];
+export const UI_IMAGES = [
+  'prompt_e', 'next_arrow', 'studio_logo',
+  // The ending (milestone 10): close-ups and the title, from tools/art/closeup.mjs.
+  'closeup_box', 'closeup_box_open', 'ticket', 'initials_card', 'flash_silhouette', 'title_logo',
+];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';
 export const OBJECTIVES_FILE = 'src/data/objectives.json';
 export const NOTEBOOK_FILE = 'src/data/notebook.json';
+// The Dullsville intro: its title cards and timing.
+export const INTRO_FILE = 'src/data/intro.json';

@@ -1072,7 +1072,7 @@
    "objects": [
     {
      "id": 1,
-     "gid": 97,
+     "gid": 124,
      "name": "",
      "type": "",
      "x": 34,
@@ -1084,7 +1084,7 @@
     },
     {
      "id": 2,
-     "gid": 96,
+     "gid": 123,
      "name": "",
      "type": "",
      "x": 34,
@@ -1096,7 +1096,7 @@
     },
     {
      "id": 4,
-     "gid": 98,
+     "gid": 125,
      "name": "",
      "type": "",
      "x": 86,
@@ -1108,7 +1108,7 @@
     },
     {
      "id": 6,
-     "gid": 99,
+     "gid": 126,
      "name": "",
      "type": "",
      "x": 105,
@@ -1120,7 +1120,7 @@
     },
     {
      "id": 8,
-     "gid": 100,
+     "gid": 127,
      "name": "",
      "type": "",
      "x": 126,
@@ -1132,7 +1132,7 @@
     },
     {
      "id": 10,
-     "gid": 101,
+     "gid": 128,
      "name": "",
      "type": "",
      "x": 56,
@@ -1144,7 +1144,7 @@
     },
     {
      "id": 12,
-     "gid": 102,
+     "gid": 129,
      "name": "",
      "type": "",
      "x": 43,
@@ -1156,7 +1156,7 @@
     },
     {
      "id": 13,
-     "gid": 103,
+     "gid": 130,
      "name": "",
      "type": "",
      "x": 91,
@@ -1168,7 +1168,7 @@
     },
     {
      "id": 14,
-     "gid": 39,
+     "gid": 66,
      "name": "",
      "type": "",
      "x": 36,
@@ -1180,7 +1180,7 @@
     },
     {
      "id": 15,
-     "gid": 40,
+     "gid": 67,
      "name": "",
      "type": "",
      "x": 128,
@@ -1192,7 +1192,7 @@
     },
     {
      "id": 16,
-     "gid": 48,
+     "gid": 75,
      "name": "",
      "type": "",
      "x": 91,
@@ -1204,7 +1204,7 @@
     },
     {
      "id": 19,
-     "gid": 94,
+     "gid": 121,
      "name": "",
      "type": "",
      "x": 150,
@@ -1216,7 +1216,7 @@
     },
     {
      "id": 21,
-     "gid": 95,
+     "gid": 122,
      "name": "",
      "type": "",
      "x": 156,
@@ -1228,7 +1228,7 @@
     },
     {
      "id": 22,
-     "gid": 105,
+     "gid": 132,
      "name": "",
      "type": "",
      "x": 194,
@@ -1240,7 +1240,7 @@
     },
     {
      "id": 24,
-     "gid": 106,
+     "gid": 133,
      "name": "",
      "type": "",
      "x": 239,
@@ -1252,7 +1252,7 @@
     },
     {
      "id": 26,
-     "gid": 109,
+     "gid": 136,
      "name": "",
      "type": "",
      "x": 186,
@@ -1264,7 +1264,7 @@
     },
     {
      "id": 27,
-     "gid": 108,
+     "gid": 135,
      "name": "",
      "type": "",
      "x": 203,
@@ -1276,7 +1276,7 @@
     },
     {
      "id": 29,
-     "gid": 107,
+     "gid": 134,
      "name": "",
      "type": "",
      "x": 192,
@@ -1288,7 +1288,7 @@
     },
     {
      "id": 31,
-     "gid": 110,
+     "gid": 137,
      "name": "",
      "type": "",
      "x": 250,
@@ -1300,7 +1300,7 @@
     },
     {
      "id": 32,
-     "gid": 120,
+     "gid": 147,
      "name": "",
      "type": "",
      "x": 170,
@@ -1312,7 +1312,7 @@
     },
     {
      "id": 33,
-     "gid": 39,
+     "gid": 66,
      "name": "",
      "type": "",
      "x": 256,
@@ -1324,7 +1324,7 @@
     },
     {
      "id": 34,
-     "gid": 111,
+     "gid": 138,
      "name": "",
      "type": "",
      "x": 126,
@@ -1336,7 +1336,7 @@
     },
     {
      "id": 36,
-     "gid": 112,
+     "gid": 139,
      "name": "",
      "type": "",
      "x": 180,
@@ -1348,7 +1348,7 @@
     },
     {
      "id": 38,
-     "gid": 117,
+     "gid": 144,
      "name": "",
      "type": "",
      "x": 144,
@@ -1360,7 +1360,7 @@
     },
     {
      "id": 40,
-     "gid": 94,
+     "gid": 121,
      "name": "",
      "type": "",
      "x": 298,
@@ -1372,7 +1372,7 @@
     },
     {
      "id": 42,
-     "gid": 95,
+     "gid": 122,
      "name": "",
      "type": "",
      "x": 304,
@@ -1384,7 +1384,7 @@
     },
     {
      "id": 43,
-     "gid": 113,
+     "gid": 140,
      "name": "",
      "type": "",
      "x": 346,
@@ -1396,7 +1396,7 @@
     },
     {
      "id": 45,
-     "gid": 114,
+     "gid": 141,
      "name": "",
      "type": "",
      "x": 386,
@@ -1408,7 +1408,7 @@
     },
     {
      "id": 47,
-     "gid": 118,
+     "gid": 145,
      "name": "",
      "type": "",
      "x": 390,
@@ -1420,7 +1420,7 @@
     },
     {
      "id": 49,
-     "gid": 119,
+     "gid": 146,
      "name": "",
      "type": "",
      "x": 326,
@@ -1432,7 +1432,7 @@
     },
     {
      "id": 50,
-     "gid": 116,
+     "gid": 143,
      "name": "",
      "type": "",
      "x": 292,
@@ -1444,7 +1444,7 @@
     },
     {
      "id": 52,
-     "gid": 121,
+     "gid": 148,
      "name": "",
      "type": "",
      "x": 398,
@@ -1456,7 +1456,7 @@
     },
     {
      "id": 53,
-     "gid": 115,
+     "gid": 142,
      "name": "",
      "type": "",
      "x": 368,
@@ -1468,7 +1468,7 @@
     },
     {
      "id": 56,
-     "gid": 58,
+     "gid": 85,
      "name": "",
      "type": "",
      "x": 378,
@@ -2095,9 +2095,9 @@
    "name": "placeholder-tiles",
    "image": "../tilesets/placeholder-tiles.png",
    "imagewidth": 128,
-   "imageheight": 64,
+   "imageheight": 112,
    "columns": 8,
-   "tilecount": 27,
+   "tilecount": 54,
    "tilewidth": 16,
    "tileheight": 16,
    "margin": 0,
@@ -2507,18 +2507,423 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_flowers"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_dirt"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_sidewalk"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_plaza"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_rail"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_platform"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parking"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bridge"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
   {
-   "firstgid": 28,
+   "firstgid": 55,
    "name": "props",
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 94,
+   "tilecount": 143,
    "tilewidth": 176,
-   "tileheight": 96,
+   "tileheight": 116,
    "grid": {
     "orientation": "orthogonal",
     "width": 1,
@@ -3088,6 +3493,300 @@
      "image": "../props/laundry_basket.png",
      "imagewidth": 16,
      "imageheight": 14
+    },
+    {
+     "id": 94,
+     "image": "../props/town_station.png",
+     "imagewidth": 128,
+     "imageheight": 82
+    },
+    {
+     "id": 95,
+     "image": "../props/town_water_tower.png",
+     "imagewidth": 66,
+     "imageheight": 100
+    },
+    {
+     "id": 96,
+     "image": "../props/town_clock_tower.png",
+     "imagewidth": 26,
+     "imageheight": 96
+    },
+    {
+     "id": 97,
+     "image": "../props/town_fountain.png",
+     "imagewidth": 40,
+     "imageheight": 30
+    },
+    {
+     "id": 98,
+     "image": "../props/town_bandstand.png",
+     "imagewidth": 44,
+     "imageheight": 42
+    },
+    {
+     "id": 99,
+     "image": "../props/town_hall.png",
+     "imagewidth": 112,
+     "imageheight": 92
+    },
+    {
+     "id": 100,
+     "image": "../props/town_church.png",
+     "imagewidth": 64,
+     "imageheight": 116
+    },
+    {
+     "id": 101,
+     "image": "../props/town_diner.png",
+     "imagewidth": 80,
+     "imageheight": 56
+    },
+    {
+     "id": 102,
+     "image": "../props/town_cinema.png",
+     "imagewidth": 72,
+     "imageheight": 72
+    },
+    {
+     "id": 103,
+     "image": "../props/town_bank.png",
+     "imagewidth": 64,
+     "imageheight": 64
+    },
+    {
+     "id": 104,
+     "image": "../props/town_post_office.png",
+     "imagewidth": 76,
+     "imageheight": 58
+    },
+    {
+     "id": 105,
+     "image": "../props/town_sheriff.png",
+     "imagewidth": 72,
+     "imageheight": 58
+    },
+    {
+     "id": 106,
+     "image": "../props/town_hardware.png",
+     "imagewidth": 64,
+     "imageheight": 54
+    },
+    {
+     "id": 107,
+     "image": "../props/town_barber.png",
+     "imagewidth": 44,
+     "imageheight": 54
+    },
+    {
+     "id": 108,
+     "image": "../props/town_pharmacy.png",
+     "imagewidth": 56,
+     "imageheight": 54
+    },
+    {
+     "id": 109,
+     "image": "../props/town_grocery.png",
+     "imagewidth": 72,
+     "imageheight": 54
+    },
+    {
+     "id": 110,
+     "image": "../props/town_library.png",
+     "imagewidth": 76,
+     "imageheight": 62
+    },
+    {
+     "id": 111,
+     "image": "../props/town_school.png",
+     "imagewidth": 112,
+     "imageheight": 64
+    },
+    {
+     "id": 112,
+     "image": "../props/town_motel.png",
+     "imagewidth": 128,
+     "imageheight": 50
+    },
+    {
+     "id": 113,
+     "image": "../props/town_gas_station.png",
+     "imagewidth": 72,
+     "imageheight": 50
+    },
+    {
+     "id": 114,
+     "image": "../props/town_gas_pump.png",
+     "imagewidth": 10,
+     "imageheight": 20
+    },
+    {
+     "id": 115,
+     "image": "../props/town_motel_sign.png",
+     "imagewidth": 22,
+     "imageheight": 72
+    },
+    {
+     "id": 116,
+     "image": "../props/town_welcome_sign.png",
+     "imagewidth": 70,
+     "imageheight": 44
+    },
+    {
+     "id": 117,
+     "image": "../props/town_house_1.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 118,
+     "image": "../props/town_house_2.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 119,
+     "image": "../props/town_house_3.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 120,
+     "image": "../props/town_house_4.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 121,
+     "image": "../props/town_house_5.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 122,
+     "image": "../props/town_house_6.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 123,
+     "image": "../props/town_house_big.png",
+     "imagewidth": 72,
+     "imageheight": 64
+    },
+    {
+     "id": 124,
+     "image": "../props/town_barn.png",
+     "imagewidth": 64,
+     "imageheight": 62
+    },
+    {
+     "id": 125,
+     "image": "../props/town_silo.png",
+     "imagewidth": 20,
+     "imageheight": 66
+    },
+    {
+     "id": 126,
+     "image": "../props/town_tree.png",
+     "imagewidth": 32,
+     "imageheight": 40
+    },
+    {
+     "id": 127,
+     "image": "../props/town_tree_light.png",
+     "imagewidth": 28,
+     "imageheight": 36
+    },
+    {
+     "id": 128,
+     "image": "../props/town_tree_autumn.png",
+     "imagewidth": 30,
+     "imageheight": 38
+    },
+    {
+     "id": 129,
+     "image": "../props/town_pine.png",
+     "imagewidth": 24,
+     "imageheight": 46
+    },
+    {
+     "id": 130,
+     "image": "../props/town_bush.png",
+     "imagewidth": 18,
+     "imageheight": 14
+    },
+    {
+     "id": 131,
+     "image": "../props/town_hedge.png",
+     "imagewidth": 32,
+     "imageheight": 14
+    },
+    {
+     "id": 132,
+     "image": "../props/town_fence.png",
+     "imagewidth": 32,
+     "imageheight": 12
+    },
+    {
+     "id": 133,
+     "image": "../props/town_lamp.png",
+     "imagewidth": 8,
+     "imageheight": 30
+    },
+    {
+     "id": 134,
+     "image": "../props/town_bench.png",
+     "imagewidth": 20,
+     "imageheight": 14
+    },
+    {
+     "id": 135,
+     "image": "../props/town_mailbox.png",
+     "imagewidth": 8,
+     "imageheight": 16
+    },
+    {
+     "id": 136,
+     "image": "../props/town_grave.png",
+     "imagewidth": 10,
+     "imageheight": 13
+    },
+    {
+     "id": 137,
+     "image": "../props/town_grave_cross.png",
+     "imagewidth": 10,
+     "imageheight": 15
+    },
+    {
+     "id": 138,
+     "image": "../props/town_bridge_rail.png",
+     "imagewidth": 64,
+     "imageheight": 10
+    },
+    {
+     "id": 139,
+     "image": "../props/town_flowerbed.png",
+     "imagewidth": 32,
+     "imageheight": 10
+    },
+    {
+     "id": 140,
+     "image": "../props/town_duck_pond_reeds.png",
+     "imagewidth": 16,
+     "imageheight": 14
+    },
+    {
+     "id": 141,
+     "image": "../props/train_loco.png",
+     "imagewidth": 64,
+     "imageheight": 32
+    },
+    {
+     "id": 142,
+     "image": "../props/train_car.png",
+     "imagewidth": 60,
+     "imageheight": 30
     }
    ]
   }

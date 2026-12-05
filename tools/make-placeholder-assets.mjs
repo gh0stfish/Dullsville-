@@ -33,9 +33,11 @@ import { makeStoreMap } from './art/maps.mjs';
 import { makeBackroomMap } from './art/backroom.mjs';
 import { makeStreetMap } from './art/streetMap.mjs';
 import { makeApartmentMap } from './art/apartmentMap.mjs';
+import { makeTownMap } from './art/townMap.mjs';
 import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 import { makeStudioLogo, makeIcons } from './art/branding.mjs';
+import { CLOSEUP_IMAGES } from './art/closeup.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (relativePath) => {
@@ -77,6 +79,8 @@ for (const [speaker, expressions] of Object.entries(PORTRAITS)) {
 }
 for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui/${name}.png`));
 makeStudioLogo().save(out('assets/ui/studio_logo.png'));
+// The ending: box, ticket, card, flashback figure and the title (tools/art/closeup.mjs).
+for (const [name, make] of Object.entries(CLOSEUP_IMAGES)) make().save(out(`assets/ui/${name}.png`));
 // App icons for "Add to Home Screen" / installing the game (see manifest.webmanifest).
 for (const [file, img] of Object.entries(makeIcons())) img.save(out(`assets/icons/${file}`));
 
@@ -84,5 +88,6 @@ writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null
 writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
 writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), null, 1));
 writeFileSync(out('assets/maps/apartment.json'), JSON.stringify(makeApartmentMap(), null, 1));
+writeFileSync(out('assets/maps/town.json'), JSON.stringify(makeTownMap()));   // big: no indenting
 makePaletteFiles();
 console.log('Placeholder assets written to /assets.');

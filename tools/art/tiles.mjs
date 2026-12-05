@@ -149,6 +149,92 @@ export const TILES = [
     d.rect(14, 8, 1, 7, C.brown);
     d.rect(6, 2, 4, 1, C.amber); d.rect(1, 11, 3, 1, C.tan);
   } },
+
+  // --- Dullsville, the town (seen from above; the intro flies over it) ---
+  { name: 'town_grass', draw: (d) => {
+    d.fill(C.green); d.speckle(C.lime, 7, 60); d.speckle(C.moss, 6, 61);
+    d.rect(3, 4, 1, 2, C.moss); d.rect(11, 10, 1, 2, C.moss); d.rect(7, 13, 1, 1, C.lime);
+  } },
+  { name: 'town_grass_b', draw: (d) => {
+    d.fill(C.green); d.speckle(C.lime, 4, 62); d.speckle(C.moss, 9, 63);
+    d.rect(5, 9, 3, 1, C.moss); d.rect(12, 3, 2, 1, C.lime);
+  } },
+  { name: 'town_grass_flowers', draw: (d) => {
+    d.fill(C.green); d.speckle(C.moss, 6, 64);
+    for (const [x, y, c] of [[3, 3, C.butter], [10, 5, C.cream], [6, 11, C.orchid], [13, 12, C.butter], [1, 9, C.cream]]) { d.rect(x, y, 1, 1, c); d.rect(x, y + 1, 1, 1, C.moss); }
+  } },
+  { name: 'town_dirt', draw: (d) => { d.fill(C.tan); d.speckle(C.amber, 8, 65); d.speckle(C.brown, 6, 66); } },
+  { name: 'town_sidewalk', draw: (d) => {
+    d.fill(C.silver); d.speckle(C.cream, 5, 67); d.speckle(C.grey, 4, 68);
+    d.rect(0, 15, 16, 1, C.grey); d.rect(15, 0, 1, 16, C.grey); d.rect(0, 7, 16, 1, C.grey);
+  } },
+  { name: 'town_road', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 14, 69); d.speckle(C.indigo, 4, 70); } },
+  { name: 'town_road_dash_h', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 14, 71); d.rect(2, 7, 9, 2, C.butter); } },
+  { name: 'town_road_dash_v', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 14, 72); d.rect(7, 2, 2, 9, C.butter); } },
+  { name: 'town_kerb_n', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 73); d.rect(0, 0, 16, 2, C.grey); d.rect(0, 2, 16, 1, C.black); } },
+  { name: 'town_kerb_s', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 74); d.rect(0, 14, 16, 2, C.grey); d.rect(0, 13, 16, 1, C.greyDark); } },
+  { name: 'town_kerb_w', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 75); d.rect(0, 0, 2, 16, C.grey); d.rect(2, 0, 1, 16, C.black); } },
+  { name: 'town_kerb_e', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 76); d.rect(14, 0, 2, 16, C.grey); d.rect(13, 0, 1, 16, C.greyDark); } },
+  { name: 'town_crossing_h', draw: (d) => { d.fill(C.slate); for (let x = 1; x < 16; x += 4) d.rect(x, 1, 2, 14, C.cream); } },
+  { name: 'town_crossing_v', draw: (d) => { d.fill(C.slate); for (let y = 1; y < 16; y += 4) d.rect(1, y, 14, 2, C.cream); } },
+  { name: 'town_plaza', draw: (d) => {
+    d.fill(C.skin);
+    for (let y = 0; y < 16; y += 4) for (let x = (y % 8 ? 2 : 0); x < 16; x += 4) { d.rect(x, y + 3, 4, 1, C.blush); d.rect(x + 3, y, 1, 3, C.blush); }
+    d.speckle(C.cream, 5, 77); d.speckle(C.tan, 3, 78);
+  } },
+  { name: 'town_water', collides: true, draw: (d) => {
+    d.fill(C.blue); d.speckle(C.navy, 6, 79);
+    d.rect(2, 4, 4, 1, C.cyan); d.rect(9, 10, 5, 1, C.cyan); d.rect(12, 3, 2, 1, C.mint);
+  } },
+  { name: 'town_water_b', collides: true, draw: (d) => {
+    d.fill(C.blue); d.speckle(C.navy, 6, 80);
+    d.rect(6, 7, 5, 1, C.cyan); d.rect(1, 13, 3, 1, C.cyan); d.rect(13, 12, 2, 1, C.mint);
+  } },
+  // River banks: grass above the water, and below it.
+  { name: 'town_bank_n', collides: true, draw: (d) => {
+    d.fill(C.blue); d.rect(0, 0, 16, 6, C.green); d.speckle(C.moss, 3, 81);
+    d.rect(0, 6, 16, 2, C.khaki); d.rect(0, 8, 16, 1, C.navy); d.rect(3, 11, 4, 1, C.cyan);
+  } },
+  { name: 'town_bank_s', collides: true, draw: (d) => {
+    d.fill(C.blue); d.rect(0, 10, 16, 6, C.green); d.speckle(C.cyan, 2, 82);
+    d.rect(0, 9, 16, 1, C.khaki); d.rect(0, 8, 16, 1, C.mint); d.rect(9, 4, 4, 1, C.cyan);
+  } },
+  // The railway: two rails on sleepers and gravel.
+  { name: 'town_rail', draw: (d) => {
+    d.fill(C.grey); d.speckle(C.greyDark, 18, 83); d.speckle(C.silver, 8, 84);
+    for (let x = 1; x < 16; x += 5) d.rect(x, 2, 3, 12, C.brown);
+    d.rect(0, 4, 16, 1, C.cream); d.rect(0, 5, 16, 1, C.greyDark);
+    d.rect(0, 10, 16, 1, C.cream); d.rect(0, 11, 16, 1, C.greyDark);
+  } },
+  { name: 'town_platform', draw: (d) => {
+    d.fill(C.silver); d.speckle(C.grey, 6, 85); d.rect(0, 0, 16, 1, C.grey); d.rect(15, 0, 1, 12, C.grey);
+    d.rect(0, 12, 16, 2, C.butter); d.rect(0, 14, 16, 2, C.greyDark);
+  } },
+  // Fields: rows of crops, and ripe wheat.
+  { name: 'town_field', draw: (d) => {
+    d.fill(C.brown);
+    for (let y = 0; y < 16; y += 4) { d.rect(0, y, 16, 2, C.green); d.rect(0, y + 1, 16, 1, C.moss); }
+    d.speckle(C.lime, 6, 86);
+  } },
+  { name: 'town_field_b', draw: (d) => {
+    d.fill(C.amber); d.speckle(C.butter, 22, 87); d.speckle(C.tan, 14, 88);
+    for (let x = 0; x < 16; x += 3) d.rect(x, (x * 5) % 16, 1, 3, C.khaki);
+  } },
+  { name: 'town_parking', draw: (d) => { d.fill(C.slate); d.speckle(C.greyDark, 12, 89); d.rect(0, 0, 1, 16, C.cream); } },
+  { name: 'town_bridge', draw: (d) => {
+    d.fill(C.grey); d.speckle(C.silver, 8, 90); d.rect(0, 0, 16, 1, C.greyDark); d.rect(7, 0, 1, 16, C.greyDark);
+  } },
+  // The stone walls along each side of a bridge (the walkway, then the parapet).
+  { name: 'town_parapet_w', draw: (d) => {
+    d.fill(C.silver); d.speckle(C.grey, 5, 91); d.rect(0, 0, 5, 16, C.grey); d.rect(0, 0, 4, 16, C.cream);
+    for (let y = 1; y < 16; y += 4) d.rect(0, y, 4, 1, C.grey);
+    d.rect(4, 0, 1, 16, C.greyDark); d.rect(15, 0, 1, 16, C.grey);
+  } },
+  { name: 'town_parapet_e', draw: (d) => {
+    d.fill(C.silver); d.speckle(C.grey, 5, 92); d.rect(12, 0, 4, 16, C.cream);
+    for (let y = 3; y < 16; y += 4) d.rect(12, y, 4, 1, C.grey);
+    d.rect(11, 0, 1, 16, C.greyDark); d.rect(0, 0, 1, 16, C.grey);
+  } },
 ];
 
 function tileDrawer(img, ox, oy) {

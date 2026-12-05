@@ -32,6 +32,9 @@ import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { Sfx } from '../systems/Sfx.js';
+import { Audio } from '../systems/Audio.js';
+import { openPause } from '../systems/Pause.js';
+import { saveGame } from '../systems/SaveGame.js';
 import { FootageRecorder } from '../systems/Footage.js';
 import { addNotebookEntry, openNotebook } from '../systems/Notebook.js';
 
@@ -63,6 +66,10 @@ export class StoreScene extends Phaser.Scene {
 
     gameState.currentScene = 'StoreScene';
     fadeIn(this);
+    // The radio in the ceiling speakers, fridges humming, other shoppers.
+    Audio.music('mus_store_radio');
+    Audio.ambience('amb_store');
+    this.footstepSurface = 'tile';
     this.ui = this.scene.get('UIScene');
 
     this.room = buildTiledMap(this, 'store');
@@ -76,8 +83,7 @@ export class StoreScene extends Phaser.Scene {
     this.room.addColliders(this.player);
 
     this.controls = new Controls(this);
-    // Until the pause menu exists (milestone 11), pause goes back to the menu.
-    this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('pause', () => openPause(this, this.controls));
     this.controls.on('notebook', () => openNotebook(this, this.controls));
 
     this.interactions = new InteractionSystem(this, this.player, this.controls);
@@ -275,6 +281,9 @@ export class StoreScene extends Phaser.Scene {
     this.controls.setEnabled(true);
 
     this.beginShelfTask();
+    // Checkpoint: the tutorial is done.
+    saveGame({ scene: 'StoreScene', spawn: 'player_start' });
+    this.ui.showSaving();
     await manager.walkMapPath(this.room.getPath('manager_to_post'));
     manager.faceDirection('down');
   }

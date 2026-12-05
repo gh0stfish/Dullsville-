@@ -23,14 +23,14 @@ browser checks for a newer copy of every file each time the game loads. The **bu
 corner of the main menu (`BUILD_LABEL` in `src/config.js`) shows which version loaded. The very first visit after
 this was added can still be up to 10 minutes old, once.
 
-## Controls (so far)
+## Controls
 
 | Key | Action |
 | --- | --- |
 | WASD / arrow keys | Walk (4 directions) |
 | E / Space | Examine or talk (when the **E** prompt shows); next line of dialogue |
 | Enter / E / Space, or click | Choose a menu item |
-| Esc / P | Back to the main menu (until the pause menu exists) |
+| Esc / P | Pause menu (resume, settings, quit to the main menu) |
 | N / Tab | Open or close the notebook |
 | ` (backquote) or F2 | Debug overlay |
 
@@ -160,6 +160,48 @@ The script is in `src/scenes/StoreScene.js`; each step sets a story flag (`custo
 spots are points in `spawn_points`. Objective texts live in `src/data/objectives.json` (shown on screen from
 milestone 12). The door is locked until the shift ends (milestone 7).
 
+## Saving
+
+The game saves itself at story checkpoints (after the manager talks to you, after the footage is marked,
+on arriving home, and at the title); a small **Saved** sign shows in the corner. **Continue** on the main
+menu picks up from the last save. Saves live in the browser (`localStorage`, key `dullsville.save`), so they
+stay on that device and browser. Settings (volume, text speed, objective, fullscreen) are saved separately,
+so they survive starting a new game. `src/systems/SaveGame.js` has a version number and an `upgradeSave` hook
+for when later chapters change what a save holds.
+
+## Music and sound
+
+Every sound in the game is made from scratch by code: no samples, nothing downloaded, so there are no licences
+to worry about. `tools/audio/` is a small synthesizer (oscillators, filters, reverb, drum and instrument voices)
+that writes each track and effect as `.ogg` and `.mp3` into `assets/audio/` (the browser picks whichever it can play).
+
+```bash
+npm run audio                 # everything (needs ffmpeg installed)
+npm run audio -- mus_intro    # just one sound
+```
+
+To use real recordings instead, drop files with the same names into `assets/audio/` (both `.ogg` and `.mp3`)
+and adjust their volume in `assets/audio/audio.json`. Music follows the **Music** volume, everything else
+the **Sounds** volume. Music and ambience load when first needed, so the game starts quickly.
+
+| Track | Where |
+| --- | --- |
+| `mus_menu` | Main menu: slow rainy-night keys |
+| `mus_store_radio` | The store's ceiling speaker (a bossa tune, filtered) |
+| `mus_street` | The night street: walking bass and brushes |
+| `mus_apartment` | Home: felt piano |
+| `mus_title` | The title sting (the logo lands on its big hit) |
+| `mus_intro` | The Dullsville intro: a lo-fi hip-hop beat with a horn hook, a drop, a breakdown and a tape stop |
+
+## The Dullsville intro
+
+After the title, the camera flies over the town of Dullsville (`assets/maps/town.json`, 128 x 96 tiles:
+farms, the railway and station, the square with its clock tower, houses, the church, the park, the river,
+the motel and the road out of town) while short title cards appear in time with the music. The cards and
+their timing are in `src/data/intro.json` (in bars of the music) and can be reworded freely. The camera
+shots are points named `shot_<name>_a` / `_b` in the map, set in `tools/art/townMap.mjs`.
+Press any key (or tap) twice to skip it.
+
 ## Maps (Tiled)
 
 Maps live in `assets/maps/` as Tiled JSON with the tilesets embedded (Phaser can't read separate `.tsx` files).
@@ -181,4 +223,7 @@ adds the tutorial, customers and manager.
 - [x] 7. CCTV back room and footage viewer (three cameras, scrub, mark the swap)
 - [x] 8. Night street: lit shop fronts, pedestrians, passing cars, the figure at the far end
 - [x] 9. Apartment: arrival cutscene, six storytelling objects, notebook screen (N / Tab, or the notebook button on phones)
-- [ ] 10–15. See the brief, section 18
+- [x] 10. The box at home: close-up, the ticket, the initials card, the flashback, the title reveal
+- [x] 11. Main menu, pause menu, settings, saving and Continue
+- [x] Extra: music and sound effects for every scene; the town of Dullsville and its intro
+- [ ] 12–15. See the brief, section 18
