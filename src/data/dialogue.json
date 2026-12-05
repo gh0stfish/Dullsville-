@@ -26,6 +26,46 @@
     "lines": ["Aisle two. Those shelves won't face themselves."]
   },
 
+  "customer_counter": {
+    "speaker": "customer", "portrait": "customer_friendly",
+    "lines": [
+      "Just these, thanks.",
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "That's six forty." }
+    ]
+  },
+  "customer_counter_thanks": {
+    "speaker": "customer", "portrait": "customer_friendly",
+    "lines": ["Have a good evening."]
+  },
+  "customer_cereal_question": {
+    "speaker": "customer",
+    "lines": ["Do you know where the cereal aisle is?", { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "Aisle two." }]
+  },
+  "customer_browse_busy": {
+    "speaker": "customer",
+    "lines": ["Excuse me, coming through."]
+  },
+  "customer_long_day": {
+    "speaker": "customer",
+    "lines": ["Long day, huh?"]
+  },
+  "customer_traffic": {
+    "speaker": "customer",
+    "lines": ["I hope the traffic isn't too bad today."]
+  },
+  "thought_facing_first": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Labels forward. Edges lined up. Old habits."]
+  },
+  "thought_facing_done": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["There. Neat enough for a Tuesday."]
+  },
+  "examine_exit": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My shift isn't over yet."]
+  },
+
   "stranger_ignore": {
     "speaker": "stranger",
     "lines": ["..."]

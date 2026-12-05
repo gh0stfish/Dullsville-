@@ -37,3 +37,4 @@ export const PORTRAITS = [
 export const UI_IMAGES = ['prompt_e', 'next_arrow'];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';
+export const OBJECTIVES_FILE = 'src/data/objectives.json';

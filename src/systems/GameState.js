@@ -13,8 +13,10 @@ export const SAVE_VERSION = 1;
 // Every story flag in the prologue, in story order. Using a flag name that is
 // not listed here prints a warning, which catches typos early.
 export const STORY_FLAGS = [
+  'customerServed',   // served the tutorial customer
   'tutorialDone',
   'metManager',
+  'shelvesFaced',     // tidied the aisle 2 shelves
   'strangerEntered',
   'strangerLeft',
   'footageMarked',
@@ -40,6 +42,7 @@ class GameState extends Phaser.Events.EventEmitter {
     this.flags = Object.fromEntries(STORY_FLAGS.map((name) => [name, false]));
     this.examined = {};      // optional objects the player has looked at, e.g. { award: true }
     this.notebook = [];      // notebook entry ids, in the order they were found (milestone 9)
+    this.objective = null;   // current objective id from src/data/objectives.json, or null
     this.emit('changed');
   }
 
@@ -51,6 +54,12 @@ class GameState extends Phaser.Events.EventEmitter {
   setFlag(name, value = true) {
     this.warnIfUnknown(name);
     this.flags[name] = value;
+    this.emit('changed');
+  }
+
+  // Sets the current goal (milestone 12 shows its text on screen). null = none.
+  setObjective(objectiveId) {
+    this.objective = objectiveId;
     this.emit('changed');
   }
 
@@ -74,6 +83,7 @@ class GameState extends Phaser.Events.EventEmitter {
       timeline: this.timeline,
       currentScene: this.currentScene,
       flags: { ...this.flags },
+      objective: this.objective,
       examined: { ...this.examined },
       notebook: [...this.notebook],
     };

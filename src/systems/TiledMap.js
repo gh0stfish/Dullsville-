@@ -65,6 +65,18 @@ export function buildTiledMap(scene, mapKey) {
       if (!point) console.warn(`Spawn point "${name}" not found in map "${mapKey}".`);
       return point ? { x: point.x, y: point.y } : { x: map.widthInPixels / 2, y: map.heightInPixels / 2 };
     },
+    // Returns a named polyline from "npc_paths" as
+    // { points: [{x, y}, ...], loop, pauseAt: [point numbers] }, or null.
+    getPath: (name) => {
+      const obj = getObjects(map, 'npc_paths').find((o) => o.name === name);
+      if (!obj || !obj.polyline) { console.warn(`Path "${name}" not found in map "${mapKey}".`); return null; }
+      const props = readProperties(obj);
+      return {
+        points: obj.polyline.map((p) => ({ x: obj.x + p.x, y: obj.y + p.y })),   // Tiled stores them relative to the object
+        loop: !!props.loop,
+        pauseAt: String(props.pauseAt ?? '').split(',').filter((n) => n !== '').map(Number),
+      };
+    },
     // Makes a sprite bump into every solid thing in this map.
     addColliders: (sprite) => {
       collisionLayers.forEach((layer) => scene.physics.add.collider(sprite, layer));
@@ -116,6 +128,14 @@ function makePropNameLookup(rawMap) {
     }
     return null;
   };
+}
+
+// Tiled custom properties arrive as [{ name, value }, ...]; this turns them
+// into a plain { name: value } object.
+export function readProperties(obj) {
+  if (!obj.properties) return {};
+  if (!Array.isArray(obj.properties)) return obj.properties;
+  return Object.fromEntries(obj.properties.map((p) => [p.name, p.value]));
 }
 
 function getObjects(map, layerName) {

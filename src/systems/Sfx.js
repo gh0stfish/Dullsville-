@@ -47,4 +47,21 @@ export const Sfx = {
   interact: () => beep({ frequency: 660, duration: 0.06, volume: 0.08, slideTo: 880 }),
   // Moving on to the next line / closing a dialogue box.
   advance: () => beep({ frequency: 440, duration: 0.04, volume: 0.06, type: 'triangle' }),
+  // Two-note "ding-dong" when someone comes through the store door.
+  doorChime: () => {
+    beep({ frequency: 784, duration: 0.5, volume: 0.07, type: 'sine' });
+    setTimeout(() => beep({ frequency: 622, duration: 0.7, volume: 0.07, type: 'sine' }), 220);
+  },
+  // Cash register: a couple of key clicks, then the drawer bell.
+  register: () => {
+    [0, 90, 180].forEach((ms) => setTimeout(() => beep({ frequency: 1200, duration: 0.025, volume: 0.05 }), ms));
+    setTimeout(() => beep({ frequency: 2093, duration: 0.45, volume: 0.06, type: 'sine' }), 320);
+  },
+  // Sliding products into place on a shelf.
+  shelf: () => {
+    beep({ frequency: 180, duration: 0.08, volume: 0.06, type: 'triangle', slideTo: 120 });
+    setTimeout(() => beep({ frequency: 220, duration: 0.06, volume: 0.05, type: 'triangle', slideTo: 150 }), 110);
+  },
+  // A door opening (e.g. the staff door).
+  door: () => beep({ frequency: 140, duration: 0.18, volume: 0.07, type: 'triangle', slideTo: 90 }),
 };

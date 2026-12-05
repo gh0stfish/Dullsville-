@@ -15,6 +15,24 @@ import { PixelImage } from '../lib/PixelImage.mjs';
 import { PALETTE as C } from '../../src/data/palette.js';
 import { shadowOf, highlightOf } from './shading.mjs';
 import { makeRandom } from './random.mjs';
+import { GLYPHS } from '../lib/fontGlyphs.mjs';
+
+// Draws one character of the game font (e.g. an aisle number) at (x, y).
+function drawGlyph(img, char, x, y, colour) {
+  GLYPHS[char].split('|').forEach((row, dy) => {
+    [...row].forEach((cell, dx) => { if (cell === '#') img.setPixel(x + dx, y + dy, colour); });
+  });
+}
+
+// End-of-aisle unit with the aisle number on its card, so aisles are labelled.
+function aisleEnd(number) {
+  return { name: `shelf_end_${number}`, w: 16, h: 32, base: 12, draw: (img, rng) => {
+    gondola(img, 16, 32, rng, [can, smallBox]);
+    img.fillRect(2, 3, 12, 10, C.navy); img.strokeRect(2, 3, 12, 10, C.cream);
+    const glyphWidth = GLYPHS[number].split('|')[0].length;
+    drawGlyph(img, String(number), Math.floor((16 - glyphWidth) / 2), 5, C.cream);   // centred
+  } };
+}
 
 // Packaging colours: muted, but varied enough to make shelves look busy.
 const PRODUCT_COLOURS = [C.red, C.butter, C.blue, C.green, C.amber, C.orchid, C.cream, C.mauve, C.teal, C.blush, C.tan, C.sage];
@@ -297,6 +315,20 @@ export const PROPS = [
   { name: 'price_board', w: 30, h: 14, base: 0, wall: true, draw: (img) => {
     img.fillRect(0, 0, 30, 14, C.black); img.strokeRect(0, 0, 30, 14, C.greyDark);
     for (let y = 3; y < 12; y += 3) { img.hLine(3, y, 14, C.cream); img.hLine(21, y, 6, C.butter); }
+  } },
+
+  // --- Added for the store scene (milestone 5). New props go at the end. ---
+  aisleEnd(1), aisleEnd(2), aisleEnd(3),
+  // A messy patch of shelf: products knocked over and pushed to the back.
+  // Not placed in the map: StoreScene lays it over a shelf level until the
+  // player tidies ("faces") it. Its bottom row sits on the shelf board.
+  { name: 'shelf_mess', w: 18, h: 7, base: 0, draw: (img) => {
+    img.fillRect(0, 0, 18, 7, C.plumDark);                              // empty gap where products should be
+    img.fillRect(0, 0, 18, 1, C.black);                                 // shadow at the back
+    // A cereal box knocked flat, a box leaning against the side, a can on its side.
+    img.fillRect(1, 4, 9, 3, C.butter); img.hLine(1, 4, 9, highlightOf(C.butter)); img.hLine(3, 5, 4, C.red);
+    img.setPixel(11, 6, C.amber); img.setPixel(12, 5, C.amber); img.setPixel(13, 4, C.amber); img.setPixel(12, 6, C.brown); img.setPixel(13, 5, C.brown); img.setPixel(14, 3, C.amber);
+    img.fillRect(15, 5, 3, 2, C.blue); img.setPixel(17, 5, highlightOf(C.blue));
   } },
 ];
 

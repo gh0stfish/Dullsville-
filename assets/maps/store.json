@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 8,
- "nextobjectid": 53,
+ "nextobjectid": 66,
  "layers": [
   {
    "id": 1,
@@ -1023,7 +1023,7 @@
     },
     {
      "id": 25,
-     "gid": 17,
+     "gid": 35,
      "name": "",
      "type": "",
      "x": 128,
@@ -1095,7 +1095,7 @@
     },
     {
      "id": 31,
-     "gid": 17,
+     "gid": 36,
      "name": "",
      "type": "",
      "x": 128,
@@ -1167,7 +1167,7 @@
     },
     {
      "id": 38,
-     "gid": 17,
+     "gid": 37,
      "name": "",
      "type": "",
      "x": 128,
@@ -1308,7 +1308,19 @@
    "y": 0,
    "opacity": 1,
    "visible": true,
-   "objects": []
+   "objects": [
+    {
+     "id": 51,
+     "name": "entrance_block",
+     "type": "",
+     "x": 144,
+     "y": 232,
+     "width": 32,
+     "height": 8,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
   },
   {
    "id": 5,
@@ -1464,7 +1476,7 @@
      "type": "examine",
      "x": 16,
      "y": 160,
-     "width": 64,
+     "width": 26,
      "height": 16,
      "rotation": 0,
      "visible": true,
@@ -1477,7 +1489,7 @@
       {
        "name": "promptY",
        "type": "int",
-       "value": 139
+       "value": 136
       }
      ]
     },
@@ -1572,6 +1584,29 @@
        "value": 155
       }
      ]
+    },
+    {
+     "id": 52,
+     "name": "exit",
+     "type": "examine",
+     "x": 144,
+     "y": 220,
+     "width": 32,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_exit"
+      },
+      {
+       "name": "hideIf",
+       "type": "string",
+       "value": "shiftEnded"
+      }
+     ]
     }
    ]
   },
@@ -1584,7 +1619,213 @@
    "y": 0,
    "opacity": 1,
    "visible": true,
-   "objects": []
+   "objects": [
+    {
+     "id": 53,
+     "name": "customer_to_counter",
+     "type": "path",
+     "x": 160,
+     "y": 238,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": -26
+      },
+      {
+       "x": -124,
+       "y": -26
+      },
+      {
+       "x": -124,
+       "y": -48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "name": "browse_aisles",
+     "type": "path",
+     "x": 120,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 72,
+       "y": 0
+      },
+      {
+       "x": 168,
+       "y": 0
+      },
+      {
+       "x": 252,
+       "y": 0
+      },
+      {
+       "x": 252,
+       "y": 48
+      },
+      {
+       "x": 136,
+       "y": 48
+      },
+      {
+       "x": 56,
+       "y": 48
+      },
+      {
+       "x": 0,
+       "y": 48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": "1,2,5,6"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "name": "browse_fridges",
+     "type": "path",
+     "x": 196,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 60,
+       "y": 0
+      },
+      {
+       "x": 124,
+       "y": 0
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": "1,2"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "manager_to_counter",
+     "type": "path",
+     "x": 47,
+     "y": 58,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 66
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "manager_to_post",
+     "type": "path",
+     "x": 47,
+     "y": 124,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 53,
+       "y": 0
+      },
+      {
+       "x": 53,
+       "y": -48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "id": 7,
@@ -1597,7 +1838,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 51,
+     "id": 58,
      "name": "player_start",
      "type": "",
      "point": true,
@@ -1609,7 +1850,79 @@
      "visible": true
     },
     {
-     "id": 52,
+     "id": 59,
+     "name": "manager_start",
+     "type": "",
+     "point": true,
+     "x": 47,
+     "y": 58,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 60,
+     "name": "customer_browse_1",
+     "type": "",
+     "point": true,
+     "x": 192,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 61,
+     "name": "customer_browse_2",
+     "type": "",
+     "point": true,
+     "x": 256,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 62,
+     "name": "mess_1",
+     "type": "",
+     "point": true,
+     "x": 152,
+     "y": 140,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 63,
+     "name": "mess_2",
+     "type": "",
+     "point": true,
+     "x": 204,
+     "y": 132,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 64,
+     "name": "mess_3",
+     "type": "",
+     "point": true,
+     "x": 298,
+     "y": 148,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 65,
      "name": "test_manager",
      "type": "",
      "point": true,
@@ -1810,7 +2123,7 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 23,
+   "tilecount": 27,
    "tilewidth": 64,
    "tileheight": 44,
    "grid": {
@@ -1956,6 +2269,30 @@
      "image": "../props/price_board.png",
      "imagewidth": 30,
      "imageheight": 14
+    },
+    {
+     "id": 23,
+     "image": "../props/shelf_end_1.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 24,
+     "image": "../props/shelf_end_2.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 25,
+     "image": "../props/shelf_end_3.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 26,
+     "image": "../props/shelf_mess.png",
+     "imagewidth": 18,
+     "imageheight": 7
     }
    ]
   }

@@ -19,6 +19,7 @@ import { DEPTH } from '../config.js';
 import { gameState } from './GameState.js';
 import { touchControls } from './TouchControls.js';
 import { Sfx } from './Sfx.js';
+import { readProperties } from './TiledMap.js';
 
 // How far in front of his feet the player can reach, in pixels.
 const REACH = 12;
@@ -39,7 +40,8 @@ export class InteractionSystem {
   }
 
   // item: { getRect() -> {x, y, width, height} } or a fixed { x, y, width, height },
-  //       onInteract(), optional isAvailable(), optional promptY / getPromptY()
+  //       onInteract(), optional isAvailable(), optional promptY / getPromptY(),
+//       optional priority (higher wins when two overlap; default 0)
   add(item) {
     this.items.push(item);
     return item;
@@ -84,7 +86,8 @@ export class InteractionSystem {
     this.prompt.setPosition(Math.round(rect.x + rect.width / 2), promptY - 1 - (Math.floor(time / 400) % 2));
   }
 
-  // The available interactable under the player's reach point, nearest first.
+  // The available interactable under the player's reach point: highest
+  // priority first, then the nearest.
   findTarget() {
     const [dx, dy] = DIRECTION_VECTORS[this.player.facing];
     const reachX = this.player.x + dx * REACH;
@@ -96,7 +99,8 @@ export class InteractionSystem {
       const r = rectOf(item);
       const inside = reachX >= r.x - 2 && reachX <= r.x + r.width + 2 && reachY >= r.y - 2 && reachY <= r.y + r.height + 2;
       if (!inside) continue;
-      const distance = Math.hypot(r.x + r.width / 2 - reachX, r.y + r.height / 2 - reachY);
+      // Each point of priority counts like being 1000 pixels nearer.
+      const distance = Math.hypot(r.x + r.width / 2 - reachX, r.y + r.height / 2 - reachY) - (item.priority ?? 0) * 1000;
       if (distance < bestDistance) { best = item; bestDistance = distance; }
     }
     return best;
@@ -110,11 +114,3 @@ export class InteractionSystem {
 }
 
 const rectOf = (item) => (item.getRect ? item.getRect() : item);
-
-// Tiled custom properties arrive as [{ name, value }, ...]; this turns them
-// into a plain { name: value } object.
-function readProperties(obj) {
-  if (!obj.properties) return {};
-  if (!Array.isArray(obj.properties)) return obj.properties;
-  return Object.fromEntries(obj.properties.map((p) => [p.name, p.value]));
-}

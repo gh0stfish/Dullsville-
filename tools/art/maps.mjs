@@ -1,9 +1,12 @@
 // Tiled maps written by the generator.
 //
-// store.json is a DRAFT of the convenience store: floor, walls and furniture.
-// The test room uses it for now; milestone 5 adds the tutorial, customers and
-// the manager on top of it. Open it in Tiled to move things around: props are
-// "tile objects" in the "props" layer, so Tiled shows the actual pictures.
+// store.json is the convenience store (StoreScene; the test room reuses it).
+// Open it in Tiled to move things around: props are "tile objects" in the
+// "props" layer, so Tiled shows the actual pictures. Layers:
+//   collisions     extra invisible walls
+//   interactables  rectangles the player can examine (dialogue, flags)
+//   npc_paths      polylines that customers and the manager walk along
+//   spawn_points   named points: where people start, the messy shelf spots...
 
 import { T, tileId, tiledTilesetJson, TILES } from './tiles.mjs';
 import { PROPS } from './props.mjs';
@@ -92,22 +95,26 @@ export function makeStoreMap() {
   place('boxes_stack', 4 * T + 2, WALL_BOTTOM + 8);
 
   // Checkout counter near the entrance; the clerk stands behind (north of) it.
-  examineProp('register', 'examine_register', place('counter', 1 * T, 11 * T));
+  // Only the till end of the counter is "the register", so its E prompt
+  // doesn't sit on the player's head when he stands behind the counter.
+  const counter = place('counter', 1 * T, 11 * T);
+  examine('register', 'examine_register', { x: counter.x, y: counter.bottom - counter.base, width: 26, height: counter.base }, counter.top - 4);
   examineProp('magazines', 'examine_magazines', place('magazine_rack', 5 * T, 11 * T));
 
-  // Three aisles of shelving, each with special-offer end caps.
+  // Three aisles of shelving. The left end of each shows the aisle number;
+  // the right end has a special-offer card.
   const aisles = [
     { bottom: 6 * T + 8, shelves: ['shelf_snacks', 'shelf_snacks', 'shelf_household', 'shelf_household'] },
     { bottom: 9 * T + 8, shelves: ['shelf_cereal', 'shelf_cereal', 'shelf_breakfast', 'shelf_breakfast'] },
     { bottom: 12 * T + 8, shelves: ['shelf_cans', 'shelf_cans', 'shelf_snacks', 'shelf_cans'] },
   ];
-  for (const aisle of aisles) {
-    place('shelf_end', 8 * T, aisle.bottom);
+  aisles.forEach((aisle, index) => {
+    place(`shelf_end_${index + 1}`, 8 * T, aisle.bottom);
     const placed = aisle.shelves.map((name, i) => place(name, 9 * T + i * 48, aisle.bottom));
     // The cereal shelves matter later (the box swap), so they can be examined now.
     if (aisle.shelves[0] === 'shelf_cereal') examineProp('cereal', 'examine_cereal', { ...placed[0], width: 2 * 48 });
     place('shelf_end', 21 * T, aisle.bottom);
-  }
+  });
 
   // Odds and ends.
   examineProp('freezer', 'examine_freezer', place('freezer', 22 * T + 4, 12 * T + 8));
@@ -116,25 +123,80 @@ export function makeStoreMap() {
   place('trash_bin', 12 * T + 6, 14 * T - 1);
   examineProp('wet_floor_sign', 'examine_wet_floor', place('wet_floor_sign', 15 * T, 10 * T + 12));
 
+  // The way out. The player can't leave until the shift is over (milestone 7),
+  // so an invisible wall blocks the doorway and examining it explains why.
+  const ENTRANCE_X = ENTRANCE[0] * T;
+  const collisions = [
+    { id: nextId++, name: 'entrance_block', type: '', x: ENTRANCE_X, y: H * T - 8, width: 2 * T, height: 8, rotation: 0, visible: true },
+  ];
+  interactables.push({
+    id: nextId++, name: 'exit', type: 'examine', x: ENTRANCE_X, y: H * T - 20, width: 2 * T, height: 20, rotation: 0, visible: true,
+    properties: [
+      { name: 'dialogue', type: 'string', value: 'examine_exit' },
+      { name: 'hideIf', type: 'string', value: 'shiftEnded' },
+    ],
+  });
+
+  // Paths people walk along. Points are in pixels, at the walker's feet.
+  //   loop     true: go round and round; false: walk once and stop
+  //   pauseAt  comma-separated point numbers (counting from 0) where the
+  //            walker stops for a moment to look at the shelf in front (up)
+  const LANE_AISLE_1 = 7 * T + 8;     // walking lane in front of aisle 1
+  const LANE_AISLE_2 = 10 * T + 8;    // ...in front of aisle 2 (the cereal aisle)
+  const LANE_AISLE_3 = 13 * T + 4;    // ...in front of aisle 3, near the door
+  const DOOR_X = ENTRANCE_X + T;
+  const npcPaths = [];
+  const path = (name, points, { loop = false, pauseAt = [] } = {}) => {
+    const [first] = points;
+    npcPaths.push({
+      id: nextId++, name, type: 'path', x: first[0], y: first[1], width: 0, height: 0, rotation: 0, visible: true,
+      polyline: points.map(([x, y]) => ({ x: x - first[0], y: y - first[1] })),   // Tiled stores points relative to the first
+      properties: [
+        { name: 'loop', type: 'bool', value: loop },
+        { name: 'pauseAt', type: 'string', value: pauseAt.join(',') },
+      ],
+    });
+  };
+  // The tutorial customer: in through the door, round to the counter.
+  path('customer_to_counter', [[DOOR_X, H * T - 2], [DOOR_X, LANE_AISLE_3], [2 * T + 4, LANE_AISLE_3], [2 * T + 4, 11 * T + 14]]);
+  // Browsing customers.
+  path('browse_aisles', [[7 * T + 8, LANE_AISLE_1], [12 * T, LANE_AISLE_1], [18 * T, LANE_AISLE_1], [23 * T + 4, LANE_AISLE_1],
+    [23 * T + 4, LANE_AISLE_2], [16 * T, LANE_AISLE_2], [11 * T, LANE_AISLE_2], [7 * T + 8, LANE_AISLE_2]], { loop: true, pauseAt: [1, 2, 5, 6] });
+  path('browse_fridges', [[12 * T + 4, 4 * T + 8], [16 * T, 4 * T + 8], [20 * T, 4 * T + 8]], { loop: true, pauseAt: [1, 2] });
+  // The manager: out of the back room to the counter, then to where he keeps an eye on things.
+  path('manager_to_counter', [[3 * T - 1, 3 * T + 10], [3 * T - 1, 7 * T + 12]]);
+  path('manager_to_post', [[3 * T - 1, 7 * T + 12], [6 * T + 4, 7 * T + 12], [6 * T + 4, 4 * T + 12]]);
+
+  // Spots on the aisle 2 shelves that need tidying ("facing"). x = left edge of
+  // the mess, y = the shelf board it sits on (aisle 2's boards are at y 132/140/148).
+  const point = (name, x, y) => ({ id: nextId++, name, type: '', point: true, x, y, width: 0, height: 0, rotation: 0, visible: true });
+  const spawnPoints = [
+    point('player_start', 3 * T, 9 * T + 12),                       // behind the counter
+    point('manager_start', 3 * T - 1, 3 * T + 10),                  // just out of the staff door
+    point('customer_browse_1', 12 * T, LANE_AISLE_1),
+    point('customer_browse_2', 16 * T, 4 * T + 8),
+    point('mess_1', 9 * T + 8, 140),
+    point('mess_2', 12 * T + 12, 132),
+    point('mess_3', 18 * T + 10, 148),
+    // Only used by the test room, to try out talking to someone.
+    point('test_manager', 6 * T + 8, 6 * T + 4),
+  ];
+
   const tileLayer = (id, name, data) => ({ id, name, type: 'tilelayer', width: W, height: H, x: 0, y: 0, opacity: 1, visible: true, data });
   const objectLayer = (id, name, objects) => ({ id, name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects });
 
   return {
     type: 'map', version: '1.10', tiledversion: '1.10.2', orientation: 'orthogonal', renderorder: 'right-down',
     infinite: false, compressionlevel: -1, width: W, height: H, tilewidth: T, tileheight: T,
-    nextlayerid: 8, nextobjectid: nextId + 2,
+    nextlayerid: 8, nextobjectid: nextId,
     layers: [
       tileLayer(1, 'ground', ground),
       tileLayer(2, 'walls', walls),
       objectLayer(3, 'props', props),
-      objectLayer(4, 'collisions', []),
+      objectLayer(4, 'collisions', collisions),
       objectLayer(5, 'interactables', interactables),
-      objectLayer(6, 'npc_paths', []),
-      objectLayer(7, 'spawn_points', [
-        { id: nextId, name: 'player_start', type: '', point: true, x: 3 * T, y: 9 * T + 12, width: 0, height: 0, rotation: 0, visible: true },
-        // Only used by the test room, to try out talking to someone.
-        { id: nextId + 1, name: 'test_manager', type: '', point: true, x: 6 * T + 8, y: 6 * T + 4, width: 0, height: 0, rotation: 0, visible: true },
-      ]),
+      objectLayer(6, 'npc_paths', npcPaths),
+      objectLayer(7, 'spawn_points', spawnPoints),
     ],
     tilesets: [tiledTilesetJson(), propsTilesetJson(TILES.length + 1)],
   };

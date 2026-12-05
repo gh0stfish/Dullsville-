@@ -53,4 +53,21 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.facing = direction;
     this.play(`${this.sheetKey}-idle-${direction}`, true);
   }
+
+  // Turns to look at someone or something at (x, y).
+  faceTowards(x, y) {
+    const dx = x - this.x;
+    const dy = y - this.y;
+    if (Math.abs(dx) > Math.abs(dy)) this.faceDirection(dx > 0 ? 'right' : 'left');
+    else this.faceDirection(dy > 0 ? 'down' : 'up');
+  }
+
+  // Plays the reach / pick-up pose. Resolves when it is finished.
+  playInteract(durationMs = 450) {
+    this.setVelocity(0, 0);
+    this.play(`${this.sheetKey}-interact-${this.facing}`);
+    return new Promise((resolve) => {
+      this.scene.time.delayedCall(durationMs, () => { this.faceDirection(this.facing); resolve(); });
+    });
+  }
 }

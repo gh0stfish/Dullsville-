@@ -159,5 +159,33 @@
   "height": 14,
   "base": 0,
   "wall": true
+ },
+ {
+  "name": "shelf_end_1",
+  "width": 16,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_end_2",
+  "width": 16,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_end_3",
+  "width": 16,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_mess",
+  "width": 18,
+  "height": 7,
+  "base": 0,
+  "wall": false
  }
 ]

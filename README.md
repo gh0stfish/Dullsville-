@@ -119,6 +119,20 @@ Their modern-city sets are drawn as bird's-eye maps with 16×16 characters, the 
 use share-alike licences, and mixing packs would break the single consistent style the brief asks for.
 That's why the art is generated here for now.
 
+## The store (scene 1)
+
+Choose **New game (store)** on the main menu. What happens:
+1. Fade in behind the counter, opening thought, then "WASD / Arrow keys to move."
+2. A customer comes in (door chime) and waits at the counter: "Press E to interact."
+   Serve her from behind the counter or by talking to her; the register rings.
+3. The manager comes out of the back room and sends you to face the shelves in aisle 2.
+4. Tidy the three messy spots on the aisle 2 shelves. Two other customers browse and can be talked to.
+
+The script is in `src/scenes/StoreScene.js`; each step sets a story flag (`customerServed`, `metManager`,
+`tutorialDone`, `shelvesFaced`). Walking routes are polylines in the map's `npc_paths` layer, and the messy
+spots are points in `spawn_points`. Objective texts live in `src/data/objectives.json` (shown on screen from
+milestone 12). The door is locked until the shift ends (milestone 7).
+
 ## Maps (Tiled)
 
 Maps live in `assets/maps/` as Tiled JSON with the tilesets embedded (Phaser can't read separate `.tsx` files).
@@ -135,4 +149,5 @@ adds the tutorial, customers and manager.
 - [x] 2. Placeholder art (upgraded: shaded characters, stocked store, muted palette)
 - [x] 3. Player movement, collisions and camera in a test room
 - [x] 4. Interaction system, dialogue box, inner monologue style, story flags (+ mobile/touch support)
-- [ ] 5–15. See the brief, section 18
+- [x] 5. Store map (Tiled) with tutorial, customers and manager
+- [ ] 6–15. See the brief, section 18
