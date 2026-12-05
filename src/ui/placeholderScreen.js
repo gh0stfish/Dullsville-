@@ -13,7 +13,9 @@ export function showPlaceholderScreen(scene, title, note) {
   scene.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, PALETTE.plumDark).setOrigin(0);
   addText(scene, GAME_WIDTH / 2, 70, title, { origin: 0.5, colour: PALETTE.amber });
   addText(scene, GAME_WIDTH / 2, 88, note, { origin: 0.5, colour: PALETTE.silver });
-  addText(scene, GAME_WIDTH / 2, 150, 'Esc: back to main menu', { origin: 0.5, colour: PALETTE.grey });
+  addText(scene, GAME_WIDTH / 2, 150, 'Esc or tap: back to main menu', { origin: 0.5, colour: PALETTE.grey });
 
-  scene.input.keyboard.once('keydown-ESC', () => fadeToScene(scene, 'MainMenuScene'));
+  const back = () => fadeToScene(scene, 'MainMenuScene');
+  scene.input.keyboard.once('keydown-ESC', back);
+  scene.input.once('pointerup', back);
 }

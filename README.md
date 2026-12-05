@@ -20,9 +20,44 @@ There is no build step: Phaser 4.2.1 is stored in `lib/` and loaded through an i
 | Key | Action |
 | --- | --- |
 | WASD / arrow keys | Walk (4 directions) |
-| Enter / E / Space | Choose a menu item |
-| Esc | Back to the main menu (until the pause menu exists) |
+| E / Space | Examine or talk (when the **E** prompt shows); next line of dialogue |
+| Enter / E / Space, or click | Choose a menu item |
+| Esc / P | Back to the main menu (until the pause menu exists) |
 | ` (backquote) or F2 | Debug overlay |
+
+### Phones and tablets
+
+The game runs on touch screens too. Hold the phone **sideways** (a "rotate your phone" message shows in
+portrait). On a touch device the game shows:
+- a **joystick**: put your thumb anywhere on the left part of the screen and drag
+- an **E button** (bottom right): examine, talk and move the dialogue on. It lights up when something is in reach
+- a **II button** (top right): pause (for now, back to the main menu)
+
+Tapping the dialogue box also moves it on. The page blocks pinch-zoom and scrolling so the game behaves
+like an app. To try it on your own phone, run `npm start` on your computer and open
+`http://<your computer's IP>:8080/` on the phone (same Wi-Fi), or use the GitHub Pages address once deployed.
+
+## Dialogue
+
+All lines live in **`src/data/dialogue.json`**, by id. An entry looks like:
+
+```json
+"manager_back_to_work": {
+  "speaker": "manager", "portrait": "manager_annoyed",
+  "lines": [
+    "Hey, you planning on working today or what?",
+    { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "On it." }
+  ]
+}
+```
+
+- `speaker` is a key in `src/data/speakers.js` (name + name colour)
+- `"type": "thought"` shows the line as **inner monologue**: dotted bluish box, no name tab, pale green text
+- `{protagonistName}`, `{storeName}` etc. are filled in from `storyConfig.js`
+- In Tiled, an object in the `interactables` layer with a `dialogue` property plays that entry when examined.
+  Optional properties: `showIf` / `hideIf` (a story flag), `setFlag` (set after reading), `promptY`
+
+Story flags (`src/systems/GameState.js`) are listed in `STORY_FLAGS`; the debug overlay can switch them.
 
 ## Debug mode
 
@@ -40,10 +75,10 @@ lib/                     Phaser 4 (MIT licence, see lib/PHASER-LICENSE.md)
 src/main.js              Phaser game config and scene list
 src/config.js            resolution, speeds, fade times, debug switch
 src/scenes/              one file per scene
-src/objects/             Player (NPC and interactable classes come later)
-src/systems/             game state, input, transitions, Tiled loader, debug overlay
-src/data/                story placeholders, palette, asset lists (dialogue later)
-src/ui/                  text and screen helpers
+src/objects/             Player, NPC
+src/systems/             game state, controls (keyboard + touch), interaction, settings, sound, transitions, Tiled loader, debug overlay
+src/data/                story placeholders, palette, asset lists, dialogue, speakers
+src/ui/                  dialogue box, text and screen helpers
 assets/                  sprites, tilesets, maps (Tiled JSON), fonts, palette, audio
 tools/                   dev-only scripts: placeholder art generator, local server
 ```
@@ -99,5 +134,5 @@ adds the tutorial, customers and manager.
 - [x] 1. Project structure, Phaser config, scene list, debug mode
 - [x] 2. Placeholder art (upgraded: shaded characters, stocked store, muted palette)
 - [x] 3. Player movement, collisions and camera in a test room
-- [ ] 4. Interaction system, dialogue box, inner monologue style, story flags
+- [x] 4. Interaction system, dialogue box, inner monologue style, story flags (+ mobile/touch support)
 - [ ] 5–15. See the brief, section 18

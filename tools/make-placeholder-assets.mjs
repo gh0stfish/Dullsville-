@@ -13,6 +13,8 @@
 //   tiles.mjs       floors and walls
 //   props.mjs       shelves, fridges, counter, posters...
 //   maps.mjs        Tiled maps
+//   portraits.mjs   48x48 dialogue portraits with expressions
+//   ui.mjs          interface bits (interaction prompt, dialogue arrow)
 //   font.mjs        the pixel font
 //
 // WARNING: running this overwrites the files it writes. Once a file has been
@@ -28,6 +30,8 @@ import { CHARACTERS, makeCharacterSheet } from './art/characters.mjs';
 import { makeTileset } from './art/tiles.mjs';
 import { PROPS, makeProp } from './art/props.mjs';
 import { makeStoreMap } from './art/maps.mjs';
+import { PORTRAITS, makePortrait } from './art/portraits.mjs';
+import { UI_IMAGES } from './art/ui.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (relativePath) => {
@@ -58,6 +62,11 @@ makeTileset().save(out('assets/tilesets/placeholder-tiles.png'));
 for (const prop of PROPS) makeProp(prop).save(out(`assets/props/${prop.name}.png`));
 const manifest = PROPS.map(({ name, w, h, base, wall }) => ({ name, width: w, height: h, base, wall: !!wall }));
 writeFileSync(out('assets/props/props.json'), JSON.stringify(manifest, null, 1) + '\n');
+
+for (const [speaker, expressions] of Object.entries(PORTRAITS)) {
+  for (const expression of expressions) makePortrait(speaker, expression).save(out(`assets/portraits/${speaker}_${expression}.png`));
+}
+for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui/${name}.png`));
 
 writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null, 1));
 makePaletteFiles();

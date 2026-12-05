@@ -29,7 +29,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.play(`${sheetKey}-idle-down`);
   }
 
-  // Call every frame with a direction from MovementInput (or null to stop).
+  // Call every frame with a direction from Controls (or null to stop).
   move(direction) {
     const velocity = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[direction] ?? [0, 0];
     this.setVelocity(velocity[0] * PLAYER_SPEED, velocity[1] * PLAYER_SPEED);

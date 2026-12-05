@@ -1,0 +1,78 @@
+{
+  "_readme": [
+    "All dialogue lives here (brief section 6). Keys are dialogue ids used by scenes and maps.",
+    "speaker: an id from src/data/speakers.js. portrait: a file name in assets/portraits (no .png), or leave out.",
+    "type: 'thought' for inner monologue, otherwise spoken.",
+    "lines: each item is either a string (said by the entry's speaker) or an object",
+    "  { speaker, portrait, type, text } to switch speaker mid-conversation.",
+    "Placeholders like {storeName} are filled in from src/data/storyConfig.js."
+  ],
+
+  "thought_intro": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Another Tuesday. Same shelves. Same faces."]
+  },
+
+  "manager_back_to_work": {
+    "speaker": "manager", "portrait": "manager_annoyed",
+    "lines": [
+      "Hey, you planning on working today or just standing there?",
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "...Working." },
+      { "speaker": "manager", "portrait": "manager_neutral", "text": "Shelves in aisle two need facing. Go on." }
+    ]
+  },
+  "manager_repeat": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": ["Aisle two. Those shelves won't face themselves."]
+  },
+
+  "stranger_ignore": {
+    "speaker": "stranger",
+    "lines": ["..."]
+  },
+
+  "examine_register": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The register. Same sticky seven key it's had for years."]
+  },
+  "examine_fridge": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Humming away. The only one in here who never complains."]
+  },
+  "examine_window": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Late afternoon. The light always turns orange about now."]
+  },
+  "examine_staff_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["STAFF ONLY. The back room: boxes, a desk, and the camera monitors."]
+  },
+  "examine_clock": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Still ticking. Slower than it should."]
+  },
+  "examine_poster": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["'Two for one.' I've never seen anyone buy two."]
+  },
+  "examine_magazines": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Celebrity gossip and crossword books.", "Nobody ever finishes the crosswords."]
+  },
+  "examine_cereal": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["The cereal aisle. Six brands, one taste."]
+  },
+  "examine_coffee": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Burnt coffee. I'd know that smell anywhere."]
+  },
+  "examine_freezer": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Ice cream. Frosted over again."]
+  },
+  "examine_wet_floor": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["The floor's been dry for three days. The sign stays anyway."]
+  }
+}

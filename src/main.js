@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT, DEBUG_ALLOWED } from './config.js';
 import { DebugOverlay } from './systems/DebugOverlay.js';
+import { touchControls } from './systems/TouchControls.js';
 
 import { BootScene } from './scenes/BootScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
@@ -48,8 +49,14 @@ const config = {
 const game = new Phaser.Game(config);
 
 // Re-pick the whole-number zoom whenever the window size changes
-// (this also covers entering and leaving fullscreen).
-window.addEventListener('resize', () => game.scale.setMaxZoom());
+// (this also covers fullscreen, and turning a phone sideways).
+const refit = () => game.scale.setMaxZoom();
+window.addEventListener('resize', refit);
+window.addEventListener('orientationchange', () => setTimeout(refit, 200));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
+
+// On-screen joystick and buttons (only shown on touch screens).
+touchControls.init();
 
 if (DEBUG_ALLOWED) new DebugOverlay(game);
 

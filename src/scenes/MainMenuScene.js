@@ -8,6 +8,7 @@ import { PALETTE } from '../data/palette.js';
 import { addText } from '../ui/text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { gameState } from '../systems/GameState.js';
+import { touchControls } from '../systems/TouchControls.js';
 
 const MENU_ITEMS = [
   { label: 'Test room (movement)', scene: 'TestRoomScene' },
@@ -39,7 +40,9 @@ export class MainMenuScene extends Phaser.Scene {
     });
     this.cursor = addText(this, 0, 0, '>', { origin: 0.5, colour: PALETTE.amber });
 
-    addText(this, GAME_WIDTH / 2, 166, 'Arrows/WASD + Enter/E, or click', { origin: 0.5, colour: PALETTE.greyDark });
+    const help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
+    addText(this, GAME_WIDTH / 2, 166, help, { origin: 0.5, colour: PALETTE.grey });
+    touchControls.setMode('menu');
 
     const keyboard = this.input.keyboard;
     keyboard.on('keydown-UP', () => this.select(this.selected - 1));
