@@ -10,6 +10,7 @@ import { PALETTE } from '../data/palette.js';
 import { addText } from '../ui/text.js';
 import { centreStandardLayout } from '../systems/Screen.js';
 import { touchControls } from '../systems/TouchControls.js';
+import { Sfx } from '../systems/Sfx.js';
 
 const HOLD_MS = 1800;
 
@@ -37,6 +38,7 @@ export class SplashScene extends Phaser.Scene {
     // The ghost fish drifts gently up and down.
     this.tweens.add({ targets: logo, y: 70, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.tweens.add({ targets: [logo, glow], alpha: 1, duration: 600 });
+    Sfx.splash();   // (silent if the browser hasn't allowed sound yet)
     this.tweens.add({ targets: name, alpha: 1, duration: 500, delay: 350 });
     this.tweens.add({ targets: presents, alpha: 1, duration: 500, delay: 700 });
     this.time.delayedCall(700 + HOLD_MS, () => this.finish());

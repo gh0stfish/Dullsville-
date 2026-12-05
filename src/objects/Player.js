@@ -5,6 +5,7 @@
 
 import * as Phaser from 'phaser';
 import { PLAYER_SPEED } from '../config.js';
+import { Audio } from '../systems/Audio.js';
 
 // The collision box covers only the feet, so the head and body can overlap
 // things "behind" him (like the top of a shelf) — normal for top-down games.
@@ -27,6 +28,12 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.setCollideWorldBounds(true);
 
     this.play(`${sheetKey}-idle-down`);
+
+    // Footsteps: on every other walk frame (when a foot touches the ground).
+    // The scene says what he's walking on: 'tile', 'pavement' or 'wood'.
+    this.on('animationupdate', (animation, frame) => {
+      if (animation.key.includes('-walk-') && frame.index % 2 === 0) Audio.footstep(scene.footstepSurface ?? 'tile');
+    });
   }
 
   // Call every frame with a direction from Controls (or null to stop).

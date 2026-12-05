@@ -23,6 +23,7 @@ import { gameState } from '../systems/GameState.js';
 import { addNotebookEntry } from '../systems/Notebook.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { Sfx } from '../systems/Sfx.js';
+import { saveGame } from '../systems/SaveGame.js';
 import { addText } from '../ui/text.js';
 
 const FEED_HEIGHT = 154;               // the picture; the control bar sits below it
@@ -224,12 +225,13 @@ export class FootageScene extends Phaser.Scene {
   togglePlay() {
     this.speed = this.speed === 0 ? 1 : 0;
     if (this.speed === 1 && this.t >= this.recording.duration) this.t = 0;   // replay from the start
-    Sfx.advance();
+    Sfx.cctvClick();
   }
 
   toggleSpeed(speed) {
     this.speed = this.speed === speed ? 1 : speed;
-    Sfx.advance();
+    Sfx.cctvClick();
+    if (this.speed !== 1) Sfx.cctvRewind();   // the tape motor whirring
   }
 
   setCamera(index, { quiet = false } = {}) {
@@ -238,7 +240,7 @@ export class FootageScene extends Phaser.Scene {
     this.feed.centerOn(cam.x, cam.y);
     this.camLabel.setText(cam.label);
     this.buttons.camera.setLabel(`CAM ${index + 1}`);
-    if (!quiet) { this.staticUntil = this.time.now + 220; Sfx.advance(); }
+    if (!quiet) { this.staticUntil = this.time.now + 220; Sfx.cctvClick(); Sfx.cctvStatic(); }
   }
 
   // --- Marking the swap ----------------------------------------------------
@@ -247,7 +249,7 @@ export class FootageScene extends Phaser.Scene {
     const nearSwap = this.recording.swapAt !== null && Math.abs(this.t - this.recording.swapAt) <= MARK_WINDOW_MS;
     const visible = this.feed.worldView.contains(this.swapSpot.x + 3, this.swapSpot.y - 3);
     this.speed = 0;
-    Sfx.interact();
+    Sfx.cctvMark();
 
     if (nearSwap && visible) {
       this.done = true;
@@ -260,6 +262,9 @@ export class FootageScene extends Phaser.Scene {
       gameState.setFlag('footageMarked');
       await this.say('thought_taking_box');
       gameState.setObjective('take_box');
+      // Checkpoint: the footage is marked. (Continue starts in the back room.)
+      saveGame({ scene: 'CCTVScene', spawn: 'from_store' });
+      this.ui.showSaving();
       this.close();
       return;
     }

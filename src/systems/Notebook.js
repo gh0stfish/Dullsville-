@@ -5,6 +5,7 @@
 
 import { gameState } from './GameState.js';
 import { touchControls } from './TouchControls.js';
+import { Sfx } from './Sfx.js';
 
 // Adds an entry (once) and shows a small "Notebook updated" message. The
 // first time, it also says how to open the notebook.
@@ -20,6 +21,7 @@ export function addNotebookEntry(scene, id) {
     message += touchControls.isTouchDevice ? '  (tap the notebook, top right)' : '  (press N to read)';
   }
   scene.scene.get('UIScene').showToast(message);
+  Sfx.toast();
   return true;
 }
 

@@ -750,5 +750,397 @@
   "base": 6,
   "wall": false,
   "glow": false
+ },
+ {
+  "name": "town_station",
+  "width": 128,
+  "height": 82,
+  "base": 50,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_water_tower",
+  "width": 66,
+  "height": 100,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_clock_tower",
+  "width": 26,
+  "height": 96,
+  "base": 18,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_fountain",
+  "width": 40,
+  "height": 30,
+  "base": 14,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_bandstand",
+  "width": 44,
+  "height": 42,
+  "base": 12,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_hall",
+  "width": 112,
+  "height": 92,
+  "base": 54,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_church",
+  "width": 64,
+  "height": 116,
+  "base": 36,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_diner",
+  "width": 80,
+  "height": 56,
+  "base": 46,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_cinema",
+  "width": 72,
+  "height": 72,
+  "base": 60,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_bank",
+  "width": 64,
+  "height": 64,
+  "base": 52,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_post_office",
+  "width": 76,
+  "height": 58,
+  "base": 46,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_sheriff",
+  "width": 72,
+  "height": 58,
+  "base": 46,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_hardware",
+  "width": 64,
+  "height": 54,
+  "base": 44,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_barber",
+  "width": 44,
+  "height": 54,
+  "base": 44,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_pharmacy",
+  "width": 56,
+  "height": 54,
+  "base": 44,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_grocery",
+  "width": 72,
+  "height": 54,
+  "base": 44,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_library",
+  "width": 76,
+  "height": 62,
+  "base": 50,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_school",
+  "width": 112,
+  "height": 64,
+  "base": 51,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_motel",
+  "width": 128,
+  "height": 50,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_gas_station",
+  "width": 72,
+  "height": 50,
+  "base": 42,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_gas_pump",
+  "width": 10,
+  "height": 20,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_motel_sign",
+  "width": 22,
+  "height": 72,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_welcome_sign",
+  "width": 70,
+  "height": 44,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_1",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_2",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_3",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_4",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_5",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_6",
+  "width": 48,
+  "height": 56,
+  "base": 41,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_house_big",
+  "width": 72,
+  "height": 64,
+  "base": 48,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_barn",
+  "width": 64,
+  "height": 62,
+  "base": 47,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_silo",
+  "width": 20,
+  "height": 66,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_tree",
+  "width": 32,
+  "height": 40,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_tree_light",
+  "width": 28,
+  "height": 36,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_tree_autumn",
+  "width": 30,
+  "height": 38,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_pine",
+  "width": 24,
+  "height": 46,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_bush",
+  "width": 18,
+  "height": 14,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_hedge",
+  "width": 32,
+  "height": 14,
+  "base": 8,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_fence",
+  "width": 32,
+  "height": 12,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_lamp",
+  "width": 8,
+  "height": 30,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_bench",
+  "width": 20,
+  "height": 14,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_mailbox",
+  "width": 8,
+  "height": 16,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_grave",
+  "width": 10,
+  "height": 13,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_grave_cross",
+  "width": 10,
+  "height": 15,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_bridge_rail",
+  "width": 64,
+  "height": 10,
+  "base": 3,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_flowerbed",
+  "width": 32,
+  "height": 10,
+  "base": 4,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_duck_pond_reeds",
+  "width": 16,
+  "height": 14,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "train_loco",
+  "width": 64,
+  "height": 32,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "train_car",
+  "width": 60,
+  "height": 30,
+  "base": 0,
+  "wall": false,
+  "glow": false
  }
 ]

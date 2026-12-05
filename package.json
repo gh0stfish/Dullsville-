@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
-    "assets": "node tools/make-placeholder-assets.mjs"
+    "assets": "node tools/make-placeholder-assets.mjs",
+    "audio": "node tools/make-audio.mjs"
   }
 }

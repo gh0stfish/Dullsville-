@@ -106,10 +106,13 @@ export const APARTMENT_PROPS = [
     img.fillRect(1, 12, 1, 8, C.brown); img.fillRect(11, 12, 1, 8, C.brown);
   } },
   // The cereal box, sitting on the table (placed by ApartmentScene).
+  // The cereal box, sitting on the table (placed by ApartmentScene). The same
+  // brown HONEY OATS box he took from the shelf, crooked label and all.
   { name: 'cereal_on_table', w: 8, h: 11, base: 0, draw: (img) => {
-    img.fillRect(0, 0, 7, 11, C.amber); img.vLine(6, 0, 11, C.tan); img.hLine(0, 0, 6, C.butter);
-    img.fillRect(1, 2, 4, 3, C.red); img.fillRect(2, 6, 3, 3, C.cream); img.setPixel(3, 7, C.tan);
-    img.hLine(0, 10, 7, C.brown);
+    img.fillRect(0, 0, 7, 11, C.brown); img.vLine(6, 0, 11, shadowOf(C.brown));
+    img.fillRect(0, 0, 6, 3, C.red); img.hLine(0, 0, 6, C.blush);
+    img.fillRect(1, 4, 4, 3, C.cream); img.setPixel(4, 4, C.brown); img.setPixel(1, 7, C.cream);   // the crooked label
+    img.setPixel(1, 9, C.butter);
   } },
   // TV on a low unit, switched off: just the red standby light.
   { name: 'tv_unit', w: 44, h: 30, base: 9, glow: true, draw: (img, rng, glow) => {

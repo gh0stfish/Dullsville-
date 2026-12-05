@@ -12,6 +12,7 @@ export class PixelImage {
   }
 
   setPixel(x, y, colour, alpha = 255) {
+    x = Math.round(x); y = Math.round(y);
     if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
     const i = (y * this.width + x) * 4;
     this.pixels[i] = (colour >> 16) & 0xff;

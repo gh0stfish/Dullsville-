@@ -1000,7 +1000,7 @@
    "objects": [
     {
      "id": 1,
-     "gid": 59,
+     "gid": 86,
      "name": "",
      "type": "",
      "x": 66,
@@ -1012,7 +1012,7 @@
     },
     {
      "id": 3,
-     "gid": 59,
+     "gid": 86,
      "name": "",
      "type": "",
      "x": 100,
@@ -1024,7 +1024,7 @@
     },
     {
      "id": 4,
-     "gid": 64,
+     "gid": 91,
      "name": "",
      "type": "",
      "x": 142,
@@ -1036,7 +1036,7 @@
     },
     {
      "id": 6,
-     "gid": 57,
+     "gid": 84,
      "name": "",
      "type": "",
      "x": 176,
@@ -1048,7 +1048,7 @@
     },
     {
      "id": 8,
-     "gid": 58,
+     "gid": 85,
      "name": "",
      "type": "",
      "x": 184,
@@ -1060,7 +1060,7 @@
     },
     {
      "id": 9,
-     "gid": 65,
+     "gid": 92,
      "name": "",
      "type": "",
      "x": 246,
@@ -1072,7 +1072,7 @@
     },
     {
      "id": 11,
-     "gid": 40,
+     "gid": 67,
      "name": "",
      "type": "",
      "x": 246,
@@ -1084,7 +1084,7 @@
     },
     {
      "id": 12,
-     "gid": 60,
+     "gid": 87,
      "name": "",
      "type": "",
      "x": 280,
@@ -1096,7 +1096,7 @@
     },
     {
      "id": 14,
-     "gid": 61,
+     "gid": 88,
      "name": "",
      "type": "",
      "x": 316,
@@ -1108,7 +1108,7 @@
     },
     {
      "id": 16,
-     "gid": 63,
+     "gid": 90,
      "name": "",
      "type": "",
      "x": 334,
@@ -1120,7 +1120,7 @@
     },
     {
      "id": 18,
-     "gid": 42,
+     "gid": 69,
      "name": "",
      "type": "",
      "x": 66,
@@ -1132,7 +1132,7 @@
     },
     {
      "id": 19,
-     "gid": 42,
+     "gid": 69,
      "name": "",
      "type": "",
      "x": 78,
@@ -1144,7 +1144,7 @@
     },
     {
      "id": 20,
-     "gid": 62,
+     "gid": 89,
      "name": "",
      "type": "",
      "x": 334,
@@ -1423,9 +1423,9 @@
    "name": "placeholder-tiles",
    "image": "../tilesets/placeholder-tiles.png",
    "imagewidth": 128,
-   "imageheight": 64,
+   "imageheight": 112,
    "columns": 8,
-   "tilecount": 27,
+   "tilecount": 54,
    "tilewidth": 16,
    "tileheight": 16,
    "margin": 0,
@@ -1835,18 +1835,423 @@
        "value": false
       }
      ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_flowers"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_dirt"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_sidewalk"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_plaza"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_rail"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_platform"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parking"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bridge"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
     }
    ]
   },
   {
-   "firstgid": 28,
+   "firstgid": 55,
    "name": "props",
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 94,
+   "tilecount": 143,
    "tilewidth": 176,
-   "tileheight": 96,
+   "tileheight": 116,
    "grid": {
     "orientation": "orthogonal",
     "width": 1,
@@ -2416,6 +2821,300 @@
      "image": "../props/laundry_basket.png",
      "imagewidth": 16,
      "imageheight": 14
+    },
+    {
+     "id": 94,
+     "image": "../props/town_station.png",
+     "imagewidth": 128,
+     "imageheight": 82
+    },
+    {
+     "id": 95,
+     "image": "../props/town_water_tower.png",
+     "imagewidth": 66,
+     "imageheight": 100
+    },
+    {
+     "id": 96,
+     "image": "../props/town_clock_tower.png",
+     "imagewidth": 26,
+     "imageheight": 96
+    },
+    {
+     "id": 97,
+     "image": "../props/town_fountain.png",
+     "imagewidth": 40,
+     "imageheight": 30
+    },
+    {
+     "id": 98,
+     "image": "../props/town_bandstand.png",
+     "imagewidth": 44,
+     "imageheight": 42
+    },
+    {
+     "id": 99,
+     "image": "../props/town_hall.png",
+     "imagewidth": 112,
+     "imageheight": 92
+    },
+    {
+     "id": 100,
+     "image": "../props/town_church.png",
+     "imagewidth": 64,
+     "imageheight": 116
+    },
+    {
+     "id": 101,
+     "image": "../props/town_diner.png",
+     "imagewidth": 80,
+     "imageheight": 56
+    },
+    {
+     "id": 102,
+     "image": "../props/town_cinema.png",
+     "imagewidth": 72,
+     "imageheight": 72
+    },
+    {
+     "id": 103,
+     "image": "../props/town_bank.png",
+     "imagewidth": 64,
+     "imageheight": 64
+    },
+    {
+     "id": 104,
+     "image": "../props/town_post_office.png",
+     "imagewidth": 76,
+     "imageheight": 58
+    },
+    {
+     "id": 105,
+     "image": "../props/town_sheriff.png",
+     "imagewidth": 72,
+     "imageheight": 58
+    },
+    {
+     "id": 106,
+     "image": "../props/town_hardware.png",
+     "imagewidth": 64,
+     "imageheight": 54
+    },
+    {
+     "id": 107,
+     "image": "../props/town_barber.png",
+     "imagewidth": 44,
+     "imageheight": 54
+    },
+    {
+     "id": 108,
+     "image": "../props/town_pharmacy.png",
+     "imagewidth": 56,
+     "imageheight": 54
+    },
+    {
+     "id": 109,
+     "image": "../props/town_grocery.png",
+     "imagewidth": 72,
+     "imageheight": 54
+    },
+    {
+     "id": 110,
+     "image": "../props/town_library.png",
+     "imagewidth": 76,
+     "imageheight": 62
+    },
+    {
+     "id": 111,
+     "image": "../props/town_school.png",
+     "imagewidth": 112,
+     "imageheight": 64
+    },
+    {
+     "id": 112,
+     "image": "../props/town_motel.png",
+     "imagewidth": 128,
+     "imageheight": 50
+    },
+    {
+     "id": 113,
+     "image": "../props/town_gas_station.png",
+     "imagewidth": 72,
+     "imageheight": 50
+    },
+    {
+     "id": 114,
+     "image": "../props/town_gas_pump.png",
+     "imagewidth": 10,
+     "imageheight": 20
+    },
+    {
+     "id": 115,
+     "image": "../props/town_motel_sign.png",
+     "imagewidth": 22,
+     "imageheight": 72
+    },
+    {
+     "id": 116,
+     "image": "../props/town_welcome_sign.png",
+     "imagewidth": 70,
+     "imageheight": 44
+    },
+    {
+     "id": 117,
+     "image": "../props/town_house_1.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 118,
+     "image": "../props/town_house_2.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 119,
+     "image": "../props/town_house_3.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 120,
+     "image": "../props/town_house_4.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 121,
+     "image": "../props/town_house_5.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 122,
+     "image": "../props/town_house_6.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 123,
+     "image": "../props/town_house_big.png",
+     "imagewidth": 72,
+     "imageheight": 64
+    },
+    {
+     "id": 124,
+     "image": "../props/town_barn.png",
+     "imagewidth": 64,
+     "imageheight": 62
+    },
+    {
+     "id": 125,
+     "image": "../props/town_silo.png",
+     "imagewidth": 20,
+     "imageheight": 66
+    },
+    {
+     "id": 126,
+     "image": "../props/town_tree.png",
+     "imagewidth": 32,
+     "imageheight": 40
+    },
+    {
+     "id": 127,
+     "image": "../props/town_tree_light.png",
+     "imagewidth": 28,
+     "imageheight": 36
+    },
+    {
+     "id": 128,
+     "image": "../props/town_tree_autumn.png",
+     "imagewidth": 30,
+     "imageheight": 38
+    },
+    {
+     "id": 129,
+     "image": "../props/town_pine.png",
+     "imagewidth": 24,
+     "imageheight": 46
+    },
+    {
+     "id": 130,
+     "image": "../props/town_bush.png",
+     "imagewidth": 18,
+     "imageheight": 14
+    },
+    {
+     "id": 131,
+     "image": "../props/town_hedge.png",
+     "imagewidth": 32,
+     "imageheight": 14
+    },
+    {
+     "id": 132,
+     "image": "../props/town_fence.png",
+     "imagewidth": 32,
+     "imageheight": 12
+    },
+    {
+     "id": 133,
+     "image": "../props/town_lamp.png",
+     "imagewidth": 8,
+     "imageheight": 30
+    },
+    {
+     "id": 134,
+     "image": "../props/town_bench.png",
+     "imagewidth": 20,
+     "imageheight": 14
+    },
+    {
+     "id": 135,
+     "image": "../props/town_mailbox.png",
+     "imagewidth": 8,
+     "imageheight": 16
+    },
+    {
+     "id": 136,
+     "image": "../props/town_grave.png",
+     "imagewidth": 10,
+     "imageheight": 13
+    },
+    {
+     "id": 137,
+     "image": "../props/town_grave_cross.png",
+     "imagewidth": 10,
+     "imageheight": 15
+    },
+    {
+     "id": 138,
+     "image": "../props/town_bridge_rail.png",
+     "imagewidth": 64,
+     "imageheight": 10
+    },
+    {
+     "id": 139,
+     "image": "../props/town_flowerbed.png",
+     "imagewidth": 32,
+     "imageheight": 10
+    },
+    {
+     "id": 140,
+     "image": "../props/town_duck_pond_reeds.png",
+     "imagewidth": 16,
+     "imageheight": 14
+    },
+    {
+     "id": 141,
+     "image": "../props/train_loco.png",
+     "imagewidth": 64,
+     "imageheight": 32
+    },
+    {
+     "id": 142,
+     "image": "../props/train_car.png",
+     "imagewidth": 60,
+     "imageheight": 30
     }
    ]
   }

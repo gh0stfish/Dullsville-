@@ -12,6 +12,7 @@ import { DialogueBox } from '../ui/DialogueBox.js';
 import { addText } from '../ui/text.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
+import { settings } from '../systems/Settings.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -83,6 +84,24 @@ export class UIScene extends Phaser.Scene {
     });
   }
 
+  // A small "Saving..." in the bottom-right corner after a checkpoint save.
+  showSaving() {
+    const x = this.scale.width - 6, y = 180 - 6;
+    const label = addText(this, x, y, 'Saved', { origin: [1, 1], colour: PALETTE.silver });
+    const disk = this.add.graphics();
+    const dx = x - label.width - 11, dy = y - 8;
+    disk.fillStyle(PALETTE.silver).fillRect(dx, dy, 8, 8);
+    disk.fillStyle(PALETTE.plumDark).fillRect(dx + 2, dy, 4, 3).fillRect(dx + 1, dy + 5, 6, 3);
+    disk.fillStyle(PALETTE.silver).fillRect(dx + 4, dy + 1, 1, 1);
+    const saved = this.add.container(0, 0, [disk, label]).setAlpha(0);
+    this.scene.bringToTop();
+    this.tweens.chain({
+      targets: saved,
+      tweens: [{ alpha: 1, duration: 200 }, { alpha: 1, duration: 1400 }, { alpha: 0, duration: 500 }],
+      onComplete: () => saved.destroy(),
+    });
+  }
+
   showPrompt(text) {
     this.promptText.setText(text);
     const width = Math.ceil(this.promptText.width) + 10;
@@ -146,7 +165,7 @@ export class UIScene extends Phaser.Scene {
     this.dialogueBox.update(time, delta);
     const scenes = this.scene.manager;
     const playing = gameState.currentScene && scenes.isActive(gameState.currentScene)
-      && !scenes.isActive('FootageScene') && !scenes.isActive('NotebookScene');
-    this.objective.setVisible(!!this.shownObjective && playing && !this.dialogueBox.isOpen && this.prompt.alpha < 0.05);
+      && !scenes.isActive('FootageScene') && !scenes.isActive('NotebookScene') && !scenes.isActive('PauseScene');
+    this.objective.setVisible(settings.showObjective && !!this.shownObjective && playing && !this.dialogueBox.isOpen && this.prompt.alpha < 0.05);
   }
 }

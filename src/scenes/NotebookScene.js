@@ -35,7 +35,7 @@ export class NotebookScene extends Phaser.Scene {
     this.pageIndex = 0;
     this.closing = false;                // (Phaser reuses this scene object: reset every time)
     touchControls.setMode('menu');
-    Sfx.interact();
+    Sfx.notebookOpen();
 
     this.root = this.add.container(0, 0);
     this.build();
@@ -149,7 +149,7 @@ export class NotebookScene extends Phaser.Scene {
     const next = Phaser.Math.Clamp(this.pageIndex + step, 0, this.pageCount - 1);
     if (next === this.pageIndex) return;
     this.pageIndex = next;
-    Sfx.advance();
+    Sfx.pageTurn();
     this.build();
   }
 

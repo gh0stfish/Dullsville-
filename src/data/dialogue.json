@@ -478,5 +478,33 @@
       "A drawer of things I don't use.",
       "\"Detective of the Year.\" It lives in here now."
     ]
+  },
+
+  "thought_box_open": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["No cereal. Just... paper."]
+  },
+
+  "thought_ticket": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "A train ticket. One way.",
+      "Dullsville? Never heard of it.",
+      "Tomorrow morning, ten past six. Someone wants me on that train."
+    ]
+  },
+
+  "thought_card": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["There's something else. A card, tucked behind it."]
+  },
+
+  "thought_initials": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_shocked",
+    "lines": [
+      "{traineeInitials}",
+      "...No.",
+      "It can't be."
+    ]
   }
 }

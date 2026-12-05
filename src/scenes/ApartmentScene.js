@@ -16,6 +16,9 @@ import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
+import { Audio } from '../systems/Audio.js';
+import { openPause } from '../systems/Pause.js';
+import { saveGame } from '../systems/SaveGame.js';
 import { Sfx } from '../systems/Sfx.js';
 
 const NIGHT_COLOUR = 0x0d0d26;
@@ -29,6 +32,10 @@ export class ApartmentScene extends Phaser.Scene {
   create(data = {}) {
     gameState.currentScene = 'ApartmentScene';
     fadeIn(this);
+    // After the busy street: a clock ticking, the city far away, a quiet piano.
+    Audio.music('mus_apartment', { fade: 3000 });
+    Audio.ambience('amb_apartment', { fade: 2000 });
+    this.footstepSurface = 'wood';
     this.ui = this.scene.get('UIScene');
 
     this.room = buildTiledMap(this, 'apartment');
@@ -40,7 +47,7 @@ export class ApartmentScene extends Phaser.Scene {
     this.room.addColliders(this.player);
 
     this.controls = new Controls(this);
-    this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('pause', () => openPause(this, this.controls));
     this.controls.on('notebook', () => openNotebook(this, this.controls));
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(this.room);
@@ -60,6 +67,7 @@ export class ApartmentScene extends Phaser.Scene {
 
   async arrive() {
     this.controls.setEnabled(false);
+    Sfx.doorClose();
     await this.wait(600);
     const spot = this.room.getSpawnPoint('stand_at_table');
     await this.walkTo(this.player.x, spot.y);
@@ -68,9 +76,12 @@ export class ApartmentScene extends Phaser.Scene {
     await this.wait(200);
     await this.player.playInteract(450);
     this.showBox();
-    Sfx.shelf();
+    Sfx.boxPickup();
     gameState.setFlag('arrivedHome');
     gameState.setObjective('open_box');
+    // Checkpoint: home.
+    saveGame({ scene: 'ApartmentScene', spawn: 'from_street' });
+    this.ui.showSaving();
     await this.wait(400);
     await this.ui.playDialogue('thought_home_arrive');
     this.controls.setEnabled(true);
@@ -92,10 +103,16 @@ export class ApartmentScene extends Phaser.Scene {
     this.box.setVisible(true);
   }
 
-  // Milestone 10 builds the close-up of what's inside. Until then: a thought.
+  // Picks up the box and opens it: the close-up (TicketScene, milestone 10).
   async openBox() {
-    await this.interactions.say('thought_box_m9');
-    this.ui.showToast('Opening the box: next build (milestone 10)');
+    if (this.isTransitioning) return;
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('up');
+    if (!gameState.getFlag('openedBox')) await this.ui.playDialogue('thought_box_m9');
+    Sfx.boxPickup();
+    await this.player.playInteract(400);
+    fadeToScene(this, 'TicketScene', {}, { quiet: true });
   }
 
   // Walks the player in a straight line (no diagonals) to (x, y).

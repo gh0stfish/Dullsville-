@@ -1,29 +1,30 @@
-// TEMPORARY main menu for the early milestones: lets you reach the test room
-// and every scene stub. The real menu (New Game / Continue / Settings, browser
-// audio unlock) is built in milestone 11.
+// The main menu (brief section 15): Continue (only when there's a save),
+// New Game, Settings. Also "Install" where the browser offers it, and the
+// movement test room in debug mode.
+//
+// Browsers only allow sound after the first click, tap or key press, so the
+// menu music starts then (Phaser unlocks the audio on that first input).
 //
 // Behind the menu: the city at night, two streetlights... and sometimes a
 // figure in a coat under one of them. Move the mouse (or tap) near him and
 // the light flickers; when it comes back, he's gone. He turns up again later.
 
 import * as Phaser from 'phaser';
-import { BUILD_LABEL, GAME_WIDTH, DEPTH } from '../config.js';
+import { BUILD_LABEL, GAME_WIDTH, DEPTH, DEBUG_ALLOWED } from '../config.js';
 import { PALETTE } from '../data/palette.js';
 import { propTextureKey, propGlowKey } from '../data/assets.js';
 import { addText } from '../ui/text.js';
+import { MenuList } from '../ui/MenuList.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { gameState } from '../systems/GameState.js';
+import { hasSave, loadGame, deleteSave, describeSave } from '../systems/SaveGame.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { centreStandardLayout } from '../systems/Screen.js';
+import { Audio } from '../systems/Audio.js';
+import { Sfx } from '../systems/Sfx.js';
 import { canInstall, promptInstall, onInstallChange, needsIosInstallHint } from '../systems/Install.js';
 
-const MENU_ITEMS = [
-  { label: 'Test room (movement)', scene: 'TestRoomScene' },
-  { label: 'New game (store)', scene: 'StoreScene', newGame: true },
-  { label: 'Settings', scene: 'SettingsScene' },
-];
-const INSTALL_ITEM = { label: 'Install (play fullscreen)', install: true };
-const FIRST_ITEM_Y = 92;
+const FIRST_ITEM_Y = 94;
 const ITEM_SPACING = 14;
 
 // The backdrop. Laid out for 320 wide, with extra on both sides for wide screens.
@@ -42,67 +43,79 @@ export class MainMenuScene extends Phaser.Scene {
   create() {
     centreStandardLayout(this);   // laid out for 320 wide; stays centred on wider screens
     fadeIn(this);
-    this.selected = 0;
-    this.items = null;          // (Phaser reuses this scene object: reset every time)
-    this.vanishing = false;
+    this.vanishing = false;       // (Phaser reuses this scene object: reset every time)
+    this.confirmingNewGame = false;
+    gameState.currentScene = null;
+    Audio.music('mus_menu', { fade: 2500 });
+    Audio.ambience(null);
 
     this.drawBackdrop();
     this.createFigure();
 
-    addText(this, GAME_WIDTH / 2, 44, 'DULLSVILLE', { origin: 0.5, colour: PALETTE.amber }).setScale(2).setDepth(10);
+    // The logo (drawn in tools/art/closeup.mjs), at twice its size so each of its pixels is a 2x2 block.
+    this.add.image(GAME_WIDTH / 2, 42, 'title_logo').setScale(2).setDepth(10);
     addText(this, GAME_WIDTH / 2, 64, 'a town where nothing happens', { origin: 0.5, colour: PALETTE.grey }).setDepth(10);
 
-    this.cursor = addText(this, 0, 0, '>', { origin: 0.5, colour: PALETTE.amber }).setDepth(10);
+    this.menu = new MenuList(this, { x: GAME_WIDTH / 2, y: FIRST_ITEM_Y, spacing: ITEM_SPACING, items: [] });
     this.buildItems();
     // Chrome/Edge/Android may offer installation a moment after the page loads.
     const stopListening = onInstallChange(() => this.buildItems());
     this.events.once('shutdown', stopListening);
+    // Back from the settings screen.
+    const onResume = () => { touchControls.setMode('menu'); this.menu.enabled = true; };
+    this.events.on('resume', onResume);
+    this.events.once('shutdown', () => this.events.off('resume', onResume));
 
-    let help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
+    let help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter, or click';
     if (needsIosInstallHint()) help = 'Fullscreen: Share, then Add to Home Screen';
-    const helpText = addText(this, GAME_WIDTH / 2, 158, help, { origin: 0.5, colour: PALETTE.silver }).setDepth(10);
-    this.add.rectangle(GAME_WIDTH / 2, 158, Math.ceil(helpText.width) + 10, 11, PALETTE.black, 0.75).setDepth(9);
+    this.helpText = addText(this, GAME_WIDTH / 2, 160, help, { origin: 0.5, colour: PALETTE.silver }).setDepth(10);
+    this.helpBacking = this.add.rectangle(GAME_WIDTH / 2, 160, Math.ceil(this.helpText.width) + 10, 11, PALETTE.black, 0.75).setDepth(9);
     addText(this, GAME_WIDTH - 3, 3, BUILD_LABEL, { origin: [1, 0], colour: PALETTE.greyDark }).setDepth(10);   // top-right corner
     touchControls.setMode('menu');
-
-    const keyboard = this.input.keyboard;
-    keyboard.on('keydown-UP', () => this.select(this.selected - 1));
-    keyboard.on('keydown-W', () => this.select(this.selected - 1));
-    keyboard.on('keydown-DOWN', () => this.select(this.selected + 1));
-    keyboard.on('keydown-S', () => this.select(this.selected + 1));
-    keyboard.on('keydown-ENTER', () => this.choose());
-    keyboard.on('keydown-E', () => this.choose());
-    keyboard.on('keydown-SPACE', () => this.choose());
   }
 
-  // (Re)creates the menu items; the install item only when the browser allows it.
+  // (Re)creates the menu items: Continue only with a save, Install only when
+  // the browser allows it, the test room only in debug mode.
   buildItems() {
-    this.items?.forEach((text) => text.destroy());
-    this.menu = canInstall() ? [...MENU_ITEMS, INSTALL_ITEM] : MENU_ITEMS;
-    this.items = this.menu.map((item, i) => {
-      const text = addText(this, GAME_WIDTH / 2, FIRST_ITEM_Y + i * ITEM_SPACING, item.label, { origin: 0.5 }).setDepth(10);
-      // Mouse: hover to select, click to choose.
-      text.setInteractive({ useHandCursor: true });
-      text.on('pointerover', () => this.select(i));
-      text.on('pointerup', () => this.choose());
-      return text;
-    });
-    this.select(Math.min(this.selected, this.items.length - 1));
+    const items = [];
+    if (hasSave()) items.push({ label: 'Continue', onChoose: () => this.continueGame() });
+    items.push({ label: 'New Game', onChoose: () => this.newGame() });
+    items.push({ label: 'Settings', onChoose: () => this.openSettings() });
+    if (canInstall()) items.push({ label: 'Install (play fullscreen)', onChoose: () => promptInstall() });
+    if (DEBUG_ALLOWED) items.push({ label: 'Test room (debug)', colour: PALETTE.mint, onChoose: () => fadeToScene(this, 'TestRoomScene') });
+    this.menu.setItems(items);
+    this.saveNote?.destroy();
+    if (hasSave()) {
+      this.saveNote = addText(this, GAME_WIDTH / 2 + 34, FIRST_ITEM_Y, describeSave(), { origin: [0, 0.5], colour: PALETTE.greyDark }).setDepth(10);
+    }
   }
 
-  select(index) {
-    // Wrap around at both ends of the list.
-    this.selected = Phaser.Math.Wrap(index, 0, this.items.length);
-    this.items.forEach((text, i) => text.setTint(i === this.selected ? PALETTE.cream : PALETTE.grey));
-    const current = this.items[this.selected];
-    this.cursor.setPosition(current.x - current.width / 2 - 8, current.y);
+  continueGame() {
+    const resume = loadGame();
+    if (!resume) { this.buildItems(); return; }
+    this.menu.enabled = false;
+    fadeToScene(this, resume.scene, { spawn: resume.spawn, continued: true });
   }
 
-  choose() {
-    const item = this.menu[this.selected];
-    if (item.install) { promptInstall(); return; }
-    if (item.newGame) gameState.reset();
-    fadeToScene(this, item.scene);
+  newGame() {
+    // Starting over replaces the save: ask once.
+    if (hasSave() && !this.confirmingNewGame) {
+      this.confirmingNewGame = true;
+      this.menu.items.find((i) => i.label === 'New Game').label = 'Start over? Choose again';
+      this.menu.refresh();
+      this.time.delayedCall(3000, () => { this.confirmingNewGame = false; this.buildItems(); });
+      return;
+    }
+    deleteSave();
+    gameState.reset();
+    this.menu.enabled = false;
+    fadeToScene(this, 'StoreScene');
+  }
+
+  openSettings() {
+    this.menu.enabled = false;
+    this.scene.launch('SettingsScene', { from: 'MainMenuScene' });
+    this.scene.pause();
   }
 
   // ---------------------------------------------------------------------------
@@ -186,6 +199,7 @@ export class MainMenuScene extends Phaser.Scene {
     if (this.vanishing || !this.figure.visible) return;
     this.vanishing = true;
     this.leaveTimer?.remove();
+    Sfx.lampFlicker();
     const parts = this.figureLamp.parts;
     const steps = [80, 60, 120, 50, 200];
     let delay = 0;

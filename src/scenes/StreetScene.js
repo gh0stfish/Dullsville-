@@ -18,6 +18,9 @@ import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { openNotebook } from '../systems/Notebook.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
+import { Audio } from '../systems/Audio.js';
+import { Sfx } from '../systems/Sfx.js';
+import { openPause } from '../systems/Pause.js';
 
 // Pedestrians: who can appear, how many at once, and how often.
 const PEDESTRIAN_SHEETS = [
@@ -55,6 +58,9 @@ export class StreetScene extends Phaser.Scene {
     gameState.currentScene = 'StreetScene';
     gameState.setObjective('go_home');
     fadeIn(this);
+    Audio.music('mus_street', { fade: 2500 });
+    Audio.ambience('amb_street', { fade: 2500 });
+    this.footstepSurface = 'pavement';
     this.ui = this.scene.get('UIScene');
 
     this.room = buildTiledMap(this, 'street');
@@ -66,7 +72,7 @@ export class StreetScene extends Phaser.Scene {
     this.room.addColliders(this.player);
 
     this.controls = new Controls(this);
-    this.controls.on('pause', () => fadeToScene(this, 'MainMenuScene'));
+    this.controls.on('pause', () => openPause(this, this.controls));
     this.controls.on('notebook', () => openNotebook(this, this.controls));
     this.interactions = new InteractionSystem(this, this.player, this.controls);
     this.interactions.addFromMap(this.room);
@@ -221,7 +227,14 @@ export class StreetScene extends Phaser.Scene {
     beam.fillStyle(PALETTE.butter, 0.05);
     beam.fillEllipse(48 * lane.direction, -6, 40, 14);
 
-    const duration = (Math.abs(toX - fromX) / Phaser.Math.Between(...CAR_SPEED)) * 1000;
+    const speed = Phaser.Math.Between(...CAR_SPEED);
+    const duration = (Math.abs(toX - fromX) / speed) * 1000;
+    // The sound is loudest 1.5 s in: start it so that's when the car is level with us.
+    const msToMiddle = ((view.width / 2 + 60) / speed) * 1000;
+    this.time.delayedCall(Math.max(0, msToMiddle - 1500), () => {
+      const sound = Audio.sfxSound('car_pass', { volume: 0.45, pan: -lane.direction * 0.8 });
+      if (sound) this.tweens.add({ targets: sound, pan: lane.direction * 0.8, duration: 3000 });
+    });
     this.tweens.add({
       targets: [car, lights], x: toX, duration,
       onUpdate: () => beam.setPosition(car.x + 24 * lane.direction, car.y),
@@ -250,12 +263,15 @@ export class StreetScene extends Phaser.Scene {
     await this.wait(400);
 
     cam.stopFollow();
+    Audio.fadeChannel('music', 0.25, 1200);    // the music drops away while he looks
+    Sfx.lowTone();
     cam.pan(spot.x + 40, cam.midPoint.y, 1500, 'Sine.easeInOut');
     await this.wait(1900);
     await this.ui.playDialogue('thought_glance_2');
 
     // The streetlight above him flickers... and when it comes back, he's gone.
     const lamp = this.findNearestLamp(spot.x);
+    Sfx.lampFlicker();
     for (const ms of [120, 90, 160, 70]) {
       this.setLampOn(lamp, false); await this.wait(ms);
       this.setLampOn(lamp, true); await this.wait(ms);
@@ -270,6 +286,7 @@ export class StreetScene extends Phaser.Scene {
     cam.pan(this.player.x, cam.midPoint.y, 1100, 'Sine.easeInOut');
     await this.wait(1150);
     cam.startFollow(this.player, true, CAMERA_LERP, CAMERA_LERP);
+    Audio.fadeChannel('music', 1, 2500);
     this.player.faceDirection('right');
     await this.ui.playDialogue('thought_glance_3');
     this.controls.setEnabled(true);
