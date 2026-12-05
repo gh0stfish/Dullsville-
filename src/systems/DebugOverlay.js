@@ -85,9 +85,11 @@ export class DebugOverlay {
     this.refresh();
   }
 
-  // Stops every running scene and starts the chosen one.
+  // Stops every running scene (except the always-on UI scene) and starts the chosen one.
   jumpTo(key) {
-    for (const scene of this.game.scene.getScenes(true)) scene.scene.stop();
+    for (const scene of this.game.scene.getScenes(true)) {
+      if (scene.scene.key !== 'UIScene') scene.scene.stop();
+    }
     this.game.scene.start(key);
   }
 

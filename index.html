@@ -2,15 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- user-scalable=no and viewport-fit=cover stop phones zooming on double-tap
+       and let the game use the whole screen, including around a camera notch. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#000000">
   <title>Dullsville — Prologue</title>
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
-    /* The game canvas is centred in this box; the black around it is the letterbox. */
-    #game-container { width: 100vw; height: 100vh; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden;
+      /* On phones: no scrolling, no pull-to-refresh, no text selection or
+         long-press menus while playing. */
+      touch-action: none; overscroll-behavior: none;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* The game canvas is centred in this box; the black around it is the letterbox.
+       100dvh = the visible height on phones, where 100vh can include hidden browser bars. */
+    #game-container { width: 100vw; height: 100vh; height: 100dvh; }
     /* Keep pixels sharp when the canvas is scaled up. */
     canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
-    noscript { color: #fff; font-family: sans-serif; display: block; padding: 2em; }
+    noscript { color: #f2f0e5; font-family: sans-serif; display: block; padding: 2em; }
+
+    /* "Please rotate" message for phones held upright. */
+    #rotate-message {
+      display: none; position: fixed; inset: 0; z-index: 20; background: #212123;
+      color: #f2f0e5; font: bold 18px monospace; text-align: center;
+      align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+    }
+    #rotate-message .phone {
+      width: 36px; height: 60px; border: 4px solid #d3a068; border-radius: 6px;
+      animation: turn 2s ease-in-out infinite;
+    }
+    @keyframes turn { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
+    @media (orientation: portrait) and (pointer: coarse) {
+      #rotate-message { display: flex; }
+    }
   </style>
   <!-- The import map lets every file write `import ... from 'phaser'`.
        Phaser 4 is stored in /lib so the game runs without a build step or internet. -->
@@ -20,6 +49,7 @@
 </head>
 <body>
   <div id="game-container"></div>
+  <div id="rotate-message"><div class="phone"></div>Turn your phone sideways to play</div>
   <noscript>Dullsville needs JavaScript to run.</noscript>
   <script type="module" src="./src/main.js"></script>
 </body>

@@ -26,7 +26,8 @@ export const FONT_LINE_HEIGHT = 10;
 // Draw order. Characters and props in the world use their y position as depth
 // (so whoever is lower on screen is drawn in front); these values sit above that.
 export const DEPTH = {
-  floor: -1000,
+  floor: -1000,      // tile layers: -1000, -999, ...
+  wallDecor: -900,   // posters, windows and doors on the back wall: always behind people
   overlay: 100000,   // things drawn above the world, e.g. on-screen hints
 };
 

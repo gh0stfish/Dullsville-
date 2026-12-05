@@ -17,5 +17,24 @@ export const CHARACTER_SHEETS = [
 
 // Tiled maps: key -> file.
 export const MAPS = {
-  'test-room': 'assets/maps/test-room.json',
+  store: 'assets/maps/store.json',
 };
+
+// Props (furniture) are listed in this file, written by `npm run assets`.
+// BootScene loads it first so PreloadScene knows which prop images to load.
+export const PROPS_MANIFEST = 'assets/props/props.json';
+export const propTextureKey = (name) => `prop_${name}`;
+
+// Dialogue portraits (48x48): assets/portraits/<key>.png. The key is what
+// dialogue.json uses in "portrait", e.g. "manager_neutral".
+export const PORTRAITS = [
+  'protagonist_neutral', 'protagonist_thinking', 'protagonist_shocked',
+  'manager_neutral', 'manager_annoyed',
+  'customer_friendly',
+];
+
+// Interface images: assets/ui/<key>.png
+export const UI_IMAGES = ['prompt_e', 'next_arrow'];
+
+export const DIALOGUE_FILE = 'src/data/dialogue.json';
+export const OBJECTIVES_FILE = 'src/data/objectives.json';

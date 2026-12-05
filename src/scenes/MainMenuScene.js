@@ -8,6 +8,7 @@ import { PALETTE } from '../data/palette.js';
 import { addText } from '../ui/text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { gameState } from '../systems/GameState.js';
+import { touchControls } from '../systems/TouchControls.js';
 
 const MENU_ITEMS = [
   { label: 'Test room (movement)', scene: 'TestRoomScene' },
@@ -39,7 +40,9 @@ export class MainMenuScene extends Phaser.Scene {
     });
     this.cursor = addText(this, 0, 0, '>', { origin: 0.5, colour: PALETTE.amber });
 
-    addText(this, GAME_WIDTH / 2, 166, 'Arrows/WASD + Enter/E, or click', { origin: 0.5, colour: PALETTE.greyDark });
+    const help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
+    addText(this, GAME_WIDTH / 2, 166, help, { origin: 0.5, colour: PALETTE.grey });
+    touchControls.setMode('menu');
 
     const keyboard = this.input.keyboard;
     keyboard.on('keydown-UP', () => this.select(this.selected - 1));
@@ -56,7 +59,7 @@ export class MainMenuScene extends Phaser.Scene {
   select(index) {
     // Wrap around at both ends of the list.
     this.selected = Phaser.Math.Wrap(index, 0, this.items.length);
-    this.items.forEach((text, i) => text.setTint(i === this.selected ? PALETTE.white : PALETTE.grey));
+    this.items.forEach((text, i) => text.setTint(i === this.selected ? PALETTE.cream : PALETTE.grey));
     const current = this.items[this.selected];
     this.cursor.setPosition(current.x - current.width / 2 - 8, current.y);
   }

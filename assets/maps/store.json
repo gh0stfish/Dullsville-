@@ -1,0 +1,2300 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.10.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "compressionlevel": -1,
+ "width": 26,
+ "height": 15,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "nextlayerid": 8,
+ "nextobjectid": 66,
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 26,
+   "height": 15,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "name": "walls",
+   "type": "tilelayer",
+   "width": 26,
+   "height": 15,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": 3,
+   "name": "props",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 1,
+     "gid": 33,
+     "name": "",
+     "type": "",
+     "x": 18,
+     "y": 26,
+     "width": 12,
+     "height": 10,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 2,
+     "gid": 28,
+     "name": "",
+     "type": "",
+     "x": 36,
+     "y": 48,
+     "width": 22,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
+     "gid": 29,
+     "name": "",
+     "type": "",
+     "x": 88,
+     "y": 44,
+     "width": 48,
+     "height": 26,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
+     "gid": 34,
+     "name": "",
+     "type": "",
+     "x": 146,
+     "y": 34,
+     "width": 30,
+     "height": 14,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
+     "gid": 30,
+     "name": "",
+     "type": "",
+     "x": 180,
+     "y": 40,
+     "width": 14,
+     "height": 18,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
+     "gid": 32,
+     "name": "",
+     "type": "",
+     "x": 211,
+     "y": 30,
+     "width": 10,
+     "height": 10,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 11,
+     "gid": 33,
+     "name": "",
+     "type": "",
+     "x": 387,
+     "y": 26,
+     "width": 12,
+     "height": 10,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 12,
+     "gid": 18,
+     "name": "",
+     "type": "",
+     "x": 224,
+     "y": 56,
+     "width": 32,
+     "height": 44,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
+     "gid": 18,
+     "name": "",
+     "type": "",
+     "x": 256,
+     "y": 56,
+     "width": 32,
+     "height": 44,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 14,
+     "gid": 18,
+     "name": "",
+     "type": "",
+     "x": 288,
+     "y": 56,
+     "width": 32,
+     "height": 44,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 15,
+     "gid": 18,
+     "name": "",
+     "type": "",
+     "x": 320,
+     "y": 56,
+     "width": 32,
+     "height": 44,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 17,
+     "gid": 31,
+     "name": "",
+     "type": "",
+     "x": 361,
+     "y": 40,
+     "width": 14,
+     "height": 18,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 18,
+     "gid": 22,
+     "name": "",
+     "type": "",
+     "x": 360,
+     "y": 58,
+     "width": 32,
+     "height": 30,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 20,
+     "gid": 26,
+     "name": "",
+     "type": "",
+     "x": 66,
+     "y": 56,
+     "width": 18,
+     "height": 22,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 21,
+     "gid": 19,
+     "name": "",
+     "type": "",
+     "x": 16,
+     "y": 176,
+     "width": 64,
+     "height": 36,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 23,
+     "gid": 21,
+     "name": "",
+     "type": "",
+     "x": 80,
+     "y": 176,
+     "width": 32,
+     "height": 30,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 25,
+     "gid": 35,
+     "name": "",
+     "type": "",
+     "x": 128,
+     "y": 104,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 26,
+     "gid": 14,
+     "name": "",
+     "type": "",
+     "x": 144,
+     "y": 104,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 27,
+     "gid": 14,
+     "name": "",
+     "type": "",
+     "x": 192,
+     "y": 104,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 28,
+     "gid": 16,
+     "name": "",
+     "type": "",
+     "x": 240,
+     "y": 104,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 29,
+     "gid": 16,
+     "name": "",
+     "type": "",
+     "x": 288,
+     "y": 104,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 30,
+     "gid": 17,
+     "name": "",
+     "type": "",
+     "x": 336,
+     "y": 104,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 31,
+     "gid": 36,
+     "name": "",
+     "type": "",
+     "x": 128,
+     "y": 152,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 32,
+     "gid": 12,
+     "name": "",
+     "type": "",
+     "x": 144,
+     "y": 152,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 33,
+     "gid": 12,
+     "name": "",
+     "type": "",
+     "x": 192,
+     "y": 152,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 34,
+     "gid": 13,
+     "name": "",
+     "type": "",
+     "x": 240,
+     "y": 152,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 35,
+     "gid": 13,
+     "name": "",
+     "type": "",
+     "x": 288,
+     "y": 152,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 37,
+     "gid": 17,
+     "name": "",
+     "type": "",
+     "x": 336,
+     "y": 152,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 38,
+     "gid": 37,
+     "name": "",
+     "type": "",
+     "x": 128,
+     "y": 200,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 39,
+     "gid": 15,
+     "name": "",
+     "type": "",
+     "x": 144,
+     "y": 200,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 40,
+     "gid": 15,
+     "name": "",
+     "type": "",
+     "x": 192,
+     "y": 200,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 41,
+     "gid": 14,
+     "name": "",
+     "type": "",
+     "x": 240,
+     "y": 200,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 42,
+     "gid": 15,
+     "name": "",
+     "type": "",
+     "x": 288,
+     "y": 200,
+     "width": 48,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 43,
+     "gid": 17,
+     "name": "",
+     "type": "",
+     "x": 336,
+     "y": 200,
+     "width": 16,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 44,
+     "gid": 20,
+     "name": "",
+     "type": "",
+     "x": 356,
+     "y": 200,
+     "width": 32,
+     "height": 22,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 46,
+     "gid": 23,
+     "name": "",
+     "type": "",
+     "x": 120,
+     "y": 224,
+     "width": 14,
+     "height": 24,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 47,
+     "gid": 27,
+     "name": "",
+     "type": "",
+     "x": 180,
+     "y": 222,
+     "width": 14,
+     "height": 12,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 48,
+     "gid": 24,
+     "name": "",
+     "type": "",
+     "x": 198,
+     "y": 223,
+     "width": 12,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 49,
+     "gid": 25,
+     "name": "",
+     "type": "",
+     "x": 240,
+     "y": 172,
+     "width": 10,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "collisions",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 51,
+     "name": "entrance_block",
+     "type": "",
+     "x": 144,
+     "y": 232,
+     "width": 32,
+     "height": 8,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "interactables",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 3,
+     "name": "staff_door",
+     "type": "examine",
+     "x": 36,
+     "y": 32,
+     "width": 22,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_staff_door"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 15
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "window",
+     "type": "examine",
+     "x": 88,
+     "y": 32,
+     "width": 48,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_window"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 17
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "poster",
+     "type": "examine",
+     "x": 180,
+     "y": 32,
+     "width": 14,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_poster"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 21
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "clock",
+     "type": "examine",
+     "x": 211,
+     "y": 32,
+     "width": 10,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_clock"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 19
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "fridges",
+     "type": "examine",
+     "x": 224,
+     "y": 46,
+     "width": 128,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_fridge"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "name": "coffee",
+     "type": "examine",
+     "x": 360,
+     "y": 46,
+     "width": 32,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_coffee"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 27
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "name": "register",
+     "type": "examine",
+     "x": 16,
+     "y": 160,
+     "width": 26,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_register"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 136
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "name": "magazines",
+     "type": "examine",
+     "x": 80,
+     "y": 166,
+     "width": 32,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_magazines"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 145
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "name": "cereal",
+     "type": "examine",
+     "x": 144,
+     "y": 140,
+     "width": 96,
+     "height": 12,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_cereal"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 119
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "name": "freezer",
+     "type": "examine",
+     "x": 356,
+     "y": 186,
+     "width": 32,
+     "height": 14,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_freezer"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 177
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "name": "wet_floor_sign",
+     "type": "examine",
+     "x": 240,
+     "y": 164,
+     "width": 10,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_wet_floor"
+      },
+      {
+       "name": "promptY",
+       "type": "int",
+       "value": 155
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "name": "exit",
+     "type": "examine",
+     "x": 144,
+     "y": 220,
+     "width": 32,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "type": "string",
+       "value": "examine_exit"
+      },
+      {
+       "name": "hideIf",
+       "type": "string",
+       "value": "shiftEnded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "npc_paths",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 53,
+     "name": "customer_to_counter",
+     "type": "path",
+     "x": 160,
+     "y": 238,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": -26
+      },
+      {
+       "x": -124,
+       "y": -26
+      },
+      {
+       "x": -124,
+       "y": -48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "name": "browse_aisles",
+     "type": "path",
+     "x": 120,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 72,
+       "y": 0
+      },
+      {
+       "x": 168,
+       "y": 0
+      },
+      {
+       "x": 252,
+       "y": 0
+      },
+      {
+       "x": 252,
+       "y": 48
+      },
+      {
+       "x": 136,
+       "y": 48
+      },
+      {
+       "x": 56,
+       "y": 48
+      },
+      {
+       "x": 0,
+       "y": 48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": "1,2,5,6"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "name": "browse_fridges",
+     "type": "path",
+     "x": 196,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 60,
+       "y": 0
+      },
+      {
+       "x": 124,
+       "y": 0
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": "1,2"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "name": "manager_to_counter",
+     "type": "path",
+     "x": 47,
+     "y": 58,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 66
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "manager_to_post",
+     "type": "path",
+     "x": 47,
+     "y": 124,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 53,
+       "y": 0
+      },
+      {
+       "x": 53,
+       "y": -48
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "spawn_points",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 58,
+     "name": "player_start",
+     "type": "",
+     "point": true,
+     "x": 48,
+     "y": 156,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 59,
+     "name": "manager_start",
+     "type": "",
+     "point": true,
+     "x": 47,
+     "y": 58,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 60,
+     "name": "customer_browse_1",
+     "type": "",
+     "point": true,
+     "x": 192,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 61,
+     "name": "customer_browse_2",
+     "type": "",
+     "point": true,
+     "x": 256,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 62,
+     "name": "mess_1",
+     "type": "",
+     "point": true,
+     "x": 152,
+     "y": 140,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 63,
+     "name": "mess_2",
+     "type": "",
+     "point": true,
+     "x": 204,
+     "y": 132,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 64,
+     "name": "mess_3",
+     "type": "",
+     "point": true,
+     "x": 298,
+     "y": 148,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 65,
+     "name": "test_manager",
+     "type": "",
+     "point": true,
+     "x": 104,
+     "y": 100,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "placeholder-tiles",
+   "image": "../tilesets/placeholder-tiles.png",
+   "imagewidth": 128,
+   "imageheight": 32,
+   "columns": 8,
+   "tilecount": 11,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "margin": 0,
+   "spacing": 0,
+   "tiles": [
+    {
+     "id": 0,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_store"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_mat"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_top"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_store_upper"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_store_lower"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_backroom"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_apartment"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "pavement"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road_line"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "void"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "firstgid": 12,
+   "name": "props",
+   "columns": 0,
+   "margin": 0,
+   "spacing": 0,
+   "tilecount": 27,
+   "tilewidth": 64,
+   "tileheight": 44,
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "../props/shelf_cereal.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 1,
+     "image": "../props/shelf_breakfast.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 2,
+     "image": "../props/shelf_snacks.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 3,
+     "image": "../props/shelf_cans.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 4,
+     "image": "../props/shelf_household.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 5,
+     "image": "../props/shelf_end.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 6,
+     "image": "../props/fridge.png",
+     "imagewidth": 32,
+     "imageheight": 44
+    },
+    {
+     "id": 7,
+     "image": "../props/counter.png",
+     "imagewidth": 64,
+     "imageheight": 36
+    },
+    {
+     "id": 8,
+     "image": "../props/freezer.png",
+     "imagewidth": 32,
+     "imageheight": 22
+    },
+    {
+     "id": 9,
+     "image": "../props/magazine_rack.png",
+     "imagewidth": 32,
+     "imageheight": 30
+    },
+    {
+     "id": 10,
+     "image": "../props/coffee_station.png",
+     "imagewidth": 32,
+     "imageheight": 30
+    },
+    {
+     "id": 11,
+     "image": "../props/plant.png",
+     "imagewidth": 14,
+     "imageheight": 24
+    },
+    {
+     "id": 12,
+     "image": "../props/trash_bin.png",
+     "imagewidth": 12,
+     "imageheight": 16
+    },
+    {
+     "id": 13,
+     "image": "../props/wet_floor_sign.png",
+     "imagewidth": 10,
+     "imageheight": 16
+    },
+    {
+     "id": 14,
+     "image": "../props/boxes_stack.png",
+     "imagewidth": 18,
+     "imageheight": 22
+    },
+    {
+     "id": 15,
+     "image": "../props/basket_stack.png",
+     "imagewidth": 14,
+     "imageheight": 12
+    },
+    {
+     "id": 16,
+     "image": "../props/staff_door.png",
+     "imagewidth": 22,
+     "imageheight": 32
+    },
+    {
+     "id": 17,
+     "image": "../props/window.png",
+     "imagewidth": 48,
+     "imageheight": 26
+    },
+    {
+     "id": 18,
+     "image": "../props/poster_sale.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 19,
+     "image": "../props/poster_lottery.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 20,
+     "image": "../props/clock.png",
+     "imagewidth": 10,
+     "imageheight": 10
+    },
+    {
+     "id": 21,
+     "image": "../props/cctv_camera.png",
+     "imagewidth": 12,
+     "imageheight": 10
+    },
+    {
+     "id": 22,
+     "image": "../props/price_board.png",
+     "imagewidth": 30,
+     "imageheight": 14
+    },
+    {
+     "id": 23,
+     "image": "../props/shelf_end_1.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 24,
+     "image": "../props/shelf_end_2.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 25,
+     "image": "../props/shelf_end_3.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 26,
+     "image": "../props/shelf_mess.png",
+     "imagewidth": 18,
+     "imageheight": 7
+    }
+   ]
+  }
+ ]
+}

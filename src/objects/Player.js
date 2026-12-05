@@ -29,7 +29,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.play(`${sheetKey}-idle-down`);
   }
 
-  // Call every frame with a direction from MovementInput (or null to stop).
+  // Call every frame with a direction from Controls (or null to stop).
   move(direction) {
     const velocity = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[direction] ?? [0, 0];
     this.setVelocity(velocity[0] * PLAYER_SPEED, velocity[1] * PLAYER_SPEED);
@@ -52,5 +52,22 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   faceDirection(direction) {
     this.facing = direction;
     this.play(`${this.sheetKey}-idle-${direction}`, true);
+  }
+
+  // Turns to look at someone or something at (x, y).
+  faceTowards(x, y) {
+    const dx = x - this.x;
+    const dy = y - this.y;
+    if (Math.abs(dx) > Math.abs(dy)) this.faceDirection(dx > 0 ? 'right' : 'left');
+    else this.faceDirection(dy > 0 ? 'down' : 'up');
+  }
+
+  // Plays the reach / pick-up pose. Resolves when it is finished.
+  playInteract(durationMs = 450) {
+    this.setVelocity(0, 0);
+    this.play(`${this.sheetKey}-interact-${this.facing}`);
+    return new Promise((resolve) => {
+      this.scene.time.delayedCall(durationMs, () => { this.faceDirection(this.facing); resolve(); });
+    });
   }
 }

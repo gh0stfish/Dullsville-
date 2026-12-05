@@ -1,48 +1,46 @@
 // The one colour palette for the whole game.
 //
-// PROPOSED palette: "Endesga 32" by Endesga (free to use, from lospec.com).
-// It still needs to be confirmed (brief section 16). If it changes, update the
-// hex values here and re-run `npm run assets` so the placeholder art follows.
+// Palette: "CC-29" by Alpha6 (29 colours, free to use, from lospec.com).
+// Chosen because it is muted: warm browns and creams for the store, dusky
+// blues and purples for the night street and the apartment. (It replaced the
+// brighter Endesga 32.) It still needs final sign-off (brief section 16).
 //
+// If it changes, update the hex values here and run `npm run assets`.
 // The same colours are saved for art tools in /assets/palette/
 // (.gpl works in Aseprite, LibreSprite, Krita and GIMP; .hex works in Piskel/Lospec).
 //
-// Names describe what the colour is used for in placeholders, so code reads
-// as `PALETTE.skin` rather than a mystery hex number.
+// Names describe the colour, so code reads `PALETTE.cream` instead of a mystery number.
 
 export const PALETTE = {
-  brick:       0xbe4a2f,
-  rust:        0xd77643,
-  paper:       0xead4aa,
-  skin:        0xe4a672,
-  skinShadow:  0xb86f50,
-  brownDark:   0x733e39,
-  plum:        0x3e2731,
-  redDark:     0xa22633,
-  red:         0xe43b44,
-  orange:      0xf77622,
-  amber:       0xfeae34,
-  yellow:      0xfee761,
-  green:       0x63c74d,
-  greenMid:    0x3e8948,
-  greenDark:   0x265c42,
-  teal:        0x193c3e,
-  blueDark:    0x124e89,
-  blue:        0x0099db,
-  cyan:        0x2ce8f5,
-  white:       0xffffff,
-  greyLight:   0xc0cbdc,
-  grey:        0x8b9bb4,
-  greyDark:    0x5a6988,
-  navy:        0x3a4466,
-  navyDark:    0x262b44,
-  black:       0x181425,
-  magenta:     0xff0044,
-  purple:      0x68386c,
-  pink:        0xb55088,
-  salmon:      0xf6757a,
-  peach:       0xe8b796,
-  tan:         0xc28569,
+  cream:     0xf2f0e5,  // the lightest colour: use instead of pure white
+  silver:    0xb8b5b9,
+  grey:      0x868188,
+  greyDark:  0x646365,
+  slate:     0x45444f,
+  indigo:    0x3a3858,
+  black:     0x212123,  // the darkest colour: outlines, deep shadows
+  plumDark:  0x352b42,
+  navy:      0x43436a,
+  blue:      0x4b80ca,
+  cyan:      0x68c2d3,
+  mint:      0xa2dcc7,
+  butter:    0xede19e,
+  amber:     0xd3a068,
+  red:       0xb45252,
+  mauve:     0x6a536e,
+  plum:      0x4b4158,
+  brown:     0x80493a,
+  tan:       0xa77b5b,
+  skin:      0xe5ceb4,
+  lime:      0xc2d368,
+  green:     0x8ab060,
+  teal:      0x567b79,
+  moss:      0x4e584a,
+  khaki:     0x7b7243,
+  sage:      0xb2b47e,
+  blush:     0xedc8c4,
+  orchid:    0xcf8acb,
+  dusk:      0x5f556a,
 };
 
 // Turns 0xRRGGBB into "#rrggbb" for places that want a CSS colour string.
