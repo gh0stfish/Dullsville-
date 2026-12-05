@@ -312,6 +312,46 @@
   "glow": false
  },
  {
+  "name": "spill",
+  "width": 26,
+  "height": 12,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "mop_bucket",
+  "width": 16,
+  "height": 24,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "held_mop",
+  "width": 8,
+  "height": 26,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "window_blinds",
+  "width": 48,
+  "height": 26,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "light_switch",
+  "width": 7,
+  "height": 10,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
   "name": "bld_end_left",
   "width": 32,
   "height": 96,

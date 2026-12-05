@@ -53,6 +53,13 @@ export const Sfx = {
 
   splash: play('splash_chime', { volume: 0.6 }),
 
+  // Closing time in the store
+  mop: () => Audio.sfx('mop', { volume: 0.7, detune: (Math.random() - 0.5) * 300 }),
+  coins: play('coins', { volume: 0.6 }),
+  blinds: play('blinds', { volume: 0.7 }),
+  coffeeOff: play('coffee_off', { volume: 0.6 }),
+  lightSwitch: play('light_switch', { volume: 0.8 }),
+
   // Dullsville (the intro)
   trainHorn: play('train_horn', { volume: 0.45 }),
   clockBell: play('clock_bell', { volume: 0.5 }),

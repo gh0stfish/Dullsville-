@@ -232,8 +232,7 @@ export class StreetScene extends Phaser.Scene {
     // The sound is loudest 1.5 s in: start it so that's when the car is level with us.
     const msToMiddle = ((view.width / 2 + 60) / speed) * 1000;
     this.time.delayedCall(Math.max(0, msToMiddle - 1500), () => {
-      const sound = Audio.sfxSound('car_pass', { volume: 0.45, pan: -lane.direction * 0.8 });
-      if (sound) this.tweens.add({ targets: sound, pan: lane.direction * 0.8, duration: 3000 });
+      Audio.sfxSweep('car_pass', { volume: 0.45, from: -lane.direction * 0.8, to: lane.direction * 0.8, ms: 3000 });
     });
     this.tweens.add({
       targets: [car, lights], x: toX, duration,

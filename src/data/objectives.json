@@ -1,7 +1,9 @@
 {
   "_readme": [
     "Objective texts by id (brief section 9). gameState.setObjective(id) picks one;",
-    "milestone 12 shows the text faintly in a corner of the screen."
+    "milestone 12 shows the text faintly in a corner of the screen.",
+    "An objective can also be { text, checklist: [{ flag, text }] }: a to-do list shown under it",
+    "(the jobs still to do, and a count), each done when its story flag (src/systems/GameState.js) is set."
   ],
   "serve_customer": "Serve the customer at the counter",
   "face_shelves": "Face the shelves in aisle 2",
@@ -10,5 +12,16 @@
   "take_box": "Take the swapped cereal box (aisle 2)",
   "go_home": "Walk home (end of the street)",
   "open_box": "Open the cereal box (kitchen table)",
-  "examine_box": "Look inside the box"
+  "examine_box": "Look inside the box",
+  "close_store": {
+    "text": "Close up the store",
+    "checklist": [
+      { "flag": "lastCustomerServed", "text": "Serve the last customer" },
+      { "flag": "tillCounted", "text": "Count the till" },
+      { "flag": "spillMopped", "text": "Mop the spill (fridges)" },
+      { "flag": "blindsDown", "text": "Blinds down" },
+      { "flag": "coffeeOff", "text": "Coffee machine off" },
+      { "flag": "lightsOff", "text": "Lights off, last (staff door)" }
+    ]
+  }
 }

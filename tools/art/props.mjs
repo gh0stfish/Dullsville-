@@ -422,6 +422,44 @@ export const PROPS = [
     img.setPixel(11, 6, C.amber); img.setPixel(12, 5, C.amber); img.setPixel(13, 4, C.amber); img.setPixel(12, 6, C.brown); img.setPixel(13, 5, C.brown); img.setPixel(14, 3, C.amber);
     img.fillRect(15, 5, 3, 2, C.blue); img.setPixel(17, 5, highlightOf(C.blue));
   } },
+  // --- Closing time (the end of the shift): placed by StoreScene, not the map ---
+  // A puddle of spilt fizzy drink by the fridges, with the can it came from.
+  { name: 'spill', w: 26, h: 12, base: 0, draw: (img) => {
+    const blob = [[3, 4, 18, 5], [1, 6, 22, 3], [6, 2, 10, 2], [16, 3, 6, 3], [5, 9, 12, 2], [19, 8, 5, 2]];
+    for (const [x, y, w, h] of blob) img.fillRect(x, y, w, h, C.amber);
+    for (const [x, y, w, h] of [[5, 5, 13, 3], [3, 7, 6, 1], [17, 4, 3, 2]]) img.fillRect(x, y, w, h, C.tan);
+    img.hLine(7, 3, 6, C.butter); img.hLine(4, 5, 3, C.butter); img.setPixel(18, 4, C.cream); img.setPixel(11, 9, C.butter);
+    for (const [x, y] of [[0, 3], [24, 6], [14, 0], [2, 10]]) img.setPixel(x, y, C.amber);   // splashes
+    img.fillRect(20, 5, 5, 3, C.red); img.hLine(20, 5, 5, C.blush); img.vLine(24, 5, 3, C.silver);   // the can
+  } },
+  // Mop and bucket, kept by the staff door.
+  { name: 'mop_bucket', w: 16, h: 24, base: 6, draw: (img) => {
+    img.vLine(9, 0, 17, C.tan); img.vLine(10, 0, 17, C.brown);                 // handle
+    img.fillRect(2, 12, 12, 11, C.butter); img.hLine(2, 12, 12, highlightOf(C.butter));
+    img.fillRect(3, 13, 10, 2, C.cyan); img.hLine(4, 13, 7, C.mint);           // dirty water
+    img.vLine(13, 13, 10, C.amber); img.hLine(2, 22, 12, C.amber);
+    img.fillRect(0, 15, 3, 2, C.amber);                                        // wringer handle
+    img.fillRect(4, 23, 2, 1, C.black); img.fillRect(11, 23, 2, 1, C.black);  // wheels
+  } },
+  // The mop in his hands, while he carries it about.
+  { name: 'held_mop', w: 8, h: 26, base: 0, draw: (img) => {
+    img.vLine(4, 0, 19, C.tan); img.vLine(5, 0, 19, C.brown);
+    img.fillRect(2, 18, 6, 2, C.grey);
+    for (let x = 1; x < 8; x++) img.vLine(x, 20, 5 + (x % 2), x % 3 ? C.cream : C.silver);
+  } },
+  // Blinds pulled down over the window: slats, a cord, light leaking between.
+  { name: 'window_blinds', w: 48, h: 26, base: 0, wall: true, draw: (img) => {
+    img.fillRect(2, 2, 44, 20, C.cream);
+    for (let y = 2; y < 22; y += 3) { img.hLine(2, y, 44, C.silver); img.hLine(2, y + 2, 44, highlightOf(C.cream)); }
+    img.fillRect(1, 1, 46, 2, C.grey); img.hLine(1, 1, 46, C.silver);          // the rail
+    img.vLine(42, 3, 16, C.slate); img.fillRect(41, 19, 3, 2, C.slate);       // the cord
+    img.vLine(23, 2, 20, C.silver);
+  } },
+  // Light switch by the staff door: a plate and two rocker switches.
+  { name: 'light_switch', w: 7, h: 10, base: 0, wall: true, draw: (img) => {
+    img.fillRect(0, 0, 7, 10, C.cream); img.strokeRect(0, 0, 7, 10, C.silver);
+    img.fillRect(2, 2, 3, 2, C.grey); img.fillRect(2, 6, 3, 2, C.grey); img.hLine(2, 2, 3, C.black); img.hLine(2, 6, 3, C.black);
+  } },
   // The night street (milestone 8).
   ...STREET_PROPS,
   // The apartment (milestone 9).

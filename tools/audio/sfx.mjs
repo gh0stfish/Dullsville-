@@ -283,7 +283,7 @@ function trainHorn() {
   const out = new Float32Array(n);
   const blast = (start, dur) => {
     const m = seconds(dur);
-    for (const [note, gain] of [['D4', 0.5], ['F#4', 0.4], ['B4', 0.35]]) {
+    for (const [note, gain] of [['C4', 0.5], ['F4', 0.4], ['Ab4', 0.35]]) {
       const tone = osc('saw', freq(note) * (1 + 0.002 * Math.sin(start * 7)), m);
       lowpass(tone, 1400);
       addInto(out, multiply(tone, adsr(m, { a: 0.06, d: 0.1, s: 0.85, r: 0.25 })), seconds(start), gain);
@@ -298,8 +298,8 @@ function trainHorn() {
 // The clock on the square striking: a big, slow bell.
 function clockBell() {
   const s = new Stereo(seconds(5));
-  s.add(I.bell('G3', { decay: 3, velocity: 0.9 }), 0, 1, 0);
-  s.add(I.bell('G4', { decay: 2, velocity: 0.5 }), 0, 0.35, 0.1);
+  s.add(I.bell('F3', { decay: 3, velocity: 0.9 }), 0, 1, 0);
+  s.add(I.bell('C5', { decay: 2, velocity: 0.5 }), 0, 0.35, 0.1);
   s.addStereo(reverb(s, { room: 0.85, damp: 0.4 }), 0.6);
   return finish(s, 0.55);
 }
@@ -347,6 +347,68 @@ function boxPickup() {
   return finish(s, 0.6);
 }
 
+// --- Closing time ---------------------------------------------------------
+
+// One wet sweep of a mop across the floor: a slosh, then a drag.
+function mop(seed = 61) {
+  const s = new Stereo(seconds(0.9));
+  const slosh = burst(0.25, { band: 700, q: 0.7, decay: 0.08, attack: 0.01, seed });
+  const drag = burst(0.55, { band: 1400, q: 0.5, decay: 0.25, attack: 0.08, seed: seed + 1 });
+  s.add(slosh, 0, 0.8);
+  s.add(drag, seconds(0.12), 0.6);
+  for (let k = 0; k < 6; k++) s.add(burst(0.03, { band: 3500, q: 3, decay: 0.006, seed: seed + 3 + k }), seconds(0.05 + k * 0.04), 0.15);   // drips
+  return finish(s, 0.55);
+}
+
+// Counting the till: coins tipped into a hand and stacked, a few at a time.
+function coins() {
+  const s = new Stereo(seconds(1.5));
+  const notes = ['E7', 'G7', 'D7', 'A7', 'F7', 'C7', 'E7', 'B6'];
+  notes.forEach((n, i) => s.add(I.bell(n, { decay: 0.1 + (i % 3) * 0.03, velocity: 0.35 + (i % 2) * 0.15 }), seconds(i * 0.07 + (i > 4 ? 0.25 : 0)), 0.5, ((i % 3) - 1) * 0.3));
+  s.add(burst(0.08, { band: 2200, q: 1, decay: 0.02, seed: 71 }), seconds(0.62), 0.4);   // the stack set down
+  s.addStereo(reverb(s, { room: 0.3, damp: 0.6 }), 0.12);
+  return finish(s, 0.55);
+}
+
+// Venetian blinds let down: a fast rattle of slats, then the bottom bar.
+function blinds() {
+  const n = seconds(1.1);
+  const out = new Float32Array(n);
+  const rng = makeRng(81);
+  for (let k = 0; k < 26; k++) {
+    const at = seconds(0.03 + k * 0.024 + rng.range(0, 0.006));
+    const click = burst(0.025, { band: 2600 + rng.range(-500, 500), q: 2.5, decay: 0.004, seed: 82 + k });
+    addInto(out, click, at, 0.5 + rng.range(0, 0.4));
+  }
+  addInto(out, burst(0.12, { band: 600, q: 1.2, decay: 0.03, seed: 120 }), seconds(0.68), 1);
+  return finish(mono(out, { room: 0.25 }), 0.6);
+}
+
+// The coffee machine switched off: two falling beeps and a last hiss of steam.
+function coffeeOff() {
+  const s = new Stereo(seconds(1.6));
+  s.add(multiply(osc('square', 1320, seconds(0.08)), adsr(seconds(0.08), { a: 0.002, d: 0.02, s: 0.5, r: 0.02 })), 0, 0.15);
+  s.add(multiply(osc('square', 880, seconds(0.14)), adsr(seconds(0.14), { a: 0.002, d: 0.03, s: 0.5, r: 0.04 })), seconds(0.12), 0.15);
+  const hiss = highpass(noise(seconds(0.9), makeRng(91)), 3000);
+  multiply(hiss, adsr(hiss.length, { a: 0.05, d: 0.3, s: 0.3, r: 0.4 }));
+  s.add(hiss, seconds(0.3), 0.35);
+  s.addStereo(reverb(s, { room: 0.4, damp: 0.6 }), 0.15);
+  return finish(s, 0.5);
+}
+
+// A big light switch: a sharp click and the tubes' hum dying away.
+function lightSwitch() {
+  const n = seconds(1.4);
+  const out = new Float32Array(n);
+  addInto(out, burst(0.04, { band: 3000, q: 1.5, decay: 0.004, seed: 101 }), 0, 1);
+  addInto(out, burst(0.06, { band: 800, q: 1, decay: 0.012, seed: 102 }), seconds(0.008), 0.6);
+  const hum = osc('saw', 100, n);
+  lowpass(hum, 600);
+  for (let i = 0; i < n; i++) { const t = i / SR; hum[i] *= t < 0.02 ? 0 : 0.12 * Math.exp(-(t - 0.02) * 4); }
+  addInto(out, hum, 0, 1);
+  return finish(mono(out, { room: 0.35 }), 0.7);
+}
+
 function storeChime() {
   // The ding-dong over the shop door.
   const s = new Stereo(seconds(2.5));
@@ -392,6 +454,11 @@ export const SFX = {
   car_pass: carPass,
   splash_chime: splash,
   train_horn: trainHorn,
+  mop: () => mop(),
+  coins,
+  blinds,
+  coffee_off: coffeeOff,
+  light_switch: lightSwitch,
   clock_bell: clockBell,
 };
 

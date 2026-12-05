@@ -14,8 +14,12 @@
 //      recorded for the CCTV footage.            -> strangerEntered, strangerLeft
 //   7. Thought: "He didn't buy anything..." Objective: check the cameras.
 //      The STAFF ONLY door now leads to the back room (CCTVScene).
-//   8. Back from the footage: he takes the swapped box, the manager ends
-//      the shift, fade out to the street.          -> tookBox, shiftEnded
+//   8. Back from the footage: he takes the swapped box.         -> tookBox
+//   9. Closing time. The manager leaves him a list, ticked off on screen,
+//      in any order: serve a last customer, count the till, mop a spill
+//      (fetch the mop first), pull down the blinds, switch off the coffee
+//      machine. Lights go last; then the manager sends him home, and it's
+//      out to the street.         -> closingStarted ... lightsOff, shiftEnded
 //
 // Every step checks and sets story flags (GameState), never hidden variables,
 // so the debug overlay can skip ahead by switching flags on.
@@ -49,6 +53,17 @@ const MESS_SPOTS = ['mess_1', 'mess_2', 'mess_3'];   // spawn points in the map,
 const AISLE_2_BOTTOM = 152;          // bottom edge of the aisle 2 shelves in store.json
 const SHELF_BASE = 12;               // the bottom 12px of a shelf is its solid footprint
 
+// Closing time. Every job is a story flag, so it saves and the debug overlay
+// can tick it; the list on screen comes from "close_store" in objectives.json.
+const CLOSING_JOBS = ['lastCustomerServed', 'tillCounted', 'spillMopped', 'blindsDown', 'coffeeOff'];   // then 'lightsOff'
+const LATE_CUSTOMER_DELAY = 2500;    // after the manager gives him the list
+const SPILL = { x: 262, bottom: 74 };          // by the fridges (left edge, bottom edge)
+const MOP_BUCKET = { x: 17, bottom: 66 };      // in the corner by the staff door
+const LIGHT_SWITCH = { x: 59, bottom: 41 };    // on the wall, right of the staff door
+const WINDOW = { x: 88, bottom: 44 };          // the window on the back wall (store.json)
+const COFFEE_LIGHT = { x: 372, y: 30, depth: 58.5 };   // the coffee machine's light (coffee_station prop at 360, bottom 58)
+const MOP_STROKES = 3;
+
 export class StoreScene extends Phaser.Scene {
   constructor() {
     super('StoreScene');
@@ -63,6 +78,10 @@ export class StoreScene extends Phaser.Scene {
     this.recorder = null;
     this.swappedBox = null;
     this.messLeft = 0;
+    this.lateCustomer = null;
+    this.carrying = null;         // 'mop' while he has the mop in his hands
+    this.closingReady = false;
+    this.spill = null;
 
     gameState.currentScene = 'StoreScene';
     fadeIn(this);
@@ -99,6 +118,7 @@ export class StoreScene extends Phaser.Scene {
     this.createBrowsingCustomers();
     this.createMessSpots();
     this.createSwappedBoxSpot();
+    this.createClosingJobs();
 
     this.hasMoved = false;
     this.startStory();
@@ -146,19 +166,36 @@ export class StoreScene extends Phaser.Scene {
       const post = this.room.getPath('manager_to_post').points.at(-1);
       this.manager.setPosition(post.x, post.y).setDepth(post.y);
     }
-    this.addTalk(this.manager, ['manager_repeat'], { onlyIf: () => gameState.getFlag('metManager') });
+    // What he says depends on where we are in the shift.
+    this.interactions.add({
+      getRect: () => this.manager.getInteractRect(),
+      getPromptY: () => this.manager.y - 34,
+      isAvailable: () => this.manager.active && this.manager.visible && gameState.getFlag('metManager') && !gameState.getFlag('lightsOff'),
+      onInteract: async () => {
+        this.manager.paused = true;
+        this.manager.faceTowards(this.player);
+        const line = gameState.getFlag('closingStarted') ? 'manager_closing_hint'
+          : gameState.getFlag('shelvesFaced') ? 'manager_idle' : 'manager_repeat';
+        await this.interactions.say(line);
+        this.manager.paused = false;
+      },
+    });
   }
 
   createBrowsingCustomers() {
+    this.browsers = [];
+    if (gameState.getFlag('closingStarted')) return;   // everyone's gone home
     const a = this.room.getSpawnPoint('customer_browse_1');
     const shopper = this.addNpc(a.x, a.y, 'civ_shopper', { facing: 'up', speed: 30 });
     shopper.walkMapPath(this.room.getPath('browse_aisles'));
     this.addTalk(shopper, ['customer_cereal_question', 'customer_browse_busy']);
+    this.browsers.push(shopper);
 
     const b = this.room.getSpawnPoint('customer_browse_2');
     const elderly = this.addNpc(b.x, b.y, 'civ_elderly', { facing: 'up', speed: 18 });
     elderly.walkMapPath(this.room.getPath('browse_fridges'));
     this.addTalk(elderly, ['customer_long_day', 'customer_traffic']);
+    this.browsers.push(elderly);
   }
 
   // ---------------------------------------------------------------------------
@@ -166,6 +203,10 @@ export class StoreScene extends Phaser.Scene {
   // ---------------------------------------------------------------------------
 
   async startStory() {
+    if (gameState.getFlag('closingStarted') && !gameState.getFlag('shiftEnded')) {
+      this.beginClosing();   // a saved game from the middle of closing up
+      return;
+    }
     if (gameState.getFlag('tutorialDone')) {
       // Coming back, or skipped ahead with the debug overlay: carry on from
       // wherever the story flags say we are.
@@ -213,39 +254,48 @@ export class StoreScene extends Phaser.Scene {
     this.customer.waiting = true;
     this.ui.showPrompt(touchControls.isTouchDevice ? 'Tap E to interact.' : 'Press E to interact.');
 
-    // He can serve her by talking to her, or from behind the register.
+    this.addCounterService(() => this.customer, () => this.serveCustomer());
+  }
+
+  // A customer waiting at the counter can be served by talking to them, or
+  // from behind the register.
+  addCounterService(getCustomer, serve) {
     this.interactions.add({
-      getRect: () => this.customer.getInteractRect(),
-      getPromptY: () => this.customer.y - 34,
-      isAvailable: () => this.customer?.waiting,
+      getRect: () => getCustomer().getInteractRect(),
+      getPromptY: () => getCustomer().y - 34,
+      isAvailable: () => !!getCustomer()?.waiting,
       priority: 1,
-      onInteract: () => this.serveCustomer(),
+      onInteract: serve,
     });
     const counter = { x: 16, y: 156, width: 64, height: 22 };
     this.interactions.add({
       ...counter,
-      getPromptY: () => this.customer.y - 34,
-      isAvailable: () => this.customer?.waiting && this.player.y < counter.y + 4,   // from behind the counter
+      getPromptY: () => getCustomer().y - 34,
+      isAvailable: () => !!getCustomer()?.waiting && this.player.y < counter.y + 4,   // from behind the counter
       priority: 2,
-      onInteract: () => this.serveCustomer(),
+      onInteract: serve,
     });
+  }
+
+  // Rings up a sale: a few words, the register, thanks. Leaves controls off.
+  async ringUp(customer, before, after) {
+    customer.waiting = false;
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceTowards(customer.x, customer.y);
+    customer.faceTowards(this.player);
+    await this.ui.playDialogue(before);
+    await this.player.playInteract(350);
+    Sfx.register();
+    await this.wait(700);
+    await this.ui.playDialogue(after);
   }
 
   async serveCustomer() {
     const customer = this.customer;
     if (!customer.waiting) return;
-    customer.waiting = false;
     this.ui.hidePrompt();
-
-    this.controls.setEnabled(false);
-    this.player.stop();
-    this.player.faceTowards(customer.x, customer.y);
-    customer.faceTowards(this.player);
-    await this.ui.playDialogue('customer_counter');
-    await this.player.playInteract(350);
-    Sfx.register();
-    await this.wait(700);
-    await this.ui.playDialogue('customer_counter_thanks');
+    await this.ringUp(customer, 'customer_counter', 'customer_counter_thanks');
     gameState.setFlag('customerServed');
     gameState.setObjective(null);
     this.controls.setEnabled(true);
@@ -381,7 +431,7 @@ export class StoreScene extends Phaser.Scene {
       x: door.x, y: door.y, width: door.width, height: door.height,
       promptY: door.properties?.find((p) => p.name === 'promptY')?.value ?? door.y,
       priority: 1,
-      isAvailable: () => gameState.getFlag('strangerLeft') && !gameState.getFlag('shiftEnded'),
+      isAvailable: () => gameState.getFlag('strangerLeft') && !gameState.getFlag('tookBox'),
       onInteract: () => {
         Sfx.door();
         this.controls.setEnabled(false);
@@ -456,11 +506,263 @@ export class StoreScene extends Phaser.Scene {
     await this.wait(600);
     this.manager.faceTowards(this.player);
     this.player.faceTowards(this.manager.x, this.manager.y);
+    await this.ui.playDialogue('manager_closing');
+    this.controls.setEnabled(true);
+    this.beginClosing();
+    this.checkpoint();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 9. Closing time
+  // ---------------------------------------------------------------------------
+
+  checkpoint() {
+    saveGame({ scene: 'StoreScene', spawn: 'player_start' });
+    this.ui.showSaving();
+  }
+
+  // The things that are always in the store (the mop bucket, the light
+  // switch), and the jobs' "E" spots, which only work once closing starts.
+  createClosingJobs() {
+    const closing = () => gameState.getFlag('closingStarted') && !gameState.getFlag('lightsOff');
+    const job = (config) => this.interactions.add({ priority: 3, ...config, isAvailable: () => closing() && config.isAvailable() });
+
+    // The mop and bucket, in the corner by the staff door.
+    this.mopBucket = this.add.image(MOP_BUCKET.x, MOP_BUCKET.bottom, 'prop_mop_bucket').setOrigin(0, 1).setDepth(MOP_BUCKET.bottom);
+    this.heldMop = this.add.image(0, 0, 'prop_held_mop').setOrigin(0.5, 1).setVisible(false);
+    job({
+      x: MOP_BUCKET.x - 2, y: MOP_BUCKET.bottom - 12, width: 20, height: 14, promptY: MOP_BUCKET.bottom - 30,
+      isAvailable: () => !gameState.getFlag('spillMopped'),
+      onInteract: () => this.takeMop(),
+    });
+
+    // The spill by the fridges.
+    job({
+      x: SPILL.x - 6, y: SPILL.bottom - 16, width: 38, height: 20, promptY: SPILL.bottom - 24,
+      isAvailable: () => !!this.spill && !gameState.getFlag('spillMopped'),
+      onInteract: () => this.mopSpill(),
+    });
+
+    // The till, from behind the counter.
+    job({
+      x: 16, y: 148, width: 40, height: 20, promptY: 138,
+      isAvailable: () => !gameState.getFlag('tillCounted') && !this.lateCustomer?.waiting,
+      onInteract: () => this.countTill(),
+    });
+
+    // The blinds over the window.
+    this.blinds = this.add.image(WINDOW.x, WINDOW.bottom, 'prop_window_blinds').setOrigin(0, 1).setDepth(DEPTH.wallDecor + 1).setVisible(false);
+    job({
+      x: WINDOW.x, y: WINDOW.bottom - 12, width: 48, height: 20, promptY: WINDOW.bottom - 30,
+      isAvailable: () => !gameState.getFlag('blindsDown'),
+      onInteract: () => this.lowerBlinds(),
+    });
+
+    // The coffee machine. Its little green "on" light goes dark when it's off.
+    const coffee = this.room.getObjects('interactables').find((o) => o.name === 'coffee');
+    this.coffeeLight = this.add.rectangle(COFFEE_LIGHT.x, COFFEE_LIGHT.y, 1, 1, PALETTE.slate).setOrigin(0).setDepth(COFFEE_LIGHT.depth).setVisible(false);
+    job({
+      x: coffee.x, y: coffee.y, width: coffee.width, height: coffee.height, promptY: coffee.y - 22,
+      isAvailable: () => !gameState.getFlag('coffeeOff'),
+      onInteract: () => this.coffeeMachineOff(),
+    });
+
+    // The light switch, right of the staff door.
+    this.add.image(LIGHT_SWITCH.x, LIGHT_SWITCH.bottom, 'prop_light_switch').setOrigin(0, 1).setDepth(DEPTH.wallDecor);
+    job({
+      x: LIGHT_SWITCH.x, y: 32, width: 9, height: 20, promptY: LIGHT_SWITCH.bottom - 18,
+      isAvailable: () => true,
+      onInteract: () => this.switchOffLights(),
+    });
+  }
+
+  // The list goes up and everything is put where it should be (also used
+  // when a saved game is continued half-way through closing).
+  beginClosing() {
+    gameState.setFlag('closingStarted');
+    gameState.setObjective('close_store');
+    if (this.closingReady) return;
+    this.closingReady = true;
+    // Shoppers head home.
+    for (const npc of this.browsers ?? []) this.sendHome(npc);
+    this.browsers = [];
+    if (!gameState.getFlag('spillMopped')) {
+      this.spill = this.add.image(SPILL.x, SPILL.bottom, 'prop_spill').setOrigin(0, 1).setDepth(DEPTH.floor + 60);
+    }
+    if (gameState.getFlag('blindsDown')) { this.blinds.setVisible(true); this.sunlight.setAlpha(0.2); }
+    if (gameState.getFlag('coffeeOff')) this.coffeeLight.setVisible(true);
+    if (!gameState.getFlag('lastCustomerServed')) this.time.delayedCall(LATE_CUSTOMER_DELAY, () => this.lateCustomerArrives());
+  }
+
+  // A browsing customer walks out of the front door (down the left of the shop).
+  async sendHome(npc) {
+    npc.stopWalking();
+    const door = this.room.getPath('customer_to_counter').points[0];
+    await npc.walkPath([{ x: 118, y: npc.y }, { x: 118, y: 212 }, { x: door.x, y: 212 }, door]);
+    Sfx.doorChime();
+    this.npcs = this.npcs.filter((other) => other !== npc);
+    await npc.disappear();
+  }
+
+  // Someone rushes in just before closing.
+  async lateCustomerArrives() {
+    if (this.lateCustomer || gameState.getFlag('lastCustomerServed')) return;
+    const path = this.room.getPath('customer_to_counter');
+    const door = path.points[0];
+    const customer = this.addNpc(door.x, door.y, 'civ_office', { facing: 'up', speed: 46 });
+    this.lateCustomer = customer;
+    customer.waiting = false;
+    Sfx.doorChime();
+    customer.appear();
+    await customer.walkMapPath(path);
+    if (!customer.active) return;
+    customer.faceDirection('up');
+    customer.waiting = true;
+    this.addCounterService(() => this.lateCustomer, () => this.serveLateCustomer());
+  }
+
+  async serveLateCustomer() {
+    const customer = this.lateCustomer;
+    if (!customer?.waiting) return;
+    await this.ringUp(customer, 'customer_late', 'customer_late_thanks');
+    this.completeJob('lastCustomerServed');
+    this.controls.setEnabled(true);
+    await this.customerLeaves(customer);
+  }
+
+  async countTill() {
+    if (!gameState.getFlag('lastCustomerServed')) { await this.interactions.say('closing_till_wait'); return; }
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('down');
+    Sfx.register();
+    await this.player.playInteract(600);
+    Sfx.coins();
+    await this.wait(500);
+    await this.ui.playDialogue('closing_till');
+    Sfx.coins();
+    this.completeJob('tillCounted');
+    this.controls.setEnabled(true);
+  }
+
+  async takeMop() {
+    if (this.carrying === 'mop') { await this.interactions.say('closing_mop_have'); return; }
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('up');
+    await this.player.playInteract(300);
+    this.carrying = 'mop';
+    this.mopBucket.setCrop(0, 11, 16, 13);   // just the bucket left behind
+    this.heldMop.setVisible(true);
+    await this.ui.playDialogue('closing_mop_take');
+    this.controls.setEnabled(true);
+  }
+
+  async mopSpill() {
+    if (this.carrying !== 'mop') { await this.interactions.say('closing_spill_look'); return; }
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceTowards(SPILL.x + 13, SPILL.bottom - 6);
+    // A few strokes, the puddle shrinking with each.
+    for (let stroke = 1; stroke <= MOP_STROKES; stroke++) {
+      Sfx.mop();
+      this.tweens.add({ targets: this.heldMop, angle: { from: -25, to: 25 }, duration: 220, yoyo: true });
+      await this.player.playInteract(480);
+      this.spill.setAlpha(1 - stroke / MOP_STROKES).setScale(1 - stroke * 0.12, 1);
+      await this.wait(120);
+    }
+    this.spill.destroy();
+    this.spill = null;
+    await this.ui.playDialogue('closing_spill_done');
+    // Back in the bucket.
+    this.carrying = null;
+    this.heldMop.setVisible(false).setAngle(0);
+    this.mopBucket.setCrop();
+    this.completeJob('spillMopped');
+    this.controls.setEnabled(true);
+  }
+
+  async lowerBlinds() {
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('up');
+    await this.player.playInteract(300);
+    Sfx.blinds();
+    // The slats come down from the top.
+    this.blinds.setVisible(true).setCrop(0, 0, 48, 0);
+    const reveal = { h: 0 };
+    this.tweens.add({ targets: reveal, h: 26, duration: 650, ease: 'Quad.easeIn', onUpdate: () => this.blinds.setCrop(0, 0, 48, Math.round(reveal.h)) });
+    this.tweens.add({ targets: this.sunlight, alpha: 0.2, duration: 650 });
+    await this.wait(800);
+    await this.ui.playDialogue('closing_blinds');
+    this.completeJob('blindsDown');
+    this.controls.setEnabled(true);
+  }
+
+  async coffeeMachineOff() {
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('up');
+    await this.player.playInteract(400);
+    Sfx.coffeeOff();
+    this.coffeeLight.setVisible(true);
+    await this.wait(700);
+    await this.ui.playDialogue('closing_coffee');
+    this.completeJob('coffeeOff');
+    this.controls.setEnabled(true);
+  }
+
+  // A job done: tick it off the list and save.
+  completeJob(flag) {
+    gameState.setFlag(flag);
+    this.checkpoint();
+  }
+
+  // Lights last. Then the manager sends him home.
+  async switchOffLights() {
+    if (CLOSING_JOBS.some((flag) => !gameState.getFlag(flag))) { await this.interactions.say('closing_lights_not_yet'); return; }
+    this.controls.setEnabled(false);
+    this.player.stop();
+    this.player.faceDirection('up');
+    await this.player.playInteract(300);
+    Sfx.lightSwitch();
+    Audio.music(null, { fade: 150 });        // the radio goes off with the lights
+    gameState.setFlag('lightsOff');
+    this.darkenStore();
+    await this.wait(1400);
+    await this.ui.playDialogue('closing_lights_off');
+
+    await this.wait(400);
+    this.manager.faceTowards(this.player);
+    this.player.faceTowards(this.manager.x, this.manager.y);
     await this.ui.playDialogue('manager_end_shift');
     gameState.setFlag('shiftEnded');
+    gameState.setObjective(null);
     await this.wait(300);
     this.cameras.main.fadeOut(900, 0, 0, 0);   // a slower fade: the end of the day
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('StreetScene', { spawn: 'from_store' }));
+  }
+
+  // The tubes go out (with a flicker): only the fridges, the freezer and
+  // the street outside light the shop.
+  darkenStore() {
+    const w = this.room.map.widthInPixels, h = this.room.map.heightInPixels;
+    const dark = this.add.rectangle(0, 0, w, h, PALETTE.black, 0).setOrigin(0).setDepth(DEPTH.overlay - 20);
+    this.tweens.chain({
+      targets: dark,
+      tweens: [
+        { fillAlpha: 0.62, duration: 40 },
+        { fillAlpha: 0.3, duration: 70 },
+        { fillAlpha: 0.66, duration: 60 },
+      ],
+    });
+    const glow = this.add.graphics().setDepth(DEPTH.overlay - 19).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
+    glow.fillStyle(PALETTE.cyan, 0.08);
+    for (let x = 240; x <= 336; x += 32) { glow.fillEllipse(x, 52, 34, 40); glow.fillEllipse(x, 66, 40, 18); }
+    glow.fillEllipse(372, 192, 40, 20);                         // the freezer
+    glow.fillStyle(PALETTE.amber, 0.08);
+    glow.fillEllipse(160, 236, 60, 30); glow.fillEllipse(160, 236, 30, 14);   // street light through the door
+    this.tweens.add({ targets: glow, alpha: 1, duration: 600, delay: 200 });
   }
 
   // Images the security cameras should record (they need a sheetKey).
@@ -494,12 +796,15 @@ export class StoreScene extends Phaser.Scene {
   // pools under the fluorescent tubes. Drawn on top of the floor and under
   // everything else, using "add" blending so it brightens what is below.
   addLighting() {
-    const light = this.add.graphics().setDepth(DEPTH.floor + 50).setBlendMode(Phaser.BlendModes.ADD);
     // Sunlight from the window (x 88-136 on the back wall), falling down-right.
-    light.fillStyle(PALETTE.amber, 0.16);
-    light.fillPoints([{ x: 90, y: 48 }, { x: 134, y: 48 }, { x: 158, y: 96 }, { x: 108, y: 96 }], true);
-    light.fillStyle(PALETTE.amber, 0.08);
-    light.fillPoints([{ x: 108, y: 96 }, { x: 158, y: 96 }, { x: 170, y: 120 }, { x: 118, y: 120 }], true);
+    // (Its own layer, so it can fade when the blinds come down.)
+    const sun = this.add.graphics().setDepth(DEPTH.floor + 50).setBlendMode(Phaser.BlendModes.ADD);
+    sun.fillStyle(PALETTE.amber, 0.16);
+    sun.fillPoints([{ x: 90, y: 48 }, { x: 134, y: 48 }, { x: 158, y: 96 }, { x: 108, y: 96 }], true);
+    sun.fillStyle(PALETTE.amber, 0.08);
+    sun.fillPoints([{ x: 108, y: 96 }, { x: 158, y: 96 }, { x: 170, y: 120 }, { x: 118, y: 120 }], true);
+    this.sunlight = sun;
+    const light = this.add.graphics().setDepth(DEPTH.floor + 50).setBlendMode(Phaser.BlendModes.ADD);
     // Fluorescent tubes over the walking lanes.
     light.fillStyle(PALETTE.mint, 0.05);
     for (const [x, y] of [[48, 100], [180, 116], [300, 116], [180, 164], [300, 164], [180, 212], [300, 212], [376, 140], [280, 64]]) {
@@ -514,10 +819,19 @@ export class StoreScene extends Phaser.Scene {
     return new Promise((resolve) => this.time.delayedCall(ms, resolve));
   }
 
+  // The mop in his hands: in front of him, or behind him when he faces away.
+  positionHeldMop() {
+    const p = this.player;
+    // [x offset, y offset, in front (1) or behind (-1)]
+    const [dx, dy, front] = { down: [6, 1, 1], up: [6, -3, -1], left: [-6, 1, 1], right: [6, 1, 1] }[p.facing] ?? [6, 1, 1];
+    this.heldMop.setPosition(p.x + dx, p.y + dy).setFlipX(p.facing === 'left').setDepth(p.depth + front);
+  }
+
   update(time) {
     const direction = this.controls.getDirection();
     this.player.move(direction);
     this.interactions.update(time);
+    if (this.carrying === 'mop') this.positionHeldMop();
     if (direction && !this.hasMoved && !gameState.getFlag('customerServed')) this.onFirstMove();
   }
 }
