@@ -3,6 +3,7 @@
 
 import * as Phaser from 'phaser';
 import { FONT_KEY } from '../config.js';
+import { PROPS_MANIFEST } from '../data/assets.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -11,6 +12,7 @@ export class BootScene extends Phaser.Scene {
 
   preload() {
     this.load.bitmapFont(FONT_KEY, 'assets/fonts/pixelfont.png', 'assets/fonts/pixelfont.xml');
+    this.load.json('props', PROPS_MANIFEST);
   }
 
   create() {

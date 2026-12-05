@@ -1,0 +1,163 @@
+[
+ {
+  "name": "shelf_cereal",
+  "width": 48,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_breakfast",
+  "width": 48,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_snacks",
+  "width": 48,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_cans",
+  "width": 48,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_household",
+  "width": 48,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "shelf_end",
+  "width": 16,
+  "height": 32,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "fridge",
+  "width": 32,
+  "height": 44,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "counter",
+  "width": 64,
+  "height": 36,
+  "base": 16,
+  "wall": false
+ },
+ {
+  "name": "freezer",
+  "width": 32,
+  "height": 22,
+  "base": 14,
+  "wall": false
+ },
+ {
+  "name": "magazine_rack",
+  "width": 32,
+  "height": 30,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "coffee_station",
+  "width": 32,
+  "height": 30,
+  "base": 12,
+  "wall": false
+ },
+ {
+  "name": "plant",
+  "width": 14,
+  "height": 24,
+  "base": 6,
+  "wall": false
+ },
+ {
+  "name": "trash_bin",
+  "width": 12,
+  "height": 16,
+  "base": 6,
+  "wall": false
+ },
+ {
+  "name": "wet_floor_sign",
+  "width": 10,
+  "height": 16,
+  "base": 0,
+  "wall": false
+ },
+ {
+  "name": "boxes_stack",
+  "width": 18,
+  "height": 22,
+  "base": 10,
+  "wall": false
+ },
+ {
+  "name": "basket_stack",
+  "width": 14,
+  "height": 12,
+  "base": 8,
+  "wall": false
+ },
+ {
+  "name": "staff_door",
+  "width": 22,
+  "height": 32,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "window",
+  "width": 48,
+  "height": 26,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "poster_sale",
+  "width": 14,
+  "height": 18,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "poster_lottery",
+  "width": 14,
+  "height": 18,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "clock",
+  "width": 10,
+  "height": 10,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "cctv_camera",
+  "width": 12,
+  "height": 10,
+  "base": 0,
+  "wall": true
+ },
+ {
+  "name": "price_board",
+  "width": 30,
+  "height": 14,
+  "base": 0,
+  "wall": true
+ }
+]

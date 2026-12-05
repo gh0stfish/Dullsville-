@@ -56,7 +56,7 @@ export class MainMenuScene extends Phaser.Scene {
   select(index) {
     // Wrap around at both ends of the list.
     this.selected = Phaser.Math.Wrap(index, 0, this.items.length);
-    this.items.forEach((text, i) => text.setTint(i === this.selected ? PALETTE.white : PALETTE.grey));
+    this.items.forEach((text, i) => text.setTint(i === this.selected ? PALETTE.cream : PALETTE.grey));
     const current = this.items[this.selected];
     this.cursor.setPosition(current.x - current.width / 2 - 8, current.y);
   }

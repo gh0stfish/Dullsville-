@@ -1,5 +1,6 @@
-// Milestone 3: a plain room for testing movement, collisions and the camera.
-// It is not part of the story; the main menu and debug menu can open it.
+// Test room for movement, collisions and the camera, using the draft store
+// map. It is not part of the story; the main menu and debug menu open it.
+// Milestone 5 turns this map into the real StoreScene.
 
 import * as Phaser from 'phaser';
 import { CAMERA_LERP, DEPTH, GAME_WIDTH } from '../config.js';
@@ -18,7 +19,7 @@ export class TestRoomScene extends Phaser.Scene {
   create() {
     fadeIn(this);
 
-    const room = buildTiledMap(this, 'test-room');
+    const room = buildTiledMap(this, 'store');
     const start = room.getSpawnPoint('player_start');
     this.player = new Player(this, start.x, start.y);
     room.addColliders(this.player);
@@ -35,10 +36,10 @@ export class TestRoomScene extends Phaser.Scene {
 
   // "WASD / Arrow keys to move" — fades away once the player has walked.
   showMovementHint() {
-    this.hint = addText(this, GAME_WIDTH / 2, 160, 'WASD / Arrow keys to move', { origin: 0.5, colour: PALETTE.white })
+    this.hint = addText(this, GAME_WIDTH / 2, 160, 'WASD / Arrow keys to move', { origin: 0.5, colour: PALETTE.cream })
       .setScrollFactor(0)    // stays put on screen while the camera moves
       .setDepth(DEPTH.overlay);
-    addText(this, 4, 4, 'TEST ROOM  -  Esc: menu', { colour: PALETTE.greyLight })
+    addText(this, 4, 4, 'TEST ROOM  -  Esc: menu', { colour: PALETTE.silver })
       .setScrollFactor(0).setDepth(DEPTH.overlay).setAlpha(0.7);
   }
 

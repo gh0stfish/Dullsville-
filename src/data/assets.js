@@ -17,5 +17,10 @@ export const CHARACTER_SHEETS = [
 
 // Tiled maps: key -> file.
 export const MAPS = {
-  'test-room': 'assets/maps/test-room.json',
+  store: 'assets/maps/store.json',
 };
+
+// Props (furniture) are listed in this file, written by `npm run assets`.
+// BootScene loads it first so PreloadScene knows which prop images to load.
+export const PROPS_MANIFEST = 'assets/props/props.json';
+export const propTextureKey = (name) => `prop_${name}`;

@@ -57,6 +57,28 @@ export class PixelImage {
     for (const [x, y] of toPaint) this.setPixel(x, y, colour);
   }
 
+  // Draws a picture written as text rows. Each character is looked up in
+  // `colours` (e.g. { H: 0x45444f }); characters not in the map are skipped.
+  drawPattern(x, y, rows, colours) {
+    rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
+      if (colours[ch] !== undefined && colours[ch] !== null) this.setPixel(x + rx, y + ry, colours[ch]);
+    }));
+  }
+
+  hLine(x, y, length, colour) { this.fillRect(x, y, length, 1, colour); }
+  vLine(x, y, length, colour) { this.fillRect(x, y, 1, length, colour); }
+
+  // Copies a rectangle from another PixelImage (transparent pixels are skipped).
+  blit(source, sx, sy, w, h, dx, dy, { flipX = false } = {}) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const fromX = flipX ? sx + w - 1 - x : sx + x;
+      const i = ((sy + y) * source.width + fromX) * 4;
+      if (source.pixels[i + 3] === 0) continue;
+      const colour = (source.pixels[i] << 16) | (source.pixels[i + 1] << 8) | source.pixels[i + 2];
+      this.setPixel(dx + x, dy + y, colour, source.pixels[i + 3]);
+    }
+  }
+
   save(path) {
     writeFileSync(path, encodePng(this.width, this.height, this.pixels));
   }
