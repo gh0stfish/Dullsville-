@@ -9,7 +9,10 @@
 //      shelves in aisle 2.                       -> metManager, tutorialDone
 //   5. He tidies three messy spots in aisle 2 while customers browse.
 //                                                          -> shelvesFaced
-// Milestone 6 continues from step 5 with the mysterious man.
+//   6. The door chimes. The mysterious man walks a slow loop, swaps a cereal
+//      box in aisle 2 and leaves without buying anything. His visit is
+//      recorded for the CCTV footage.            -> strangerEntered, strangerLeft
+//   7. Thought: "He didn't buy anything..." Objective: check the cameras.
 //
 // Every step checks and sets story flags (GameState), never hidden variables,
 // so the debug overlay can skip ahead by switching flags on.
@@ -26,12 +29,15 @@ import { gameState } from '../systems/GameState.js';
 import { buildTiledMap } from '../systems/TiledMap.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { Sfx } from '../systems/Sfx.js';
+import { FootageRecorder } from '../systems/Footage.js';
 
 // Timings, in milliseconds.
 const INTRO_DELAY = 700;             // after the fade-in, before the first thought
 const CUSTOMER_AFTER_MOVING = 3000;  // the customer comes in this long after he first moves...
 const CUSTOMER_AT_LATEST = 12000;    // ...or after this long anyway
 const MANAGER_DELAY = 1200;          // after the customer leaves
+const STRANGER_DELAY = 4000;         // after the shelves are done, the mysterious man comes in
+const STRANGER_SPEED = 24;           // a slow, unhurried walk (customers walk at 30-40)
 const MESS_SPOTS = ['mess_1', 'mess_2', 'mess_3'];   // spawn points in the map, all on aisle 2
 const AISLE_2_BOTTOM = 152;          // bottom edge of the aisle 2 shelves in store.json
 const SHELF_BASE = 12;               // the bottom 12px of a shelf is its solid footprint
@@ -65,9 +71,11 @@ export class StoreScene extends Phaser.Scene {
     this.cameras.main.setFollowOffset(0, 16);   // centre on his body, not his feet
 
     this.npcs = [];
+    this.footageProps = [];   // small things the security cameras should record
     this.createManager();
     this.createBrowsingCustomers();
     this.createMessSpots();
+    this.createSwappedBoxSpot();
 
     this.hasMoved = false;
     this.startStory();
@@ -88,15 +96,15 @@ export class StoreScene extends Phaser.Scene {
 
   // Makes an NPC say something when the player talks to them. `lines` is a
   // list of dialogue ids, used in turn (brief: 1-3 short lines, may repeat).
-  addTalk(npc, lines, { onlyIf = () => true } = {}) {
+  //   keepWalking: true = they don't stop or turn to face him (the stranger)
+  addTalk(npc, lines, { onlyIf = () => true, keepWalking = false } = {}) {
     let next = 0;
     this.interactions.add({
       getRect: () => npc.getInteractRect(),
       getPromptY: () => npc.y - 34,
       isAvailable: () => npc.active && npc.visible && onlyIf(),
       onInteract: async () => {
-        npc.paused = true;
-        npc.faceTowards(this.player);
+        if (!keepWalking) { npc.paused = true; npc.faceTowards(this.player); }
         await this.interactions.say(lines[next % lines.length]);
         next += 1;
         npc.paused = false;
@@ -136,8 +144,12 @@ export class StoreScene extends Phaser.Scene {
 
   async startStory() {
     if (gameState.getFlag('tutorialDone')) {
-      // Skipped ahead (debug overlay): go straight to facing the shelves.
+      // Coming back, or skipped ahead with the debug overlay: carry on from
+      // wherever the story flags say we are.
       this.beginShelfTask();
+      if (gameState.getFlag('shelvesFaced') && !gameState.getFlag('strangerEntered')) {
+        this.time.delayedCall(STRANGER_DELAY, () => this.strangerArrives());
+      }
       return;
     }
     // 1. Fade in, then the opening thought, with the player held still.
@@ -289,9 +301,118 @@ export class StoreScene extends Phaser.Scene {
       await this.ui.playDialogue('thought_facing_done');
       gameState.setFlag('shelvesFaced');
       gameState.setObjective(null);
-      // Milestone 6: the door chimes and the mysterious man walks in.
+      this.time.delayedCall(STRANGER_DELAY, () => this.strangerArrives());
     }
     this.controls.setEnabled(true);
+  }
+
+  // 6. The mysterious man. The player keeps control the whole time, so he
+  // can watch (or miss) what happens. Nothing about it is cartoonish: a slow
+  // walk, a look at the shelves, a quick swap, out.
+  async strangerArrives() {
+    if (gameState.getFlag('strangerEntered')) return;
+    gameState.setFlag('strangerEntered');
+
+    const loop = this.room.getPath('stranger_loop');
+    const door = loop.points[0];
+    const stranger = this.addNpc(door.x, door.y, 'stranger', { facing: 'up', speed: STRANGER_SPEED });
+    this.stranger = stranger;
+    this.addTalk(stranger, ['stranger_ignore'], { keepWalking: true });   // "..." and he keeps walking
+
+    // Record everyone while he is here, for the CCTV footage.
+    this.recorder = new FootageRecorder(this, () => [...this.npcs, this.player, ...this.footageProps]);
+    this.recorder.start();
+
+    Sfx.doorChime();
+    stranger.appear();
+    await stranger.walkMapPath(loop);
+    await this.swapBox(stranger);
+    await stranger.walkMapPath(this.room.getPath('stranger_exit'));
+    Sfx.doorChime();
+    this.npcs = this.npcs.filter((npc) => npc !== stranger);
+    await stranger.disappear();
+    await this.wait(1000);
+    this.recorder.stop();
+    gameState.setFlag('strangerLeft');
+
+    // 7. The protagonist's instincts kick in.
+    await this.waitUntilFree();
+    this.controls.setEnabled(false);
+    this.player.stop();
+    await this.ui.playDialogue('thought_bought_nothing');
+    this.controls.setEnabled(true);
+    gameState.setObjective('check_cameras');
+  }
+
+  // He takes a box out of his coat, puts it on the shelf and pockets the
+  // original. Quick: about a second and a half.
+  async swapBox(stranger) {
+    const spot = this.room.getSpawnPoint('swap_box');
+    const shelfX = spot.x + 3;
+    const shelfY = spot.y - 3;
+    stranger.faceDirection('up');
+    await this.wait(700);                                     // a glance along the shelf
+    stranger.play('stranger-interact-up');
+    const handY = stranger.y - 17;
+
+    const newBox = this.addFootageProp(stranger.x - 3, handY, 'prop_box_in_hand_new').setDepth(stranger.depth + 1);
+    await this.tweenTo(newBox, shelfX, shelfY, 320);
+    this.recorder.markSwap();
+    this.removeFootageProp(newBox);
+    this.showSwappedBox();
+    Sfx.shelf();
+
+    const oldBox = this.addFootageProp(shelfX, shelfY, 'prop_box_in_hand_old').setDepth(stranger.depth + 1);
+    await this.tweenTo(oldBox, stranger.x + 2, handY + 3, 320);
+    this.removeFootageProp(oldBox);                           // into his coat
+    await this.wait(250);
+    stranger.faceDirection('up');
+  }
+
+  // The swapped box, drawn over the shelf. Slightly different from the rest.
+  showSwappedBox() {
+    if (this.swappedBox) return;
+    const spot = this.room.getSpawnPoint('swap_box');
+    this.swappedBox = this.addFootageProp(spot.x, spot.y, 'prop_cereal_swapped').setOrigin(0, 1).setDepth(AISLE_2_BOTTOM + 0.5);
+  }
+
+  createSwappedBoxSpot() {
+    if (gameState.getFlag('strangerLeft') && !gameState.getFlag('tookBox')) this.showSwappedBox();
+    const spot = this.room.getSpawnPoint('swap_box');
+    this.interactions.add({
+      x: spot.x - 3, y: AISLE_2_BOTTOM - SHELF_BASE, width: 13, height: SHELF_BASE,
+      promptY: AISLE_2_BOTTOM - 33,
+      priority: 2,
+      isAvailable: () => !!this.swappedBox && !gameState.getFlag('tookBox'),
+      onInteract: async () => {
+        // Before the footage: just a feeling. After it: he takes the box (milestone 7).
+        gameState.markExamined('swapped_box');
+        await this.interactions.say('examine_swapped_box');
+      },
+    });
+  }
+
+  // Images the security cameras should record (they need a sheetKey).
+  addFootageProp(x, y, textureKey) {
+    const image = this.add.image(x, y, textureKey);
+    image.sheetKey = textureKey;
+    image.footageId = `${textureKey}_${this.footageProps.length}`;
+    this.footageProps.push(image);
+    return image;
+  }
+
+  removeFootageProp(image) {
+    this.footageProps = this.footageProps.filter((other) => other !== image);
+    image.destroy();
+  }
+
+  tweenTo(target, x, y, duration) {
+    return new Promise((resolve) => this.tweens.add({ targets: target, x, y, duration, ease: 'Sine.easeInOut', onComplete: resolve }));
+  }
+
+  // Waits until no dialogue or cutscene is running.
+  async waitUntilFree() {
+    while (this.ui.isBusy() || !this.controls.enabled) await this.wait(100);
   }
 
   // ---------------------------------------------------------------------------

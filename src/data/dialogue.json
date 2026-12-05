@@ -68,7 +68,18 @@
 
   "stranger_ignore": {
     "speaker": "stranger",
-    "lines": ["..."]
+    "lines": [
+      "...",
+      { "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking", "text": "Cap pulled low. A heavy coat, in this weather." }
+    ]
+  },
+  "thought_bought_nothing": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["He didn't buy anything. Who walks a full loop and buys nothing?"]
+  },
+  "examine_swapped_box": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["This box is a shade darker than the rest. And the label's crooked.", "It wasn't like that when I faced these shelves."]
   },
 
   "examine_register": {

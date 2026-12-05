@@ -319,6 +319,22 @@ export const PROPS = [
 
   // --- Added for the store scene (milestone 5). New props go at the end. ---
   aisleEnd(1), aisleEnd(2), aisleEnd(3),
+  // The swapped cereal box (milestone 6): nearly the same as its neighbours,
+  // but a slightly different red and a crooked label, for observant players.
+  // Drawn over the shelf where the mysterious man puts it.
+  { name: 'cereal_swapped', w: 7, h: 7, base: 0, draw: (img) => {
+    img.fillRect(0, 0, 7, 7, C.plumDark);
+    img.fillRect(1, 0, 5, 7, C.brown); img.vLine(5, 0, 7, shadowOf(C.brown)); img.hLine(1, 0, 5, C.red);
+    img.setPixel(2, 3, C.cream); img.setPixel(3, 3, C.cream); img.setPixel(4, 2, C.cream);   // label, set at a slant
+    img.setPixel(2, 5, C.butter);
+  } },
+  // Small boxes in the mysterious man's hand during the swap.
+  { name: 'box_in_hand_new', w: 4, h: 6, base: 0, draw: (img) => {
+    img.fillRect(0, 0, 4, 6, C.brown); img.vLine(3, 0, 6, shadowOf(C.brown)); img.setPixel(1, 2, C.cream); img.setPixel(2, 1, C.cream);
+  } },
+  { name: 'box_in_hand_old', w: 4, h: 6, base: 0, draw: (img) => {
+    img.fillRect(0, 0, 4, 6, C.red); img.vLine(3, 0, 6, shadowOf(C.red)); img.hLine(1, 2, 2, C.cream);
+  } },
   // A messy patch of shelf: products knocked over and pushed to the back.
   // Not placed in the map: StoreScene lays it over a shelf level until the
   // player tidies ("faces") it. Its bottom row sits on the shelf board.

@@ -182,6 +182,27 @@
   "wall": false
  },
  {
+  "name": "cereal_swapped",
+  "width": 7,
+  "height": 7,
+  "base": 0,
+  "wall": false
+ },
+ {
+  "name": "box_in_hand_new",
+  "width": 4,
+  "height": 6,
+  "base": 0,
+  "wall": false
+ },
+ {
+  "name": "box_in_hand_old",
+  "width": 4,
+  "height": 6,
+  "base": 0,
+  "wall": false
+ },
+ {
   "name": "shelf_mess",
   "width": 18,
   "height": 7,

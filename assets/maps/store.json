@@ -11,7 +11,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 8,
- "nextobjectid": 66,
+ "nextobjectid": 69,
  "layers": [
   {
    "id": 1,
@@ -1757,6 +1757,112 @@
     },
     {
      "id": 56,
+     "name": "stranger_loop",
+     "type": "path",
+     "x": 160,
+     "y": 238,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": -26
+      },
+      {
+       "x": -40,
+       "y": -26
+      },
+      {
+       "x": -40,
+       "y": -118
+      },
+      {
+       "x": 64,
+       "y": -118
+      },
+      {
+       "x": 144,
+       "y": -118
+      },
+      {
+       "x": 212,
+       "y": -118
+      },
+      {
+       "x": 212,
+       "y": -70
+      },
+      {
+       "x": 9,
+       "y": -70
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "stranger_exit",
+     "type": "path",
+     "x": 169,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true,
+     "polyline": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": -49,
+       "y": 0
+      },
+      {
+       "x": -49,
+       "y": 44
+      },
+      {
+       "x": -9,
+       "y": 44
+      },
+      {
+       "x": -9,
+       "y": 70
+      }
+     ],
+     "properties": [
+      {
+       "name": "loop",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "pauseAt",
+       "type": "string",
+       "value": ""
+      }
+     ]
+    },
+    {
+     "id": 58,
      "name": "manager_to_counter",
      "type": "path",
      "x": 47,
@@ -1789,7 +1895,7 @@
      ]
     },
     {
-     "id": 57,
+     "id": 59,
      "name": "manager_to_post",
      "type": "path",
      "x": 47,
@@ -1838,7 +1944,7 @@
    "visible": true,
    "objects": [
     {
-     "id": 58,
+     "id": 60,
      "name": "player_start",
      "type": "",
      "point": true,
@@ -1850,7 +1956,7 @@
      "visible": true
     },
     {
-     "id": 59,
+     "id": 61,
      "name": "manager_start",
      "type": "",
      "point": true,
@@ -1862,7 +1968,7 @@
      "visible": true
     },
     {
-     "id": 60,
+     "id": 62,
      "name": "customer_browse_1",
      "type": "",
      "point": true,
@@ -1874,7 +1980,7 @@
      "visible": true
     },
     {
-     "id": 61,
+     "id": 63,
      "name": "customer_browse_2",
      "type": "",
      "point": true,
@@ -1886,7 +1992,7 @@
      "visible": true
     },
     {
-     "id": 62,
+     "id": 64,
      "name": "mess_1",
      "type": "",
      "point": true,
@@ -1898,7 +2004,7 @@
      "visible": true
     },
     {
-     "id": 63,
+     "id": 65,
      "name": "mess_2",
      "type": "",
      "point": true,
@@ -1910,7 +2016,7 @@
      "visible": true
     },
     {
-     "id": 64,
+     "id": 66,
      "name": "mess_3",
      "type": "",
      "point": true,
@@ -1922,7 +2028,19 @@
      "visible": true
     },
     {
-     "id": 65,
+     "id": 67,
+     "name": "swap_box",
+     "type": "",
+     "point": true,
+     "x": 166,
+     "y": 132,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 68,
      "name": "test_manager",
      "type": "",
      "point": true,
@@ -2123,7 +2241,7 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 27,
+   "tilecount": 30,
    "tilewidth": 64,
    "tileheight": 44,
    "grid": {
@@ -2290,6 +2408,24 @@
     },
     {
      "id": 26,
+     "image": "../props/cereal_swapped.png",
+     "imagewidth": 7,
+     "imageheight": 7
+    },
+    {
+     "id": 27,
+     "image": "../props/box_in_hand_new.png",
+     "imagewidth": 4,
+     "imageheight": 6
+    },
+    {
+     "id": 28,
+     "image": "../props/box_in_hand_old.png",
+     "imagewidth": 4,
+     "imageheight": 6
+    },
+    {
+     "id": 29,
      "image": "../props/shelf_mess.png",
      "imagewidth": 18,
      "imageheight": 7
