@@ -7,7 +7,7 @@
 //   "Welcome to {storeName}."  ->  "Welcome to QuikStop."
 
 export const STORY = {
-  protagonistName: 'Clerk',    // [TBD]
+  protagonistName: 'Todd',     // named in chapter 1
   traineeInitials: 'J.R.',     // [TBD] initials on the train ticket
   managerName: 'Manager',      // [TBD]
   cityName: 'the city',        // [TBD]

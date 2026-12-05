@@ -15,6 +15,8 @@ import { DEPTH } from '../config.js';
 const JUMP_TARGETS = [
   'MainMenuScene', 'TestRoomScene', 'StoreScene', 'CCTVScene',
   'StreetScene', 'ApartmentScene', 'TicketScene', 'TitleRevealScene', 'IntroScene',
+  // Chapter 1
+  'TrainExteriorScene', 'TrainInteriorScene', 'FlashbackScene', 'DreamScene',
 ];
 const REFRESH_MS = 250;
 

@@ -1,5 +1,6 @@
 // THE DULLSVILLE INTRO: after the title, the camera glides around the town
 // while short title cards set the scene, all in time with the intro music.
+// It ends on the CHAPTER ONE card; a key press starts chapter 1 (the train).
 //
 // Everything is timed in bars of the music (src/data/intro.json: 86 beats a
 // minute, four beats a bar). The intro is 8 "shots" of 4 bars each; the
@@ -466,9 +467,8 @@ export class IntroScene extends Phaser.Scene {
     const cx = Math.round(this.scale.width / 2);
     const lines = [
       [70, 'CHAPTER ONE', PALETTE.amber],
-      [84, 'coming soon', PALETTE.silver],
-      [118, 'Thank you for playing the prologue.', PALETTE.grey],
-      [160, touchControls.isTouchDevice ? 'Tap to return to the menu' : 'Press any key for the menu', PALETTE.grey],
+      [84, 'The Train', PALETTE.silver],
+      [160, touchControls.isTouchDevice ? 'Tap to begin' : 'Press any key to begin', PALETTE.grey],
     ];
     lines.forEach(([y, text, colour], i) => {
       const t = this.uiAdd(addText(this, cx, y, i === 0 ? spaced(text) : text, { origin: 0.5, colour }).setAlpha(0));
@@ -484,7 +484,8 @@ export class IntroScene extends Phaser.Scene {
     Audio.music(null, { fade: 1000 });
     Sfx.uiSelect();
     for (const cam of [this.cameras.main, this.uiCam]) cam.fadeOut(600, 0, 0, 0);
-    this.time.delayedCall(650, () => this.scene.start('MainMenuScene'));
+    // On into chapter 1 (src/scenes/chapter1/).
+    this.time.delayedCall(650, () => this.scene.start('TrainExteriorScene', { spawn: 'opening' }));
   }
 
   wait(ms) {

@@ -8,6 +8,10 @@ export const SPEAKERS = {
   manager: { name: '{managerName}', colour: PALETTE.amber },
   customer: { name: 'Customer', colour: PALETTE.mint },
   passerby: { name: 'Passer-by', colour: PALETTE.silver },
+  // Chapter 1: the train's loudspeaker.
+  announcer: { name: 'Announcement', colour: PALETTE.silver },
+  // Chapter 1's dream: the woman is never named (no name tab at all).
+  dreamWoman: { name: '', colour: PALETTE.blush },
   // The mysterious man never gets a name (brief section 2).
   stranger: { name: '{strangerLabel}', colour: PALETTE.grey },
 };

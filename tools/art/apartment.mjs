@@ -236,3 +236,26 @@ export const APARTMENT_PROPS = [
     img.fillRect(3, 0, 10, 4, C.silver); img.setPixel(5, 1, C.cream); img.fillRect(9, 1, 3, 2, C.navy);   // folded shirts
   } },
 ];
+
+// Chapter 1 additions. Kept in their own list (added at the END of all the
+// props) so the prologue maps keep their tile numbers.
+export const APARTMENT_CHAPTER1_PROPS = [
+  // The same bed with him asleep in it (chapter 1's flashback): his head on
+  // the left pillow, the duvet pulled up. Same size as 'bed' so it can swap in.
+  { name: 'bed_sleeping', w: 38, h: 46, base: 34, draw: (img) => {
+    wood(img, 0, 0, 38, 12, C.brown);
+    img.fillRect(1, 10, 36, 34, C.cream);
+    img.fillRect(4, 12, 13, 7, C.silver); img.fillRect(21, 12, 13, 7, C.silver);
+    img.hLine(4, 12, 13, C.cream); img.hLine(21, 12, 13, C.cream);
+    // His head: dark hair going grey, turned to the side.
+    img.fillRect(7, 13, 7, 6, C.slate); img.fillRect(8, 12, 5, 1, C.slate);
+    img.setPixel(9, 13, C.silver); img.setPixel(12, 14, C.silver);
+    img.fillRect(9, 16, 4, 3, C.skin); img.hLine(9, 18, 4, shadowOf(C.skin));
+    // The duvet, pulled up over a shoulder.
+    img.fillRect(1, 19, 36, 25, C.navy); img.hLine(1, 19, 36, C.blue);
+    img.fillRect(4, 19, 14, 3, C.navy); img.hLine(4, 19, 14, C.blue); img.hLine(5, 18, 12, C.blue);
+    for (let x = 6; x < 32; x += 7) img.hLine(x, 27 + (x % 3), 4, C.indigo);
+    img.vLine(19, 23, 20, C.indigo);
+    img.fillRect(0, 44, 38, 2, C.brown);
+  } },
+];

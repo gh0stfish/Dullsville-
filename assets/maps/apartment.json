@@ -2921,8 +2921,8 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 148,
-   "tilewidth": 176,
+   "tilecount": 154,
+   "tilewidth": 360,
    "tileheight": 116,
    "grid": {
     "orientation": "orthogonal",
@@ -3817,6 +3817,42 @@
      "image": "../props/train_car.png",
      "imagewidth": 60,
      "imageheight": 30
+    },
+    {
+     "id": 148,
+     "image": "../props/train_interior.png",
+     "imagewidth": 360,
+     "imageheight": 96
+    },
+    {
+     "id": 149,
+     "image": "../props/train_door.png",
+     "imagewidth": 14,
+     "imageheight": 44
+    },
+    {
+     "id": 150,
+     "image": "../props/train_view_far.png",
+     "imagewidth": 160,
+     "imageheight": 36
+    },
+    {
+     "id": 151,
+     "image": "../props/train_view_near.png",
+     "imagewidth": 192,
+     "imageheight": 36
+    },
+    {
+     "id": 152,
+     "image": "../props/train_view_platform.png",
+     "imagewidth": 320,
+     "imageheight": 36
+    },
+    {
+     "id": 153,
+     "image": "../props/bed_sleeping.png",
+     "imagewidth": 38,
+     "imageheight": 46
     }
    ]
   }

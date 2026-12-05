@@ -41,13 +41,16 @@ const STYLE = `
   #touch-controls.menu .pause, #touch-controls.menu .notebook { display: none; }
   #touch-controls.dialogue .zone, #touch-controls.dialogue .stick, #touch-controls.dialogue .interact,
   #touch-controls.dialogue .notebook { display: none; }
+  #touch-controls.cinematic .zone, #touch-controls.cinematic .stick, #touch-controls.cinematic .interact,
+  #touch-controls.cinematic .notebook { display: none; }
 `;
 
 class TouchControls extends Phaser.Events.EventEmitter {
   constructor() {
     super();
     this.direction = null;   // 'up' | 'down' | 'left' | 'right' | null
-    this.mode = 'menu';      // 'gameplay' shows everything, 'menu' shows nothing
+    this.mode = 'menu';      // 'gameplay' shows everything, 'menu' shows nothing,
+                             // 'cinematic' (cutscenes) shows only the pause button
     this.isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
   }
 
@@ -99,7 +102,8 @@ class TouchControls extends Phaser.Events.EventEmitter {
     this.refresh();
   }
 
-  // 'gameplay' while walking around, 'menu' on menus and title screens.
+  // 'gameplay' while walking around, 'menu' on menus and title screens,
+  // 'cinematic' during cutscenes (just the pause button).
   setMode(mode) {
     this.mode = mode;
     if (mode !== 'gameplay') this.releaseStick();
@@ -121,7 +125,8 @@ class TouchControls extends Phaser.Events.EventEmitter {
   refresh() {
     if (!this.root) return;
     this.root.classList.toggle('visible', this.isTouchDevice);
-    this.root.classList.toggle('menu', this.mode !== 'gameplay');
+    this.root.classList.toggle('menu', this.mode === 'menu');
+    this.root.classList.toggle('cinematic', this.mode === 'cinematic');
     this.root.classList.toggle('dialogue', !!this.dialogueOpen);
   }
 

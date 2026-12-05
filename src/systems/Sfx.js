@@ -63,4 +63,10 @@ export const Sfx = {
   // Dullsville (the intro)
   trainHorn: play('train_horn', { volume: 0.45 }),
   clockBell: play('clock_bell', { volume: 0.5 }),
+
+  // Chapter 1: the train
+  trainHornNear: play('train_horn', { volume: 0.7 }),
+  paChime: play('pa_chime', { volume: 0.7 }),
+  trainBrake: play('train_brake', { volume: 0.75 }),
+  trainDoor: play('train_door', { volume: 0.7 }),
 };

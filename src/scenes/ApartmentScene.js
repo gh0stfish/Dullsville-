@@ -141,22 +141,7 @@ export class ApartmentScene extends Phaser.Scene {
   // ---------------------------------------------------------------------------
 
   addLighting() {
-    const { widthInPixels: w, heightInPixels: h } = this.room.map;
-    this.add.rectangle(0, 0, w, h, NIGHT_COLOUR, NIGHT_ALPHA).setOrigin(0).setDepth(DEPTH.overlay - 3);
-    const light = this.add.graphics().setDepth(DEPTH.overlay - 2).setBlendMode(Phaser.BlendModes.ADD);
-    const pool = (name, colour, width, height, alpha) => {
-      const p = this.room.getSpawnPoint(name);
-      light.fillStyle(colour, alpha * 0.5); light.fillEllipse(p.x, p.y, width, height);
-      light.fillStyle(colour, alpha * 0.5); light.fillEllipse(p.x, p.y, width * 0.55, height * 0.55);
-    };
-    pool('light_lamp', PALETTE.amber, 150, 80, 0.24);
-    pool('light_cupboards', PALETTE.butter, 70, 22, 0.22);
-    pool('light_nightstand', PALETTE.amber, 60, 34, 0.18);
-    // Moonlight falling from each window onto the floor.
-    light.fillStyle(PALETTE.cyan, 0.05);
-    for (const left of [150, 298]) {
-      light.fillPoints([{ x: left + 4, y: 50 }, { x: left + 36, y: 50 }, { x: left + 52, y: 112 }, { x: left + 18, y: 112 }], true);
-    }
+    addApartmentLighting(this, this.room);
   }
 
   wait(ms) {
@@ -168,4 +153,26 @@ export class ApartmentScene extends Phaser.Scene {
     else this.player.move(this.controls.getDirection());
     this.interactions.update(time);
   }
+}
+
+// The apartment's night lighting, shared with chapter 1's flashback so the
+// flat always looks the same. Returns the darkness layer and the lights.
+export function addApartmentLighting(scene, room) {
+  const { widthInPixels: w, heightInPixels: h } = room.map;
+  const night = scene.add.rectangle(0, 0, w, h, NIGHT_COLOUR, NIGHT_ALPHA).setOrigin(0).setDepth(DEPTH.overlay - 3);
+  const light = scene.add.graphics().setDepth(DEPTH.overlay - 2).setBlendMode(Phaser.BlendModes.ADD);
+  const pool = (name, colour, width, height, alpha) => {
+    const p = room.getSpawnPoint(name);
+    light.fillStyle(colour, alpha * 0.5); light.fillEllipse(p.x, p.y, width, height);
+    light.fillStyle(colour, alpha * 0.5); light.fillEllipse(p.x, p.y, width * 0.55, height * 0.55);
+  };
+  pool('light_lamp', PALETTE.amber, 150, 80, 0.24);
+  pool('light_cupboards', PALETTE.butter, 70, 22, 0.22);
+  pool('light_nightstand', PALETTE.amber, 60, 34, 0.18);
+  // Moonlight falling from each window onto the floor.
+  light.fillStyle(PALETTE.cyan, 0.05);
+  for (const left of [150, 298]) {
+    light.fillPoints([{ x: left + 4, y: 50 }, { x: left + 36, y: 50 }, { x: left + 52, y: 112 }, { x: left + 18, y: 112 }], true);
+  }
+  return { night, light };
 }
