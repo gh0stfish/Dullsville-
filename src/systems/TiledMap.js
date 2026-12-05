@@ -11,7 +11,7 @@
 //                  "spawn_points"  points where characters appear, e.g. "player_start"
 
 import { DEPTH } from '../config.js';
-import { propTextureKey } from '../data/assets.js';
+import { propTextureKey, propGlowKey } from '../data/assets.js';
 
 const TILE_LAYERS = ['ground', 'walls', 'decor'];
 // Tilesets are matched by the name they have in Tiled -> the texture key loaded in PreloadScene.
@@ -44,7 +44,7 @@ export function buildTiledMap(scene, mapKey) {
     blockers.add(zone);   // adding to a static group gives the zone a static body
   }
 
-  createProps(scene, mapKey, map, blockers);
+  const props = createProps(scene, mapKey, map, blockers);
 
   // Keep characters and the camera inside the map.
   scene.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -56,6 +56,7 @@ export function buildTiledMap(scene, mapKey) {
   return {
     map,
     layers,
+    props,                 // every prop image (each has .propName, and .glow if it has lights)
     collisionLayers,
     blockers,
     getObjects: (layerName) => getObjects(map, layerName),
@@ -92,7 +93,8 @@ export function buildTiledMap(scene, mapKey) {
 // Each prop's solid footprint (its bottom `base` pixels) blocks movement.
 function createProps(scene, mapKey, map, blockers) {
   const objects = getObjects(map, 'props');
-  if (objects.length === 0) return;
+  const images = [];
+  if (objects.length === 0) return images;
 
   // Sizes and footprints come from assets/props/props.json.
   const propInfo = new Map(scene.cache.json.get('props').map((p) => [p.name, p]));
@@ -107,11 +109,19 @@ function createProps(scene, mapKey, map, blockers) {
     const image = scene.add.image(obj.x, obj.y, propTextureKey(name)).setOrigin(0, 1);
     image.setDepth(info.wall ? DEPTH.wallDecor : obj.y);
     image.propName = name;
+    images.push(image);
+
+    // Lights (lit windows, signs, lamps) get a second picture on top of the
+    // darkness overlay that night scenes draw, so they stay bright.
+    if (info.glow) {
+      image.glow = scene.add.image(obj.x, obj.y, propGlowKey(name)).setOrigin(0, 1).setDepth(DEPTH.overlay - 1);
+    }
 
     if (!info.wall && info.base > 0) {
       blockers.add(scene.add.zone(obj.x + info.width / 2, obj.y - info.base / 2, info.width, info.base));
     }
   }
+  return images;
 }
 
 // Tiled stores each prop as a number (gid) pointing into the "props" image

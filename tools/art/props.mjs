@@ -16,6 +16,7 @@ import { PALETTE as C } from '../../src/data/palette.js';
 import { shadowOf, highlightOf } from './shading.mjs';
 import { makeRandom } from './random.mjs';
 import { GLYPHS } from '../lib/fontGlyphs.mjs';
+import { STREET_PROPS } from './street.mjs';
 
 // Draws one character of the game font (e.g. an aisle number) at (x, y).
 function drawGlyph(img, char, x, y, colour) {
@@ -419,12 +420,17 @@ export const PROPS = [
     img.setPixel(11, 6, C.amber); img.setPixel(12, 5, C.amber); img.setPixel(13, 4, C.amber); img.setPixel(12, 6, C.brown); img.setPixel(13, 5, C.brown); img.setPixel(14, 3, C.amber);
     img.fillRect(15, 5, 3, 2, C.blue); img.setPixel(17, 5, highlightOf(C.blue));
   } },
+  // The night street (milestone 8).
+  ...STREET_PROPS,
 ];
 
+// Returns { img, glow }. glow is null unless the prop has lights (glow: true):
+// then it is a second picture holding only the parts that give off light.
 export function makeProp(prop) {
   const img = new PixelImage(prop.w, prop.h);
-  prop.draw(img, makeRandom(hashName(prop.name)));
-  return img;
+  const glow = new PixelImage(prop.w, prop.h);
+  prop.draw(img, makeRandom(hashName(prop.name)), glow);
+  return { img, glow: prop.glow ? glow : null };
 }
 
 // Turns a name into a number, so each prop gets its own (repeatable) random products.

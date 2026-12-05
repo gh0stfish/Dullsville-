@@ -208,5 +208,136 @@
   "examine_wet_floor": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
     "lines": ["The floor's been dry for three days. The sign stays anyway."]
+  },
+
+  "thought_street_enter": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Dark already.",
+      "Home's at the end of the street. Bed. Sleep. Forget about cereal."
+    ]
+  },
+
+  "street_store_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["My shift's over. I'm not going back in there."]
+  },
+
+  "street_alley": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["Nothing down there I want to find tonight."]
+  },
+
+  "street_laundry_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Closed. Even the laundromat gets to go home."]
+  },
+
+  "street_door_generic": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Not my building."]
+  },
+
+  "street_townhouse_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Not my building. Somebody left the porch light on for someone."]
+  },
+
+  "street_office_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Locked. One light still on upstairs.",
+      "Somebody's working late. Poor soul."
+    ]
+  },
+
+  "street_cafe": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Shutters down. Decent coffee. Terrible chairs."]
+  },
+
+  "street_kiosk_door": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I already have a box of cereal. Apparently."]
+  },
+
+  "street_missing_cat": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "\"MISSING: Biscuit. Grey. Answers to her name.\"",
+      "Somebody out there is still looking. Good."
+    ]
+  },
+
+  "street_bench": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["If I sit down now, I won't get up again."]
+  },
+
+  "street_bus_stop": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Last bus left an hour ago. Of course it did."]
+  },
+
+  "street_newspaper": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "Yesterday's paper. \"Council debates new bench.\"",
+      "Nothing ever happens here. That's the point."
+    ]
+  },
+
+  "thought_glance_1": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": ["..."]
+  },
+
+  "thought_glance_2": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Someone's back there.",
+      "Coat. Cap. Standing still. Watching?"
+    ]
+  },
+
+  "thought_glance_3": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": [
+      "...Long day. I'm seeing things.",
+      "Just get home."
+    ]
+  },
+
+  "passerby_evening": {
+    "speaker": "passerby",
+    "lines": ["Evening."]
+  },
+
+  "passerby_busy": {
+    "speaker": "passerby",
+    "lines": ["Sorry, can't stop. Late for the late shift."]
+  },
+
+  "passerby_cold": {
+    "speaker": "passerby",
+    "lines": ["Cold one tonight, huh?"]
+  },
+
+  "passerby_headphones": {
+    "speaker": "passerby",
+    "lines": [
+      "Hm? Oh. Night.",
+      { "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral", "text": "Back to the music. Fair enough." }
+    ]
+  },
+
+  "passerby_delivery": {
+    "speaker": "passerby",
+    "lines": ["Number 40? No? Wrong street. Again."]
+  },
+
+  "passerby_jogger": {
+    "speaker": "passerby",
+    "lines": ["(puff) ...Evening! (puff)"]
   }
 }

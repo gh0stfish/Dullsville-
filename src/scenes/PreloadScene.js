@@ -5,7 +5,7 @@ import * as Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 import { centreStandardLayout } from '../systems/Screen.js';
 import { PALETTE } from '../data/palette.js';
-import { CHARACTER_SHEETS, MAPS, PORTRAITS, UI_IMAGES, DIALOGUE_FILE, OBJECTIVES_FILE, NOTEBOOK_FILE, propTextureKey } from '../data/assets.js';
+import { CHARACTER_SHEETS, MAPS, PORTRAITS, UI_IMAGES, DIALOGUE_FILE, OBJECTIVES_FILE, NOTEBOOK_FILE, propTextureKey, propGlowKey } from '../data/assets.js';
 import { createCharacterAnimations } from '../systems/CharacterAnimations.js';
 import { addText } from '../ui/text.js';
 
@@ -27,6 +27,7 @@ export class PreloadScene extends Phaser.Scene {
     this.load.image('tiles', 'assets/tilesets/placeholder-tiles.png');
     for (const prop of this.cache.json.get('props')) {
       this.load.image(propTextureKey(prop.name), `assets/props/${prop.name}.png`);
+      if (prop.glow) this.load.image(propGlowKey(prop.name), `assets/props/${prop.name}_glow.png`);
     }
     for (const [key, path] of Object.entries(MAPS)) this.load.tilemapTiledJSON(key, path);
     for (const key of PORTRAITS) this.load.image(key, `assets/portraits/${key}.png`);

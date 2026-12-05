@@ -31,6 +31,7 @@ import { makeTileset } from './art/tiles.mjs';
 import { PROPS, makeProp } from './art/props.mjs';
 import { makeStoreMap } from './art/maps.mjs';
 import { makeBackroomMap } from './art/backroom.mjs';
+import { makeStreetMap } from './art/streetMap.mjs';
 import { PORTRAITS, makePortrait } from './art/portraits.mjs';
 import { UI_IMAGES } from './art/ui.mjs';
 
@@ -60,8 +61,13 @@ for (const [name, spec] of Object.entries(CHARACTERS)) makeCharacterSheet(spec).
 makeTileset().save(out('assets/tilesets/placeholder-tiles.png'));
 
 // Props, plus a small list the game reads to know their sizes and footprints.
-for (const prop of PROPS) makeProp(prop).save(out(`assets/props/${prop.name}.png`));
-const manifest = PROPS.map(({ name, w, h, base, wall }) => ({ name, width: w, height: h, base, wall: !!wall }));
+// Props with lights also get <name>_glow.png (see tools/art/street.mjs).
+for (const prop of PROPS) {
+  const { img, glow } = makeProp(prop);
+  img.save(out(`assets/props/${prop.name}.png`));
+  if (glow) glow.save(out(`assets/props/${prop.name}_glow.png`));
+}
+const manifest = PROPS.map(({ name, w, h, base, wall, glow }) => ({ name, width: w, height: h, base, wall: !!wall, glow: !!glow }));
 writeFileSync(out('assets/props/props.json'), JSON.stringify(manifest, null, 1) + '\n');
 
 for (const [speaker, expressions] of Object.entries(PORTRAITS)) {
@@ -71,5 +77,6 @@ for (const [name, make] of Object.entries(UI_IMAGES)) make().save(out(`assets/ui
 
 writeFileSync(out('assets/maps/store.json'), JSON.stringify(makeStoreMap(), null, 1));
 writeFileSync(out('assets/maps/backroom.json'), JSON.stringify(makeBackroomMap(), null, 1));
+writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), null, 1));
 makePaletteFiles();
 console.log('Placeholder assets written to /assets.');

@@ -69,6 +69,58 @@ export const TILES = [
     d.rect(0, 10, 16, 6, C.moss); d.speckle(C.greyDark, 6, 34);
     d.rect(0, 15, 16, 1, C.black);
   } },
+
+  // --- City street at night (milestone 8) -----------------------------------
+  // Night sky: deep indigo with a few stars (two variants so it doesn't repeat).
+  { name: 'sky_night_a', draw: (d) => {
+    d.fill(C.plumDark); d.speckle(C.indigo, 10, 41);
+    d.rect(3, 4, 1, 1, C.silver); d.rect(11, 10, 1, 1, C.grey);
+  } },
+  { name: 'sky_night_b', draw: (d) => {
+    d.fill(C.plumDark); d.speckle(C.indigo, 10, 42);
+    d.rect(8, 2, 1, 1, C.cream); d.rect(14, 12, 1, 1, C.grey); d.rect(2, 13, 1, 1, C.grey);
+  } },
+  // Distant buildings behind the street: the top edge of the skyline...
+  { name: 'skyline_top', draw: (d) => {
+    d.fill(C.plumDark); d.speckle(C.indigo, 6, 43);
+    d.rect(0, 9, 5, 7, C.indigo); d.rect(5, 5, 6, 11, C.indigo); d.rect(11, 11, 5, 5, C.indigo);
+    d.rect(7, 3, 1, 2, C.indigo);                       // an aerial
+    d.rect(7, 8, 1, 1, C.amber); d.rect(2, 12, 1, 1, C.butter);
+  } },
+  // ...and their bodies, with the odd tiny lit window.
+  { name: 'skyline', draw: (d) => {
+    d.fill(C.indigo); d.speckle(C.plumDark, 8, 44);
+    d.rect(2, 3, 1, 1, C.amber); d.rect(9, 6, 1, 1, C.butter); d.rect(13, 11, 1, 1, C.amber); d.rect(5, 13, 1, 1, C.navy);
+  } },
+  // Pavement right under the buildings: a shadow line where it meets the wall.
+  { name: 'pavement_wall', draw: (d) => {
+    d.fill(C.grey); d.rect(0, 0, 16, 2, C.slate); d.rect(0, 2, 16, 1, C.greyDark);
+    d.rect(0, 15, 16, 1, C.greyDark); d.rect(7, 3, 1, 12, C.greyDark); d.speckle(C.silver, 5, 45);
+  } },
+  // The kerb: the pavement's front edge, a step down to the road.
+  { name: 'pavement_kerb', draw: (d) => {
+    d.fill(C.grey); d.rect(0, 7, 16, 1, C.greyDark); d.rect(7, 0, 1, 7, C.greyDark); d.speckle(C.silver, 5, 46);
+    d.rect(0, 11, 16, 2, C.silver); d.rect(0, 13, 16, 2, C.greyDark); d.rect(0, 15, 16, 1, C.black);
+    d.rect(5, 11, 1, 4, C.grey);
+  } },
+  { name: 'pavement_crack', draw: (d) => {
+    d.fill(C.grey); d.rect(0, 7, 16, 1, C.greyDark); d.rect(0, 15, 16, 1, C.greyDark);
+    d.rect(7, 0, 1, 7, C.greyDark); d.rect(15, 8, 1, 7, C.greyDark); d.speckle(C.silver, 6, 47);
+    d.rect(2, 9, 2, 1, C.slate); d.rect(4, 10, 1, 2, C.slate); d.rect(5, 12, 3, 1, C.slate);   // a crack
+  } },
+  // Road by the kerb: a darker gutter line, and a drain now and then.
+  { name: 'road_gutter', draw: (d) => {
+    d.fill(C.slate); d.speckle(C.greyDark, 12, 48); d.rect(0, 0, 16, 2, C.black);
+  } },
+  { name: 'road_drain', draw: (d) => {
+    d.fill(C.slate); d.speckle(C.greyDark, 12, 49); d.rect(0, 0, 16, 2, C.black);
+    d.rect(3, 2, 10, 5, C.black); for (const x of [4, 6, 8, 10]) d.rect(x, 3, 1, 3, C.greyDark);
+  } },
+  { name: 'road_manhole', draw: (d) => {
+    d.fill(C.slate); d.speckle(C.greyDark, 12, 50);
+    d.rect(4, 4, 8, 8, C.greyDark); d.rect(3, 5, 10, 6, C.greyDark); d.rect(5, 5, 6, 6, C.slate);
+    d.rect(5, 7, 6, 1, C.greyDark); d.rect(5, 9, 6, 1, C.greyDark);
+  } },
 ];
 
 function tileDrawer(img, ox, oy) {

@@ -160,4 +160,5 @@ adds the tutorial, customers and manager.
 - [x] 5. Store map (Tiled) with tutorial, customers and manager
 - [x] 6. The mysterious man (loop, box swap, recorded for the footage)
 - [x] 7. CCTV back room and footage viewer (three cameras, scrub, mark the swap)
-- [ ] 8–15. See the brief, section 18
+- [x] 8. Night street: lit shop fronts, pedestrians, passing cars, the figure at the far end
+- [ ] 9–15. See the brief, section 18

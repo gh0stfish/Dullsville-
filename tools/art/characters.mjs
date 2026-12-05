@@ -357,4 +357,10 @@ export const CHARACTERS = {
   civ_elderly:    { hair: C.silver, skin: C.blush, top: C.khaki, pants: C.greyDark, glasses: true, shoes: C.brown },
   civ_delivery:   { hair: C.black, skin: C.brown, top: C.amber, cap: C.amber, pants: C.navy, parcel: C.tan },
   civ_pedestrian: { hair: C.amber, skin: C.skin, top: C.mauve, pants: C.navy },
+  // More people for the night street (milestone 8), so the crowd isn't clones.
+  civ_night_scarf:  { hair: C.brown, skin: C.amber, top: C.navy, scarf: C.red, pants: C.black },
+  civ_night_music:  { hair: C.black, skin: C.tan, top: C.teal, pants: C.slate, headphones: C.orchid, shoes: C.cream },
+  civ_night_bags:   { hair: C.blush, skin: C.skin, top: C.orchid, pants: C.plumDark, bags: C.amber },
+  civ_night_reader: { hair: C.slate, skin: C.brown, top: C.sage, pants: C.indigo, glasses: true, shoes: C.brown },
+  civ_jogger:       { hair: C.amber, skin: C.skin, top: C.cyan, pants: C.black, shoes: C.cream },
 };
