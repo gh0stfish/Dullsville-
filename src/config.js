@@ -39,3 +39,8 @@ export const DEPTH = {
 const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 const hasDebugParam = new URLSearchParams(window.location.search).has('debug');
 export const DEBUG_ALLOWED = isLocalhost || hasDebugParam;
+
+// Shown small in the corner of the main menu, so you can tell which build a
+// browser has loaded (GitHub Pages can serve an old copy for a few minutes).
+// Update it whenever a milestone is finished.
+export const BUILD_LABEL = 'Build: milestone 5';

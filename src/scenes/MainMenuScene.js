@@ -3,7 +3,7 @@
 // audio unlock) is built in milestone 11.
 
 import * as Phaser from 'phaser';
-import { GAME_WIDTH } from '../config.js';
+import { BUILD_LABEL, GAME_WIDTH } from '../config.js';
 import { PALETTE } from '../data/palette.js';
 import { addText } from '../ui/text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
@@ -42,6 +42,7 @@ export class MainMenuScene extends Phaser.Scene {
 
     const help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
     addText(this, GAME_WIDTH / 2, 166, help, { origin: 0.5, colour: PALETTE.grey });
+    addText(this, GAME_WIDTH - 3, 3, BUILD_LABEL, { origin: [1, 0], colour: PALETTE.greyDark });   // top-right corner
     touchControls.setMode('menu');
 
     const keyboard = this.input.keyboard;
