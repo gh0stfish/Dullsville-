@@ -9,6 +9,7 @@ import { addText } from '../ui/text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { gameState } from '../systems/GameState.js';
 import { touchControls } from '../systems/TouchControls.js';
+import { centreStandardLayout } from '../systems/Screen.js';
 
 const MENU_ITEMS = [
   { label: 'Test room (movement)', scene: 'TestRoomScene' },
@@ -24,6 +25,7 @@ export class MainMenuScene extends Phaser.Scene {
   }
 
   create() {
+    centreStandardLayout(this);   // laid out for 320 wide; stays centred on wider screens
     fadeIn(this);
     this.selected = 0;
 

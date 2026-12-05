@@ -3,8 +3,7 @@
 //
 // They are plain HTML laid over the game, not Phaser objects, because:
 //  - they stay sharp at any screen size, and
-//  - on wide phones they sit in the black bars beside the game picture
-//    instead of covering it.
+//  - they can sit half over the black border beside the game picture.
 //
 // They only appear on touch screens, so the desktop game is unchanged.
 // Gameplay code never talks to them directly: src/systems/Controls.js merges
@@ -37,6 +36,7 @@ const STYLE = `
     width: 11vmin; height: 11vmin; font-size: 4.5vmin; }
   #touch-controls.menu .zone, #touch-controls.menu .stick, #touch-controls.menu .interact,
   #touch-controls.menu .pause { display: none; }
+  #touch-controls.dialogue .zone, #touch-controls.dialogue .stick, #touch-controls.dialogue .interact { display: none; }
 `;
 
 class TouchControls extends Phaser.Events.EventEmitter {
@@ -96,6 +96,13 @@ class TouchControls extends Phaser.Events.EventEmitter {
     this.refresh();
   }
 
+  // Hides the joystick and E button while a dialogue box is open.
+  setDialogueOpen(open) {
+    this.dialogueOpen = open;
+    if (open) this.releaseStick();
+    this.refresh();
+  }
+
   // Makes the E button glow when there is something to interact with.
   setInteractHighlight(on) {
     if (this.interactButton) this.interactButton.classList.toggle('highlight', on);
@@ -105,6 +112,7 @@ class TouchControls extends Phaser.Events.EventEmitter {
     if (!this.root) return;
     this.root.classList.toggle('visible', this.isTouchDevice);
     this.root.classList.toggle('menu', this.mode !== 'gameplay');
+    this.root.classList.toggle('dialogue', !!this.dialogueOpen);
   }
 
   // --- Joystick ------------------------------------------------------------

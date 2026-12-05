@@ -7,7 +7,6 @@
 //   await ui.playDialogue('manager_back_to_work');
 
 import * as Phaser from 'phaser';
-import { GAME_WIDTH } from '../config.js';
 import { PALETTE } from '../data/palette.js';
 import { DialogueBox } from '../ui/DialogueBox.js';
 import { addText } from '../ui/text.js';
@@ -21,6 +20,12 @@ export class UIScene extends Phaser.Scene {
   create() {
     this.dialogueBox = new DialogueBox(this);
     this.createPrompt();
+
+    // Re-arrange when the screen size changes (e.g. a phone is rotated).
+    this.scale.on('resize', (gameSize) => {
+      this.dialogueBox.layout(gameSize.width);
+      this.prompt.x = gameSize.width / 2;
+    });
 
     // E / Space / Enter, a click or tap on the game, or the on-screen E button
     // all move the dialogue on.
@@ -40,16 +45,20 @@ export class UIScene extends Phaser.Scene {
       return Promise.resolve();
     }
     this.scene.bringToTop();   // always above the gameplay scene
-    return this.dialogueBox.play(entry);
+    // On touch screens the joystick and E button would cover the box, and a
+    // tap anywhere moves the text on, so they step aside while it's open.
+    touchControls.setDialogueOpen(true);
+    return this.dialogueBox.play(entry).then(() => touchControls.setDialogueOpen(false));
   }
 
   // Tutorial prompt: one short line at the top of the screen, e.g.
   // "WASD / Arrow keys to move." (brief section 9). It fades in and out.
   createPrompt() {
-    this.promptText = addText(this, GAME_WIDTH / 2, 7, '', { origin: [0.5, 0], colour: PALETTE.cream });
-    this.promptBacking = this.add.rectangle(GAME_WIDTH / 2, 4, 10, 14, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
-    this.promptBorder = this.add.rectangle(GAME_WIDTH / 2, 4, 10, 14).setOrigin(0.5, 0).setStrokeStyle(1, PALETTE.slate);
-    this.prompt = this.add.container(0, 0, [this.promptBacking, this.promptBorder, this.promptText]).setAlpha(0);
+    // Built around x = 0; the container is moved to the middle of the screen.
+    this.promptText = addText(this, 0, 7, '', { origin: [0.5, 0], colour: PALETTE.cream });
+    this.promptBacking = this.add.rectangle(0, 4, 10, 14, PALETTE.plumDark, 0.85).setOrigin(0.5, 0);
+    this.promptBorder = this.add.rectangle(0, 4, 10, 14).setOrigin(0.5, 0).setStrokeStyle(1, PALETTE.slate);
+    this.prompt = this.add.container(this.scale.width / 2, 0, [this.promptBacking, this.promptBorder, this.promptText]).setAlpha(0);
   }
 
   showPrompt(text) {

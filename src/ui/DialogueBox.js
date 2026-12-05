@@ -7,7 +7,6 @@
 //
 // It lives in UIScene so it is never moved by the gameplay camera.
 
-import { GAME_WIDTH } from '../config.js';
 import { PALETTE } from '../data/palette.js';
 import { SPEAKERS } from '../data/speakers.js';
 import { fillPlaceholders } from '../data/storyConfig.js';
@@ -15,11 +14,10 @@ import { settings, TEXT_SPEEDS } from '../systems/Settings.js';
 import { Sfx } from '../systems/Sfx.js';
 import { addText } from './text.js';
 
-const BOX = { x: 4, y: 124, width: GAME_WIDTH - 8, height: 52 };
+const BOX_Y = 124;
+const BOX_HEIGHT = 52;
+const MAX_BOX_WIDTH = 352;                  // on wide screens, keep lines a comfortable length
 const PORTRAIT_SIZE = 48;
-const TEXT_X_WITH_PORTRAIT = BOX.x + PORTRAIT_SIZE + 8;
-const TEXT_X_NO_PORTRAIT = BOX.x + 8;
-const TEXT_Y = BOX.y + 6;
 const BLIP_EVERY = 3;                       // letters between blips
 const PUNCTUATION_PAUSE_MS = { '.': 160, '!': 160, '?': 160, ',': 70 };
 
@@ -36,12 +34,24 @@ export class DialogueBox {
     // Everything sits in one container so it can be shown and hidden together.
     this.container = scene.add.container(0, 0).setVisible(false);
     this.background = scene.add.graphics();
-    this.portrait = scene.add.image(BOX.x + 2, BOX.y + 2, '__DEFAULT').setOrigin(0);
+    this.portrait = scene.add.image(0, 0, '__DEFAULT').setOrigin(0);
     this.nameTab = scene.add.graphics();
-    this.nameText = addText(scene, 0, BOX.y - 10, '');
-    this.body = addText(scene, TEXT_X_WITH_PORTRAIT, TEXT_Y, '');
-    this.nextArrow = scene.add.image(BOX.x + BOX.width - 10, BOX.y + BOX.height - 6, 'next_arrow');
+    this.nameText = addText(scene, 0, 0, '');
+    this.body = addText(scene, 0, 0, '');
+    this.nextArrow = scene.add.image(0, 0, 'next_arrow');
     this.container.add([this.background, this.portrait, this.nameTab, this.nameText, this.body, this.nextArrow]);
+    this.layout(scene.scale.width);
+  }
+
+  // Sizes the box for a screen `screenWidth` game pixels wide, centred.
+  // Called again when the screen size changes (e.g. a phone is rotated).
+  layout(screenWidth) {
+    const width = Math.min(screenWidth - 8, MAX_BOX_WIDTH);
+    this.box = { x: Math.floor((screenWidth - width) / 2), y: BOX_Y, width, height: BOX_HEIGHT };
+    this.textY = this.box.y + 6;
+    this.portrait.setPosition(this.box.x + 2, this.box.y + 2);
+    this.nextArrow.setPosition(this.box.x + this.box.width - 10, this.box.y + this.box.height - 6);
+    if (this.isOpen) this.showLine(this.lines[this.lineIndex], { keepProgress: true });
   }
 
   // Shows every line of a dialogue entry. Resolves once the last line is closed.
@@ -80,7 +90,10 @@ export class DialogueBox {
     if (resolve) resolve();
   }
 
-  showLine(line) {
+  // keepProgress: redraw (after a resize) without restarting the typing.
+  showLine(line, { keepProgress = false } = {}) {
+    const BOX = this.box;
+    const shownBefore = this.shownLetters;
     const isThought = line.type === 'thought';
     const colours = isThought ? COLOURS.thought : COLOURS.speech;
     const speaker = SPEAKERS[line.speaker] ?? { name: line.speaker ?? '', colour: PALETTE.cream };
@@ -93,7 +106,7 @@ export class DialogueBox {
     if (line.portrait && !hasPortrait) console.warn(`Missing portrait "${line.portrait}".`);
     this.portrait.setVisible(hasPortrait);
     if (hasPortrait) this.portrait.setTexture(line.portrait);
-    const textX = hasPortrait ? TEXT_X_WITH_PORTRAIT : TEXT_X_NO_PORTRAIT;
+    const textX = hasPortrait ? BOX.x + PORTRAIT_SIZE + 8 : BOX.x + 8;
 
     // Name tab, for spoken lines only.
     const name = fillPlaceholders(speaker.name);
@@ -109,7 +122,7 @@ export class DialogueBox {
     // Work out the line breaks once, for the full text. Typing then reveals
     // that already-wrapped text, so words never jump to the next line halfway.
     const maxWidth = BOX.x + BOX.width - 8 - textX;
-    this.body.setPosition(textX, TEXT_Y).setTint(colours.text).setMaxWidth(maxWidth).setText(fillPlaceholders(line.text));
+    this.body.setPosition(textX, this.textY).setTint(colours.text).setMaxWidth(maxWidth).setText(fillPlaceholders(line.text));
     this.fullText = this.body.getTextBounds(false).wrappedText || this.body.text;
     this.body.setMaxWidth(0).setText('');
 
@@ -117,10 +130,17 @@ export class DialogueBox {
     this.letterProgress = 0;
     this.waitMs = 0;
     this.nextArrow.setVisible(false);
+    if (keepProgress) {
+      // Re-wrapping can move letters between lines, but the count still matches.
+      this.shownLetters = Math.min(shownBefore, this.fullText.length);
+      this.body.setText(this.fullText.slice(0, this.shownLetters));
+      this.nextArrow.setVisible(!this.isTyping());
+    }
     if (TEXT_SPEEDS[settings.textSpeed] === Infinity) this.finishTyping();
   }
 
   drawBox(colours, dotted) {
+    const BOX = this.box;
     const g = this.background.clear();
     g.fillStyle(colours.fill, colours.alpha).fillRect(BOX.x, BOX.y, BOX.width, BOX.height);
     if (dotted) {
@@ -149,7 +169,7 @@ export class DialogueBox {
     if (!this.isOpen) return;
     if (!this.isTyping()) {
       // Gently bob the "next" arrow.
-      this.nextArrow.y = BOX.y + BOX.height - 6 + (Math.floor(time / 300) % 2);
+      this.nextArrow.y = this.box.y + this.box.height - 6 + (Math.floor(time / 300) % 2);
       return;
     }
 

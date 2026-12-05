@@ -3,6 +3,7 @@
 
 import * as Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
+import { centreStandardLayout } from '../systems/Screen.js';
 import { PALETTE } from '../data/palette.js';
 import { CHARACTER_SHEETS, MAPS, PORTRAITS, UI_IMAGES, DIALOGUE_FILE, OBJECTIVES_FILE, propTextureKey } from '../data/assets.js';
 import { createCharacterAnimations } from '../systems/CharacterAnimations.js';
@@ -17,6 +18,7 @@ export class PreloadScene extends Phaser.Scene {
   }
 
   preload() {
+    centreStandardLayout(this);
     this.drawLoadingBar();
 
     for (const key of CHARACTER_SHEETS) {

@@ -4,11 +4,13 @@
 
 import * as Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
+import { centreStandardLayout } from '../systems/Screen.js';
 import { PALETTE } from '../data/palette.js';
 import { addText } from './text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 
 export function showPlaceholderScreen(scene, title, note) {
+  centreStandardLayout(scene);
   fadeIn(scene);
   scene.add.rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, PALETTE.plumDark).setOrigin(0);
   addText(scene, GAME_WIDTH / 2, 70, title, { origin: 0.5, colour: PALETTE.amber });

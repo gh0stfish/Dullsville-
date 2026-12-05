@@ -4,6 +4,9 @@
 // scaled up by a whole number to fit the browser window.
 export const GAME_WIDTH = 320;
 export const GAME_HEIGHT = 180;
+// Wide screens (e.g. phones held sideways) see up to this many pixels across
+// instead of black bars. Scenes read the current width from this.scale.width.
+export const MAX_GAME_WIDTH = 400;
 
 export const TILE_SIZE = 16;
 

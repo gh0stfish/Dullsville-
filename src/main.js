@@ -1,9 +1,10 @@
 // Entry point: creates the Phaser game with the brief's settings (section 4).
 
 import * as Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, DEBUG_ALLOWED } from './config.js';
+import { DEBUG_ALLOWED } from './config.js';
 import { DebugOverlay } from './systems/DebugOverlay.js';
 import { touchControls } from './systems/TouchControls.js';
+import { computeFit, fitGame, enableFullscreenOnFirstTap } from './systems/Screen.js';
 
 import { BootScene } from './scenes/BootScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
@@ -18,6 +19,11 @@ import { TitleRevealScene } from './scenes/TitleRevealScene.js';
 import { UIScene } from './scenes/UIScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
 
+function pickInitialSize() {
+  const { width, height, zoom } = computeFit();
+  return { width, height, zoom };
+}
+
 const config = {
   type: Phaser.WEBGL,
   backgroundColor: '#000000',
@@ -26,12 +32,10 @@ const config = {
   scale: {
     parent: 'game-container',
     fullscreenTarget: 'game-container',
-    width: GAME_WIDTH,
-    height: GAME_HEIGHT,
-    // NONE + MAX_ZOOM = scale up by the largest WHOLE number that fits the window,
-    // so every game pixel becomes an exact square of screen pixels.
+    // Size and zoom come from src/systems/Screen.js: the largest size that keeps
+    // every game pixel an exact square of real screen pixels.
+    ...pickInitialSize(),
     mode: Phaser.Scale.NONE,
-    zoom: Phaser.Scale.MAX_ZOOM,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   physics: {
@@ -48,15 +52,16 @@ const config = {
 
 const game = new Phaser.Game(config);
 
-// Re-pick the whole-number zoom whenever the window size changes
-// (this also covers fullscreen, and turning a phone sideways).
-const refit = () => game.scale.setMaxZoom();
+// Re-fit whenever the window size changes (this also covers fullscreen,
+// and turning a phone sideways).
+const refit = () => fitGame(game);
 window.addEventListener('resize', refit);
 window.addEventListener('orientationchange', () => setTimeout(refit, 200));
 if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
 
 // On-screen joystick and buttons (only shown on touch screens).
 touchControls.init();
+enableFullscreenOnFirstTap(() => touchControls.isTouchDevice);
 
 // Install the service worker (sw.js), which makes browsers check for a newer
 // version of every file instead of using an old saved copy. See sw.js for why.
