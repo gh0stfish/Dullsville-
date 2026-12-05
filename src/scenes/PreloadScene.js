@@ -1,0 +1,43 @@
+// Loads every prologue asset while showing a progress bar, then creates the
+// animations everything else relies on.
+
+import * as Phaser from 'phaser';
+import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
+import { PALETTE } from '../data/palette.js';
+import { CHARACTER_SHEETS, MAPS } from '../data/assets.js';
+import { createCharacterAnimations } from '../systems/CharacterAnimations.js';
+import { addText } from '../ui/text.js';
+
+const BAR_WIDTH = 160;
+const BAR_HEIGHT = 6;
+
+export class PreloadScene extends Phaser.Scene {
+  constructor() {
+    super('PreloadScene');
+  }
+
+  preload() {
+    this.drawLoadingBar();
+
+    for (const key of CHARACTER_SHEETS) {
+      this.load.spritesheet(key, `assets/sprites/${key}.png`, { frameWidth: 16, frameHeight: 32 });
+    }
+    this.load.image('tiles', 'assets/tilesets/placeholder-tiles.png');
+    for (const [key, path] of Object.entries(MAPS)) this.load.tilemapTiledJSON(key, path);
+  }
+
+  drawLoadingBar() {
+    const x = (GAME_WIDTH - BAR_WIDTH) / 2;
+    const y = GAME_HEIGHT / 2;
+    addText(this, GAME_WIDTH / 2, y - 14, 'Loading...', { origin: 0.5, colour: PALETTE.greyLight });
+    this.add.rectangle(x - 1, y - 1, BAR_WIDTH + 2, BAR_HEIGHT + 2).setOrigin(0).setStrokeStyle(1, PALETTE.greyDark);
+    const fill = this.add.rectangle(x, y, 0, BAR_HEIGHT, PALETTE.amber).setOrigin(0);
+    // `progress` goes from 0 to 1 as files finish loading.
+    this.load.on('progress', (progress) => { fill.width = BAR_WIDTH * progress; });
+  }
+
+  create() {
+    for (const key of CHARACTER_SHEETS) createCharacterAnimations(this, key);
+    this.scene.start('MainMenuScene');
+  }
+}

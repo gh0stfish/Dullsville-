@@ -1,0 +1,36 @@
+GIMP Palette
+Name: Dullsville (Endesga 32)
+Columns: 8
+#
+190  74  47	brick
+215 118  67	rust
+234 212 170	paper
+228 166 114	skin
+184 111  80	skinShadow
+115  62  57	brownDark
+ 62  39  49	plum
+162  38  51	redDark
+228  59  68	red
+247 118  34	orange
+254 174  52	amber
+254 231  97	yellow
+ 99 199  77	green
+ 62 137  72	greenMid
+ 38  92  66	greenDark
+ 25  60  62	teal
+ 18  78 137	blueDark
+  0 153 219	blue
+ 44 232 245	cyan
+255 255 255	white
+192 203 220	greyLight
+139 155 180	grey
+ 90 105 136	greyDark
+ 58  68 102	navy
+ 38  43  68	navyDark
+ 24  20  37	black
+255   0  68	magenta
+104  56 108	purple
+181  80 136	pink
+246 117 122	salmon
+232 183 150	peach
+194 133 105	tan

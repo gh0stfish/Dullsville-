@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dullsville — Prologue</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #000; overflow: hidden; }
+    /* The game canvas is centred in this box; the black around it is the letterbox. */
+    #game-container { width: 100vw; height: 100vh; }
+    /* Keep pixels sharp when the canvas is scaled up. */
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    noscript { color: #fff; font-family: sans-serif; display: block; padding: 2em; }
+  </style>
+  <!-- The import map lets every file write `import ... from 'phaser'`.
+       Phaser 4 is stored in /lib so the game runs without a build step or internet. -->
+  <script type="importmap">
+    { "imports": { "phaser": "./lib/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+  <noscript>Dullsville needs JavaScript to run.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "dullsville",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dullsville — prologue. A 2D pixel-art detective adventure for the browser (Phaser 4).",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "assets": "node tools/make-placeholder-assets.mjs"
+  }
+}

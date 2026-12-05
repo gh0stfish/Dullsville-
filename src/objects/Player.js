@@ -1,0 +1,56 @@
+// The protagonist: the only playable character in the prologue.
+//
+// The player only knows how to walk and face a direction. What happens when
+// he walks somewhere (dialogue, cutscenes...) is decided by the scene.
+
+import * as Phaser from 'phaser';
+import { PLAYER_SPEED } from '../config.js';
+
+// The collision box covers only the feet, so the head and body can overlap
+// things "behind" him (like the top of a shelf) — normal for top-down games.
+const FEET = { width: 10, height: 6, offsetX: 3, offsetY: 26 };
+
+export class Player extends Phaser.Physics.Arcade.Sprite {
+  constructor(scene, x, y, sheetKey = 'player') {
+    super(scene, x, y, sheetKey, 0);
+    this.sheetKey = sheetKey;
+    this.facing = 'down';
+
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+
+    // (x, y) is where his feet touch the floor, which makes spawn points
+    // and depth sorting line up with the map.
+    this.setOrigin(0.5, 1);
+    this.body.setSize(FEET.width, FEET.height);
+    this.body.setOffset(FEET.offsetX, FEET.offsetY);
+    this.setCollideWorldBounds(true);
+
+    this.play(`${sheetKey}-idle-down`);
+  }
+
+  // Call every frame with a direction from MovementInput (or null to stop).
+  move(direction) {
+    const velocity = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[direction] ?? [0, 0];
+    this.setVelocity(velocity[0] * PLAYER_SPEED, velocity[1] * PLAYER_SPEED);
+
+    if (direction) {
+      this.facing = direction;
+      this.play(`${this.sheetKey}-walk-${direction}`, true);  // true = don't restart if already playing
+    } else {
+      this.play(`${this.sheetKey}-idle-${this.facing}`, true);
+    }
+
+    // Lower on screen = drawn in front. Using y as depth does this automatically.
+    this.setDepth(this.y);
+  }
+
+  stop() {
+    this.move(null);
+  }
+
+  faceDirection(direction) {
+    this.facing = direction;
+    this.play(`${this.sheetKey}-idle-${direction}`, true);
+  }
+}
