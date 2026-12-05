@@ -58,6 +58,12 @@ if (window.visualViewport) window.visualViewport.addEventListener('resize', refi
 // On-screen joystick and buttons (only shown on touch screens).
 touchControls.init();
 
+// Install the service worker (sw.js), which makes browsers check for a newer
+// version of every file instead of using an old saved copy. See sw.js for why.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch((error) => console.warn('Service worker not installed:', error));
+}
+
 if (DEBUG_ALLOWED) new DebugOverlay(game);
 
 // Handy for poking at the game from the browser console while developing.

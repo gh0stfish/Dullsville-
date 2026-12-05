@@ -15,6 +15,14 @@ npm start            # then open http://localhost:8080/
 Any static server works too, for example the **Live Server** extension in VS Code.
 There is no build step: Phaser 4.2.1 is stored in `lib/` and loaded through an import map in `index.html`.
 
+## Updates on GitHub Pages
+
+GitHub Pages tells browsers they may keep files for 10 minutes, so right after a merge people could still get
+the old game. `sw.js` (a service worker, installed by `src/main.js`) fixes that: from the second visit on, the
+browser checks for a newer copy of every file each time the game loads. The **build label** in the top-right
+corner of the main menu (`BUILD_LABEL` in `src/config.js`) shows which version loaded. The very first visit after
+this was added can still be up to 10 minutes old, once.
+
 ## Controls (so far)
 
 | Key | Action |
