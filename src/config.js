@@ -46,7 +46,7 @@ export const DEBUG_ALLOWED = isLocalhost || hasDebugParam;
 // Shown small in the corner of the main menu, so you can tell which build a
 // browser has loaded (GitHub Pages can serve an old copy for a few minutes).
 // Update it whenever a milestone is finished.
-export const BUILD_LABEL = 'Build: milestone 11.2';
+export const BUILD_LABEL = 'Build: milestone 11.3';
 
 // The studio name on the splash screen before the main menu. [TBD] Change it
 // to your studio's real name; the logo is assets/ui/studio_logo.png.

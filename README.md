@@ -47,7 +47,9 @@ Tapping the dialogue box also moves it on. The page blocks pinch-zoom and scroll
 like an app.
 
 **Install it like an app** for true fullscreen with no browser bars (and an icon on the home screen):
-- Android / Chrome / Edge: choose **Install (play fullscreen)** on the main menu (it appears when the browser allows it).
+- Android / Chrome / Edge: on your first tap (or click, or key press) Chrome shows its own **Install app** popup.
+  Say no and it won't ask again for 3 days; you can still install from Chrome's menu (**Add to Home screen**
+  or **Install app**). Chrome only offers this on the real site (https), and not once it's installed.
 - iPhone / iPad: in Safari tap **Share**, then **Add to Home Screen**. The main menu shows this hint on iPhones.
 
 The app name and icons are in `manifest.webmanifest` and `assets/icons/` (made by `npm run assets`,

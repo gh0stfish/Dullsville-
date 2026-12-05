@@ -10,6 +10,7 @@
 // the sides. Normal 16:9 screens see the standard 320x180.
 
 import { GAME_HEIGHT, GAME_WIDTH, MAX_GAME_WIDTH } from '../config.js';
+import { offerInstall } from './Install.js';
 
 // Works out the game size and zoom for the current window.
 export function computeFit() {
@@ -43,6 +44,9 @@ export function fitGame(game) {
 // can use "Add to Home Screen" instead.
 export function enableFullscreenOnFirstTap(isTouchDevice) {
   const goFullscreen = () => {
+    // The first tap may show Chrome's install popup instead (see Install.js);
+    // fullscreen then waits for the next tap.
+    if (isTouchDevice() && offerInstall()) return;
     if (!isTouchDevice() || document.fullscreenElement || !document.fullscreenEnabled) return;
     // The whole page, so the on-screen buttons (outside the game canvas) come too.
     document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })
