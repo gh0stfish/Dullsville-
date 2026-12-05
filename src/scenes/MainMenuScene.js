@@ -1,23 +1,38 @@
 // TEMPORARY main menu for the early milestones: lets you reach the test room
 // and every scene stub. The real menu (New Game / Continue / Settings, browser
 // audio unlock) is built in milestone 11.
+//
+// Behind the menu: the city at night, two streetlights... and sometimes a
+// figure in a coat under one of them. Move the mouse (or tap) near him and
+// the light flickers; when it comes back, he's gone. He turns up again later.
 
 import * as Phaser from 'phaser';
-import { BUILD_LABEL, GAME_WIDTH } from '../config.js';
+import { BUILD_LABEL, GAME_WIDTH, DEPTH } from '../config.js';
 import { PALETTE } from '../data/palette.js';
+import { propTextureKey, propGlowKey } from '../data/assets.js';
 import { addText } from '../ui/text.js';
 import { fadeIn, fadeToScene } from '../systems/SceneTransition.js';
 import { gameState } from '../systems/GameState.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { centreStandardLayout } from '../systems/Screen.js';
+import { canInstall, promptInstall, onInstallChange, needsIosInstallHint } from '../systems/Install.js';
 
 const MENU_ITEMS = [
   { label: 'Test room (movement)', scene: 'TestRoomScene' },
   { label: 'New game (store)', scene: 'StoreScene', newGame: true },
   { label: 'Settings', scene: 'SettingsScene' },
 ];
+const INSTALL_ITEM = { label: 'Install (play fullscreen)', install: true };
 const FIRST_ITEM_Y = 92;
 const ITEM_SPACING = 14;
+
+// The backdrop. Laid out for 320 wide, with extra on both sides for wide screens.
+const GROUND_Y = 170;
+const LAMPS = [{ x: 2, figureX: 26, facing: 'right' }, { x: 266, figureX: 290, facing: 'left' }];
+const FIGURE_TINT = 0x8a8aa0;
+const FIGURE_NOTICE_DISTANCE = 30;      // how close the pointer gets before he's "seen"
+const FIGURE_STAYS_MS = [9000, 16000];  // how long he waits before vanishing by himself
+const FIGURE_AWAY_MS = [5000, 9000];    // how long until he's back
 
 export class MainMenuScene extends Phaser.Scene {
   constructor() {
@@ -29,22 +44,23 @@ export class MainMenuScene extends Phaser.Scene {
     fadeIn(this);
     this.selected = 0;
 
-    addText(this, GAME_WIDTH / 2, 44, 'DULLSVILLE', { origin: 0.5, colour: PALETTE.amber }).setScale(2);
-    addText(this, GAME_WIDTH / 2, 64, 'a town where nothing happens', { origin: 0.5, colour: PALETTE.grey });
+    this.drawBackdrop();
+    this.createFigure();
 
-    this.items = MENU_ITEMS.map((item, i) => {
-      const text = addText(this, GAME_WIDTH / 2, FIRST_ITEM_Y + i * ITEM_SPACING, item.label, { origin: 0.5 });
-      // Mouse: hover to select, click to choose.
-      text.setInteractive({ useHandCursor: true });
-      text.on('pointerover', () => this.select(i));
-      text.on('pointerup', () => this.choose());
-      return text;
-    });
-    this.cursor = addText(this, 0, 0, '>', { origin: 0.5, colour: PALETTE.amber });
+    addText(this, GAME_WIDTH / 2, 44, 'DULLSVILLE', { origin: 0.5, colour: PALETTE.amber }).setScale(2).setDepth(10);
+    addText(this, GAME_WIDTH / 2, 64, 'a town where nothing happens', { origin: 0.5, colour: PALETTE.grey }).setDepth(10);
 
-    const help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
-    addText(this, GAME_WIDTH / 2, 166, help, { origin: 0.5, colour: PALETTE.grey });
-    addText(this, GAME_WIDTH - 3, 3, BUILD_LABEL, { origin: [1, 0], colour: PALETTE.greyDark });   // top-right corner
+    this.cursor = addText(this, 0, 0, '>', { origin: 0.5, colour: PALETTE.amber }).setDepth(10);
+    this.buildItems();
+    // Chrome/Edge/Android may offer installation a moment after the page loads.
+    const stopListening = onInstallChange(() => this.buildItems());
+    this.events.once('shutdown', stopListening);
+
+    let help = touchControls.isTouchDevice ? 'Tap to choose' : 'Arrows/WASD + Enter/E, or click';
+    if (needsIosInstallHint()) help = 'Fullscreen: Share, then Add to Home Screen';
+    const helpText = addText(this, GAME_WIDTH / 2, 158, help, { origin: 0.5, colour: PALETTE.silver }).setDepth(10);
+    this.add.rectangle(GAME_WIDTH / 2, 158, Math.ceil(helpText.width) + 10, 11, PALETTE.black, 0.75).setDepth(9);
+    addText(this, GAME_WIDTH - 3, 3, BUILD_LABEL, { origin: [1, 0], colour: PALETTE.greyDark }).setDepth(10);   // top-right corner
     touchControls.setMode('menu');
 
     const keyboard = this.input.keyboard;
@@ -55,8 +71,21 @@ export class MainMenuScene extends Phaser.Scene {
     keyboard.on('keydown-ENTER', () => this.choose());
     keyboard.on('keydown-E', () => this.choose());
     keyboard.on('keydown-SPACE', () => this.choose());
+  }
 
-    this.select(0);
+  // (Re)creates the menu items; the install item only when the browser allows it.
+  buildItems() {
+    this.items?.forEach((text) => text.destroy());
+    this.menu = canInstall() ? [...MENU_ITEMS, INSTALL_ITEM] : MENU_ITEMS;
+    this.items = this.menu.map((item, i) => {
+      const text = addText(this, GAME_WIDTH / 2, FIRST_ITEM_Y + i * ITEM_SPACING, item.label, { origin: 0.5 }).setDepth(10);
+      // Mouse: hover to select, click to choose.
+      text.setInteractive({ useHandCursor: true });
+      text.on('pointerover', () => this.select(i));
+      text.on('pointerup', () => this.choose());
+      return text;
+    });
+    this.select(Math.min(this.selected, this.items.length - 1));
   }
 
   select(index) {
@@ -68,8 +97,108 @@ export class MainMenuScene extends Phaser.Scene {
   }
 
   choose() {
-    const item = MENU_ITEMS[this.selected];
+    const item = this.menu[this.selected];
+    if (item.install) { promptInstall(); return; }
     if (item.newGame) gameState.reset();
     fadeToScene(this, item.scene);
+  }
+
+  // ---------------------------------------------------------------------------
+  // The night-time backdrop
+  // ---------------------------------------------------------------------------
+
+  drawBackdrop() {
+    const left = -80, right = GAME_WIDTH + 80;
+    const g = this.add.graphics();
+    g.fillStyle(PALETTE.plumDark).fillRect(left, 0, right - left, 180);
+    const rng = new Phaser.Math.RandomDataGenerator(['dullsville']);   // same skyline every time
+    for (let i = 0; i < 40; i++) {                                     // stars
+      g.fillStyle(rng.pick([PALETTE.grey, PALETTE.slate, PALETTE.silver])).fillRect(rng.between(left, right), rng.between(2, 90), 1, 1);
+    }
+    // Two rows of buildings: far (darker) and near, with the odd lit window.
+    for (const [colour, minTop, maxTop, litChance] of [[PALETTE.indigo, 96, 122, 0.08], [PALETTE.black, 118, 146, 0.12]]) {
+      for (let x = left; x < right;) {
+        const width = rng.between(18, 40);
+        const top = rng.between(minTop, maxTop);
+        g.fillStyle(colour).fillRect(x, top, width, GROUND_Y - top);
+        for (let wy = top + 4; wy < GROUND_Y - 6; wy += 6) {
+          for (let wx = x + 3; wx < x + width - 3; wx += 5) {
+            if (rng.frac() < litChance) g.fillStyle(rng.pick([PALETTE.amber, PALETTE.butter, PALETTE.navy])).fillRect(wx, wy, 2, 3);
+          }
+        }
+        x += width;
+      }
+    }
+    g.fillStyle(PALETTE.slate).fillRect(left, GROUND_Y, right - left, 180 - GROUND_Y);    // pavement
+    g.fillStyle(PALETTE.greyDark).fillRect(left, GROUND_Y, right - left, 1);
+
+    // Streetlights, each with its own pool of light (so they can flicker).
+    this.lamps = LAMPS.map((lamp) => {
+      this.add.image(lamp.x, GROUND_Y + 2, propTextureKey('streetlight')).setOrigin(0, 1).setDepth(1);
+      const glow = this.add.image(lamp.x, GROUND_Y + 2, propGlowKey('streetlight')).setOrigin(0, 1).setDepth(DEPTH.overlay);
+      const pool = this.add.graphics().setDepth(2).setBlendMode(Phaser.BlendModes.ADD);
+      pool.fillStyle(PALETTE.butter, 0.06).fillTriangle(lamp.x + 16, GROUND_Y - 58, lamp.x - 6, GROUND_Y + 2, lamp.x + 38, GROUND_Y + 2);
+      pool.fillStyle(PALETTE.butter, 0.12).fillEllipse(lamp.x + 16, GROUND_Y + 2, 60, 14);
+      return { ...lamp, parts: [glow, pool] };
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // The figure under the streetlight
+  // ---------------------------------------------------------------------------
+
+  createFigure() {
+    this.figure = this.add.sprite(0, GROUND_Y + 1, 'stranger', 0).setOrigin(0.5, 1).setDepth(3)
+      .setTint(FIGURE_TINT).setVisible(false);
+    this.figureLamp = null;
+    this.time.delayedCall(2500, () => this.figureAppears());
+
+    // Looking at him (bringing the pointer near) makes him go.
+    const check = (pointer) => {
+      if (!this.figure.visible || this.figure.alpha < 0.5) return;
+      const distance = Phaser.Math.Distance.Between(pointer.worldX, pointer.worldY, this.figure.x, this.figure.y - 16);
+      if (distance < FIGURE_NOTICE_DISTANCE) this.figureVanishes();
+    };
+    this.input.on('pointermove', check);
+    this.input.on('pointerdown', check);
+  }
+
+  figureAppears() {
+    if (this.figure.visible) return;
+    const lamp = Phaser.Math.RND.pick(this.lamps);
+    const pointer = this.input.activePointer;
+    // Never right where the player is looking.
+    if (Phaser.Math.Distance.Between(pointer.worldX, pointer.worldY, lamp.figureX, GROUND_Y - 16) < FIGURE_NOTICE_DISTANCE * 2) {
+      this.time.delayedCall(2000, () => this.figureAppears());
+      return;
+    }
+    this.figureLamp = lamp;
+    this.figure.setPosition(lamp.figureX, GROUND_Y + 1).setAlpha(0).setVisible(true);
+    this.figure.play(`stranger-idle-${lamp.facing}`);
+    this.tweens.add({ targets: this.figure, alpha: 1, duration: 1500 });
+    this.leaveTimer = this.time.delayedCall(Phaser.Math.Between(...FIGURE_STAYS_MS), () => this.figureVanishes());
+  }
+
+  // The light above him flickers; when it steadies, he's gone.
+  figureVanishes() {
+    if (this.vanishing || !this.figure.visible) return;
+    this.vanishing = true;
+    this.leaveTimer?.remove();
+    const parts = this.figureLamp.parts;
+    const steps = [80, 60, 120, 50, 200];
+    let delay = 0;
+    steps.forEach((ms, i) => {
+      delay += ms;
+      this.time.delayedCall(delay, () => {
+        const on = i % 2 === 1;
+        parts.forEach((p) => p.setVisible(on));
+        if (i === steps.length - 1) this.figure.setVisible(false);
+      });
+    });
+    this.time.delayedCall(delay + 260, () => {
+      parts.forEach((p) => p.setVisible(true));
+      this.vanishing = false;
+      this.time.delayedCall(Phaser.Math.Between(...FIGURE_AWAY_MS), () => this.figureAppears());
+    });
   }
 }

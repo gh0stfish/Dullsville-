@@ -31,6 +31,7 @@ this was added can still be up to 10 minutes old, once.
 | E / Space | Examine or talk (when the **E** prompt shows); next line of dialogue |
 | Enter / E / Space, or click | Choose a menu item |
 | Esc / P | Back to the main menu (until the pause menu exists) |
+| N / Tab | Open or close the notebook |
 | ` (backquote) or F2 | Debug overlay |
 
 ### Phones and tablets
@@ -40,9 +41,19 @@ portrait). On a touch device the game shows:
 - a **joystick**: put your thumb anywhere on the left part of the screen and drag
 - an **E button** (bottom right): examine, talk and move the dialogue on. It lights up when something is in reach
 - a **II button** (top right): pause (for now, back to the main menu)
+- a **notebook button** (next to pause): open the notebook
 
 Tapping the dialogue box also moves it on. The page blocks pinch-zoom and scrolling so the game behaves
-like an app. To try it on your own phone, run `npm start` on your computer and open
+like an app.
+
+**Install it like an app** for true fullscreen with no browser bars (and an icon on the home screen):
+- Android / Chrome / Edge: choose **Install (play fullscreen)** on the main menu (it appears when the browser allows it).
+- iPhone / iPad: in Safari tap **Share**, then **Add to Home Screen**. The main menu shows this hint on iPhones.
+
+The app name and icons are in `manifest.webmanifest` and `assets/icons/` (made by `npm run assets`,
+see `tools/art/branding.mjs`).
+
+To try it on your own phone, run `npm start` on your computer and open
 `http://<your computer's IP>:8080/` on the phone (same Wi-Fi), or use the GitHub Pages address once deployed.
 
 ## Dialogue
@@ -90,6 +101,14 @@ src/ui/                  dialogue box, text and screen helpers
 assets/                  sprites, tilesets, maps (Tiled JSON), fonts, palette, audio
 tools/                   dev-only scripts: placeholder art generator, local server
 ```
+
+## Studio splash and title screen
+
+Before the main menu, a short splash shows the studio logo (`assets/ui/studio_logo.png`) and name
+(`STUDIO_NAME` in `src/config.js`, **[TBD]**: change it to your studio's name). Any key or tap skips it.
+
+The main menu sits over the city at night. Sometimes a figure in a coat stands under one of the
+streetlights; move the mouse (or tap) near him and the light flickers... and he's gone. He comes back later.
 
 ## Story placeholders
 

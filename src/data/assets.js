@@ -44,7 +44,7 @@ export const PORTRAITS = [
 ];
 
 // Interface images: assets/ui/<key>.png
-export const UI_IMAGES = ['prompt_e', 'next_arrow'];
+export const UI_IMAGES = ['prompt_e', 'next_arrow', 'studio_logo'];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';
 export const OBJECTIVES_FILE = 'src/data/objectives.json';
