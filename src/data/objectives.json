@@ -13,6 +13,24 @@
   "go_home": "Walk home (end of the street)",
   "open_box": "Open the cereal box (kitchen table)",
   "examine_box": "Look inside the box",
+  "ch1_go_to_bed": "Go to bed (the bedroom)",
+  "ch1_get_off": "Get off the train (door at the end)",
+  "ch1_check_map": "Look at the map on the bench",
+  "ch1_go_to_motel": "Go to the motel (see the town map)",
+  "ch1_ask_reception": "Ask for a room at the reception desk",
+  "ch1_fix_power": {
+    "text": "Restore electricity to the motel room",
+    "checklist": [
+      { "flag": "panelFound", "text": "Find the electrical panel" },
+      { "flag": "faultFound", "text": "Find the problem" },
+      { "flag": "wireFixed", "text": "Repair it" },
+      { "flag": "powerRestored", "text": "Restore power" }
+    ]
+  },
+  "ch1_back_to_reception": "Return to reception",
+  "ch1_go_to_room": "Go to your room (Room 3)",
+  "ch1_settle_in": "Look around the room",
+  "ch1_answer_door": "Answer the door",
   "close_store": {
     "text": "Close up the store",
     "checklist": [

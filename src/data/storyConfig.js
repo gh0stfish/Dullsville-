@@ -12,6 +12,7 @@ export const STORY = {
   managerName: 'Manager',      // [TBD]
   cityName: 'the city',        // [TBD]
   storeName: 'QuikStop',       // [TBD]
+  officerName: 'Hayes',        // [TBD] the Dullsville police officer (chapter 1, sequence 2)
   // The mysterious man has no name on purpose (decided, not TBD).
   strangerLabel: '???',
 };

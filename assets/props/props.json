@@ -1230,5 +1230,197 @@
   "base": 34,
   "wall": false,
   "glow": false
+ },
+ {
+  "name": "town_map_folded",
+  "width": 10,
+  "height": 7,
+  "base": 7,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "town_motel_office",
+  "width": 56,
+  "height": 46,
+  "base": 22,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "motel_desk",
+  "width": 76,
+  "height": 30,
+  "base": 12,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "motel_key_rack",
+  "width": 30,
+  "height": 18,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_vending",
+  "width": 24,
+  "height": 42,
+  "base": 10,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "motel_chairs",
+  "width": 36,
+  "height": 22,
+  "base": 8,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_leaflets",
+  "width": 14,
+  "height": 28,
+  "base": 6,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_poster",
+  "width": 22,
+  "height": 28,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_side_door",
+  "width": 16,
+  "height": 40,
+  "base": 0,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_sign_electrical",
+  "width": 16,
+  "height": 12,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_breaker_panel",
+  "width": 24,
+  "height": 30,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_junction_box",
+  "width": 22,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_junction_box_fixed",
+  "width": 22,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_workbench",
+  "width": 44,
+  "height": 26,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_water_heater",
+  "width": 18,
+  "height": 36,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_shelf",
+  "width": 30,
+  "height": 36,
+  "base": 8,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_bed",
+  "width": 46,
+  "height": 48,
+  "base": 36,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_nightstand",
+  "width": 18,
+  "height": 26,
+  "base": 8,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "motel_tv",
+  "width": 40,
+  "height": 34,
+  "base": 10,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "motel_room_window",
+  "width": 44,
+  "height": 30,
+  "base": 0,
+  "wall": true,
+  "glow": true
+ },
+ {
+  "name": "motel_painting",
+  "width": 26,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_armchair",
+  "width": 22,
+  "height": 24,
+  "base": 8,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "motel_room_door",
+  "width": 24,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "motel_room_door_open",
+  "width": 24,
+  "height": 16,
+  "base": 0,
+  "wall": true,
+  "glow": false
  }
 ]

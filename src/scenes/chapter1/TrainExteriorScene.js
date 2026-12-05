@@ -6,15 +6,21 @@
 //                    (TrainInteriorScene).
 //   spawn 'arrival'  SCENE 6 (end): the train standing at Dullsville station.
 //                    Todd steps off onto the platform: "What am I doing here?"
-//                    The train pulls away and the sequence ends.
-//   spawn 'arrived'  Continue after the end: Todd on the empty platform,
-//                    then the end card.
+//                    The train pulls away. Then the player has him: there's a
+//                    town map left on a bench. Picking it up opens the paper
+//                    map (TownMapScene): "I need to go to a motel", and the
+//                    motel gets circled. Folding it away ends sequence 1.
+//                    (Then sequence 2 carries straight on: see below.)
+//   spawn 'platform' Continue: Todd on the platform, the map still on the bench.
+//   spawn 'arrived'  (older saves) goes straight on to the town (TownScene).
+//
+// Folding the map away leads straight into sequence 2: the player walks him
+// into town (TownScene, on the same map, from where he is standing).
 
 import * as Phaser from 'phaser';
-import { GAME_HEIGHT, DEPTH } from '../../config.js';
+import { DEPTH } from '../../config.js';
 import { PALETTE } from '../../data/palette.js';
 import { propTextureKey } from '../../data/assets.js';
-import { addText } from '../../ui/text.js';
 import { buildTiledMap } from '../../systems/TiledMap.js';
 import { gameState } from '../../systems/GameState.js';
 import { saveGame } from '../../systems/SaveGame.js';
@@ -22,6 +28,7 @@ import { Audio } from '../../systems/Audio.js';
 import { Sfx } from '../../systems/Sfx.js';
 import { Cinematic } from '../../systems/Cinematic.js';
 import { touchControls } from '../../systems/TouchControls.js';
+import { openTownMap } from '../../systems/TownMap.js';
 import { Player } from '../../objects/Player.js';
 
 const LETTERBOX = 18;
@@ -31,6 +38,8 @@ const OPENING_SPEED = 72;          // pixels per second through the fields
 const TODDS_CAR = 0;               // he gets off from the carriage nearest the station
 const PLATFORM_STEP = 24;          // how far below the track he stands: on the platform paving
 const MORNING = { colour: PALETTE.amber, alpha: 0.12 };   // low sun, early in the day
+// The platform (map pixels): where the player can walk him.
+const PLATFORM = { x: 42 * 16, y: 13 * 16, width: 19 * 16, height: 2 * 16 };
 
 export class TrainExteriorScene extends Phaser.Scene {
   constructor() {
@@ -64,6 +73,7 @@ export class TrainExteriorScene extends Phaser.Scene {
 
     if (this.part === 'opening') this.playOpening();
     else if (this.part === 'arrival') this.playArrival();
+    else if (this.part === 'platform') this.playPlatform();
     else this.playArrived();
   }
 
@@ -154,20 +164,10 @@ export class TrainExteriorScene extends Phaser.Scene {
     this.todd.play('player_coat-walk-down');
     await cine.tween({ targets: this.todd, alpha: 1, y: this.trackY + PLATFORM_STEP, duration: 700, onUpdate: () => this.todd.setDepth(this.todd.y) });
     this.todd.faceDirection('down');
-    await cine.wait(700);
-    // A few steps along the platform, towards the station door.
-    this.todd.play('player_coat-walk-right');
-    await cine.tween({ targets: this.todd, x: doorX + 26, duration: 1300 });
-    this.todd.faceDirection('down');
     // The camera settles on him and the station.
     cam.pan(this.todd.x + 24, this.trackY + 46, 2200, 'Sine.easeInOut');
     await cine.wait(2600);
     await cine.say('ch1_arrival_thought');
-
-    // Checkpoint: arrived in Dullsville (the end of sequence 1).
-    gameState.setFlag('arrivedDullsville');
-    saveGame({ scene: 'TrainExteriorScene', spawn: 'arrived' });
-    cine.ui.showSaving();
 
     // The train pulls out behind him; he stays.
     await cine.wait(800);
@@ -176,67 +176,96 @@ export class TrainExteriorScene extends Phaser.Scene {
     Sfx.trainHorn();
     this.trainSpeed = 0;
     this.trainAccel = 26;
-    await cine.wait(5200);
-    this.showEndCard();
+    await cine.wait(3800);
+    this.startPlatform();
   }
 
-  // Continue after the end: Todd alone on the platform, then the card.
-  async playArrived() {
+  // Continue from the platform checkpoint: the train has gone.
+  async playPlatform() {
     Audio.ambience(null, { fade: 500 });
     Audio.music('mus_train', { fade: 2000 });
     this.trainFront = -400;
     this.placeTrain();
-    const doorX = Math.round(this.stopX - (64 + 2 + TODDS_CAR * CAR_SPACING) - 30 + 26);
-    this.todd = new Player(this, doorX, this.trackY + PLATFORM_STEP, 'player_coat');
+    this.footstepSurface = 'pavement';
+    this.todd = new Player(this, Math.round(this.carCentreXAtStop()), this.trackY + PLATFORM_STEP, 'player_coat');
     this.todd.faceDirection('down');
     this.cameras.main.centerOn(this.todd.x + 24, this.trackY + 46);
-    await this.cine.wait(2500);
-    this.showEndCard();
+    await this.cine.wait(1200);
+    this.startPlatform();
   }
 
-  // The letterbox closes like a curtain and the end card comes up (like the
-  // intro's). A key press or tap goes back to the main menu.
-  async showEndCard() {
-    if (this.ending) return;
-    this.ending = true;
+  // Where he steps off: the middle of his carriage while the train is at the platform.
+  carCentreXAtStop() {
+    return this.stopX - (64 + 2 + TODDS_CAR * CAR_SPACING) - 30;
+  }
+
+  // The playable bit: the platform, and the town map someone left on a bench.
+  startPlatform() {
     const cine = this.cine;
-    cine.letterbox(GAME_HEIGHT / 2 + 1, 1600);
-    await cine.wait(1700);
-    Audio.music(null, { fade: 3000 });
-    // The card is drawn in screen space by a second, still camera.
-    const cardCam = this.cameras.add(0, 0, this.scale.width, GAME_HEIGHT);
-    const cx = Math.round(this.scale.width / 2);
-    const card = this.add.container(0, 0).setDepth(DEPTH.overlay + 10);
-    this.cameras.main.ignore(card);
-    for (const child of this.children.list) if (child !== card) cardCam.ignore(child);
-    card.add(this.add.rectangle(0, 0, this.scale.width, GAME_HEIGHT, PALETTE.black).setOrigin(0));
-    const lines = [
-      [72, 'C H A P T E R   O N E', PALETTE.amber],
-      [86, 'The Train', PALETTE.silver],
-      [118, 'To be continued...', PALETTE.grey],
-      [160, touchControls.isTouchDevice ? 'Tap to return to the menu' : 'Press any key for the menu', PALETTE.greyDark],
-    ];
-    cine.ui.setLetterbox(0, 0);
-    lines.forEach(([y, text, colour], i) => {
-      const t = addText(this, cx, y, text, { origin: 0.5, colour }).setAlpha(0);
-      card.add(t);
-      this.tweens.add({ targets: t, alpha: 1, duration: 800, delay: i * 500 });
-      if (i === lines.length - 1) this.tweens.add({ targets: t, alpha: 0.3, duration: 800, yoyo: true, repeat: -1, delay: 2400 });
+    // Checkpoint: arrived in Dullsville.
+    gameState.setFlag('arrivedDullsville');
+    saveGame({ scene: 'TrainExteriorScene', spawn: 'platform' });
+    cine.ui.showSaving();
+
+    // The two platform benches: solid, and the map lies on the nearer one.
+    const benches = this.room.props.filter((p) => p.propName === 'town_bench' && p.getBounds().bottom < PLATFORM.y + PLATFORM.height + 8)
+      .sort((a, b) => Math.abs(a.x - this.todd.x) - Math.abs(b.x - this.todd.x));
+    for (const bench of benches) {
+      const b = bench.getBounds();
+      const block = this.add.zone(b.x, b.y + 5, b.width, b.height - 5).setOrigin(0);
+      this.physics.add.existing(block, true);
+      this.physics.add.collider(this.todd, block);
+    }
+    const bench = benches[0].getBounds();
+    this.mapOnBench = this.add.image(bench.x + 5, bench.y + 10, propTextureKey('town_map_folded'))
+      .setOrigin(0, 1).setDepth(benches[0].depth + 1);
+
+    // He can walk the platform; the camera follows him.
+    this.physics.world.setBounds(PLATFORM.x, PLATFORM.y + 2, PLATFORM.width, PLATFORM.height - 4);
+    this.cameras.main.startFollow(this.todd, true, 0.1, 0.1, -24, -26);   // (a little below and right of him: the station in view)
+    cine.playable(this.todd);
+    cine.interactions.add({
+      // (The E shows under the bench: he stands right above it.)
+      x: bench.x, y: bench.y, width: bench.width, height: bench.height, promptY: bench.bottom + 10,
+      isAvailable: () => this.mapOnBench.visible,
+      onInteract: () => this.pickUpMap(),
     });
-    await cine.wait(1800);
-    const leave = () => {
-      if (this.isTransitioning) return;
-      this.isTransitioning = true;
-      Sfx.uiSelect();
-      for (const cam of this.cameras.cameras) cam.fadeOut(600, 0, 0, 0);
-      this.time.delayedCall(650, () => this.scene.start('MainMenuScene'));
-    };
-    this.input.keyboard.on('keydown', leave);
-    this.input.on('pointerdown', leave);
-    touchControls.setMode('menu');
+    this.todd.faceTowards(bench.centerX, bench.centerY);   // he's noticed it
+    cine.giveControl('ch1_check_map');
+  }
+
+  // For the town map's "you are here" (this scene is on the town map).
+  whereOnTownMap() {
+    return this.todd ? { x: this.todd.x, y: this.todd.y } : null;
+  }
+
+  // He picks up the map and opens it. Folding it away ends the sequence.
+  async pickUpMap() {
+    const cine = this.cine;
+    cine.takeControl({ bars: false });
+    await this.todd.playInteract(400);
+    this.mapOnBench.setVisible(false);
+    gameState.setFlag('hasTownMap');
+    await openTownMap(this, cine.controls, { you: { x: this.todd.x, y: this.todd.y }, firstLook: true });
+    touchControls.setMode('cinematic');
+    this.endSequence();
+  }
+
+  // The end of sequence 1: he knows where he's going. Sequence 2 starts
+  // right away, the player walking him into town from where he stands.
+  async endSequence() {
+    await this.cine.wait(500);
+    await this.cine.fadeOut(400);
+    this.cine.next('TownScene', { spawn: 'platform', at: { x: Math.round(this.todd.x), y: Math.round(this.todd.y) } });
+  }
+
+  // Continue from an older save made at the end of sequence 1: on into town.
+  playArrived() {
+    this.cine.next('TownScene', { spawn: 'from_station' });
   }
 
   update(time, delta) {
+    this.cine.update(time);
     const dt = delta / 1000;
     if (this.trainAccel) this.trainSpeed = Math.min(160, this.trainSpeed + this.trainAccel * dt);
     if (this.trainSpeed) {

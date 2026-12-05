@@ -36,6 +36,17 @@ export const STORY_FLAGS = [
   // Chapter 1, sequence 1: the train.
   'chapter1Started',
   'arrivedDullsville',   // got off the train at Dullsville station
+  'hasTownMap',          // picked up the paper town map at the station (M opens it)
+  // Chapter 1, sequence 2: the motel.
+  'officerNoticedTodd',  // the officer in town recognised him (and got held up)
+  'metReceptionist',     // asked for a room
+  'panelFound',          // found the breaker panel in the electrical room
+  'faultFound',          // Room 3's breaker tripped again: something's wrong on the line
+  'hasScrewdriver',      // from the toolbox on the workbench
+  'wireFixed',           // screwed the loose wire back in (Room 3's junction box)
+  'powerRestored',       // Room 3's breaker stays on
+  'hasRoomKey',          // the receptionist gave him Room 3's key
+  'officerVisited',      // the officer knocked on Room 3's door
 ];
 
 class GameState extends Phaser.Events.EventEmitter {

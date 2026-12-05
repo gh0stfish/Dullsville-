@@ -93,6 +93,7 @@ function drawBrows(img, look, style) {
   const L = [17, 18, 19, 20], R = [27, 28, 29, 30];
   if (style === 'flat') { L.forEach((x) => img.setPixel(x, 19, c)); R.forEach((x) => img.setPixel(x, 19, c)); }
   if (style === 'raised') { L.forEach((x, i) => img.setPixel(x, i === 0 || i === 3 ? 18 : 17, c)); R.forEach((x, i) => img.setPixel(x, i === 0 || i === 3 ? 18 : 17, c)); }
+  if (style === 'worried') { L.forEach((x, i) => img.setPixel(x, 19 - Math.floor(i / 2), c)); R.forEach((x, i) => img.setPixel(x, 18 + Math.floor(i / 2), c)); }
   if (style === 'raisedLeft') { L.forEach((x, i) => img.setPixel(x, 17 + (i > 1 ? 0 : 1), c)); R.forEach((x) => img.setPixel(x, 20, c)); }
   if (style === 'frown') { L.forEach((x, i) => img.setPixel(x, 18 + Math.floor(i / 2), c)); R.forEach((x, i) => img.setPixel(x, 19 - Math.floor(i / 2), c)); }
 }
@@ -104,9 +105,9 @@ function drawEyes(img, look, style) {
       img.fillRect(left, 21, 3, 3, C.cream); img.setPixel(left + 1, 22, C.black);
     } else {
       img.fillRect(left, 22, 3, 2, C.cream);
-      const pupil = style === 'side' ? left + 2 : left + 1;
+      const pupil = style === 'side' || style === 'sideTired' ? left + 2 : left + 1;
       img.vLine(pupil, 22, 2, C.black);
-      if (style === 'tired') img.hLine(left, 21, 3, skinShadow);  // heavy eyelids
+      if (style === 'tired' || style === 'sideTired') img.hLine(left, 21, 3, skinShadow);  // heavy eyelids
     }
     if (look.eyeBags) img.hLine(left, 25, 3, skinShadow);
   }
@@ -118,7 +119,21 @@ function drawMouth(img, look, style) {
   if (style === 'hmm') { img.hLine(24, 29, 3, lip); img.setPixel(27, 28, lip); }
   if (style === 'open') { img.fillRect(22, 28, 4, 3, C.plumDark); img.hLine(22, 28, 4, lip); }
   if (style === 'frown') { img.hLine(22, 29, 4, lip); img.setPixel(21, 30, lip); img.setPixel(26, 30, lip); }
+  if (style === 'grin') { img.fillRect(21, 28, 6, 2, C.cream); img.hLine(21, 30, 6, lip); img.setPixel(20, 28, lip); img.setPixel(27, 28, lip); }
+  if (style === 'wavy') { img.setPixel(22, 29, lip); img.setPixel(23, 28, lip); img.setPixel(24, 29, lip); img.setPixel(25, 28, lip); }
   if (style === 'smile') { img.hLine(22, 29, 4, lip); img.setPixel(21, 28, lip); img.setPixel(26, 28, lip); }
+}
+
+// A peaked police cap over the hair.
+function drawCap(img, look) {
+  const cap = look.cap, dark = shadowOf(cap);
+  for (let y = 6; y <= 14; y++) for (let x = 12; x <= 35; x++) {
+    const half = headHalfWidth(Math.max(y, 11)) + 2;
+    if (Math.abs(x + 0.5 - CX - 0.5) <= half) img.setPixel(x, y, x > CX + 6 ? dark : cap);
+  }
+  img.hLine(12, 14, 24, C.black);                       // the band
+  for (let x = 13; x <= 34; x++) img.setPixel(x, 15, dark);   // the peak
+  img.fillRect(22, 9, 3, 3, C.butter);                  // the badge on the front
 }
 
 function drawStubble(img, look) {
@@ -142,6 +157,10 @@ const EXPRESSIONS = {
   shocked:  { brows: 'raised', eyes: 'wide', mouth: 'open' },
   annoyed:  { brows: 'frown', eyes: 'normal', mouth: 'frown' },
   friendly: { brows: 'flat', eyes: 'normal', mouth: 'smile' },
+  // Chapter 1, sequence 2.
+  confused: { brows: 'worried', eyes: 'normal', mouth: 'wavy' },
+  excited:  { brows: 'raised', eyes: 'wide', mouth: 'grin' },
+  bored:    { brows: 'flat', eyes: 'sideTired', mouth: 'flat' },   // eyes on her phone
 };
 
 const LOOKS = {
@@ -150,14 +169,19 @@ const LOOKS = {
   protagonist_coat: { skin: C.skin, hair: C.slate, greyTemples: true, top: C.navy, eyeBags: true },
   manager: { skin: C.amber, hair: C.brown, parting: true, top: C.butter, tie: C.red },
   customer: { skin: C.skin, hair: C.amber, longHair: true, top: C.mauve },
+  // Chapter 1, sequence 2: the motel receptionist and the town's police officer.
+  receptionist: { skin: C.skin, hair: C.orchid, longHair: true, top: C.red },
+  officer: { skin: C.amber, hair: C.brown, top: C.blue, tie: C.navy, cap: C.navy },
 };
 
 // Which expressions each character needs (brief: protagonist needs at least 3).
 export const PORTRAITS = {
   protagonist: ['neutral', 'thinking', 'shocked'],
-  protagonist_coat: ['neutral', 'thinking'],
+  protagonist_coat: ['neutral', 'thinking', 'shocked', 'confused'],
   manager: ['neutral', 'annoyed'],
   customer: ['friendly'],
+  receptionist: ['bored', 'annoyed', 'shocked', 'friendly'],
+  officer: ['neutral', 'excited'],
 };
 
 export function makePortrait(speaker, expressionName) {
@@ -167,6 +191,7 @@ export function makePortrait(speaker, expressionName) {
   drawShoulders(img, look);
   drawNeckAndHead(img, look);
   drawHair(img, look);
+  if (look.cap) drawCap(img, look);
   drawBrows(img, look, expression.brows);
   drawEyes(img, look, look.eyeBags && expression.eyes === 'normal' ? 'tired' : expression.eyes);
   drawMouth(img, look, expression.mouth);

@@ -375,6 +375,11 @@ export const CHARACTERS = {
   civ_night_bags:   { hair: C.blush, skin: C.skin, top: C.orchid, pants: C.plumDark, bags: C.amber },
   civ_night_reader: { hair: C.slate, skin: C.brown, top: C.sage, pants: C.indigo, glasses: true, shoes: C.brown },
   civ_jogger:       { hair: C.amber, skin: C.skin, top: C.cyan, pants: C.black, shoes: C.cream },
+  // Chapter 1, sequence 2 (the motel).
+  // The town's police officer: blue shirt, navy cap and tie, badge.
+  police_officer: { hair: C.brown, skin: C.amber, top: C.blue, cap: C.navy, tie: C.navy, nameTag: true, pants: C.navy, shoes: C.black },
+  // The motel receptionist: young, purple hair, red motel polo with a name tag.
+  receptionist: { hair: C.orchid, skin: C.skin, top: C.red, longHair: true, nameTag: true, pants: C.indigo, shoes: C.cream },
 };
 
 // ---------------------------------------------------------------------------

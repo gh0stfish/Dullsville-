@@ -5,8 +5,9 @@
 //                     window, he drifts back to last night (FlashbackScene).
 //   spawn 'arriving'  SCENE 6: woken from the dream by the station chime.
 //                     "Dullsville station". The train slows and stops at the
-//                     platform, he gets up and leaves through the door at the
-//                     end of the carriage (then TrainExteriorScene 'arrival').
+//                     platform and he gets up. The player walks him down the
+//                     aisle and opens the door at the end of the carriage
+//                     (then TrainExteriorScene 'arrival').
 //
 // The carriage is one picture (tools/art/train.mjs) with holes for windows;
 // the countryside scrolls past behind it in two layers, far and near.
@@ -114,6 +115,8 @@ export class TrainInteriorScene extends Phaser.Scene {
       this.sun.setAlpha(0.09 - 0.03 * Math.max(0, Math.sin(time / 180)) * this.speedScale);
     }
     if (!this.cameraFree) this.cameras.main.centerOn(this.camBase.x, this.camBase.y + this.camOffset.y);
+    this.cine.update(time);
+    if (this.cine.inControl) this.walker.setDepth(6);     // in the aisle, in front of the seats
   }
 
   // ---------------------------------------------------------------------------
@@ -179,13 +182,15 @@ export class TrainInteriorScene extends Phaser.Scene {
     this.todd.setVisible(false);
     this.walker = new Player(this, SEAT_X(TODDS_BAY) + 7, CAR.floor + 6, 'player_coat');
     this.walker.setDepth(6).faceDirection('right');
-    await cine.wait(600);
-    // Along the aisle to the door at the end of the carriage, the camera following.
+    await cine.wait(400);
+    // The player walks him along the aisle to the door (left and right only:
+    // it's a narrow aisle), the camera following.
     this.cameraFree = true;
     this.cameras.main.startFollow(this.walker, true, 0.08, 0.08, 0, 6);
-    await this.walkTo(DOOR.x - 8);
+    this.physics.world.setBounds(4, CAR.floor + 1, DOOR.x - 6, 8);
+    await this.walkToDoor();
     this.walker.faceDirection('right');
-    await cine.wait(400);
+    await cine.wait(300);
     Sfx.trainDoor();
     await cine.tween({ targets: this.door, x: DOOR.x + DOOR.w + 2, duration: 650, ease: 'Cubic.easeInOut' });
     await cine.wait(300);
@@ -236,22 +241,16 @@ export class TrainInteriorScene extends Phaser.Scene {
     });
   }
 
-  // Walks the standing Todd along the aisle to x.
-  walkTo(x) {
+  // Control goes to the player until he opens the door (E at the door).
+  walkToDoor() {
     return new Promise((resolve) => {
-      const step = () => {
-        if (this.walker.x >= x) {
-          this.walker.stop();
-          this.walker.x = x;
-          this.events.off('update', step);
-          resolve();
-          return;
-        }
-        this.walker.move('right');
-        this.walker.setDepth(6);
-      };
-      this.events.on('update', step);
-      this.events.once('shutdown', () => this.events.off('update', step));
+      this.cine.playable(this.walker);
+      this.cine.directions = ['left', 'right'];
+      this.cine.interactions.add({
+        x: DOOR.x - 4, y: CAR.floor - 6, width: DOOR.w + 4, height: 14, promptY: DOOR.y - 2,
+        onInteract: () => { this.cine.takeControl(); resolve(); },
+      });
+      this.cine.giveControl('ch1_get_off');
     });
   }
 }

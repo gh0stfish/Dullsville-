@@ -7,8 +7,9 @@
 //   He stands at the table:  "was that man in the store JC"
 //   (the man from the store flickers at the edge of the memory, unseen face)
 //   "Can't be JC has been missing for 5 years, ... I should get some sleep"
-//   He crosses the flat to the bedroom, switches off the bedside lamp and
-//   goes to sleep. Then the dream (DreamScene).
+//   Then the player walks him to bed (only the bed can be used: nothing else
+//   in the flat is part of this memory). At the bed he switches off the
+//   bedside lamp and goes to sleep. Then the dream (DreamScene).
 
 import * as Phaser from 'phaser';
 import { DEPTH } from '../../config.js';
@@ -22,11 +23,6 @@ import { Sfx } from '../../systems/Sfx.js';
 import { Cinematic } from '../../systems/Cinematic.js';
 import { Player } from '../../objects/Player.js';
 import { addApartmentLighting } from '../ApartmentScene.js';
-
-// His way to bed: along the front of the living room, through the doorway in
-// the dividing wall, then up beside the bed (map pixels).
-const ROUTE_Y = 125;
-const BEDSIDE = { x: 336, y: 92 };
 
 export class FlashbackScene extends Phaser.Scene {
   constructor() {
@@ -54,6 +50,7 @@ export class FlashbackScene extends Phaser.Scene {
     const start = this.room.getSpawnPoint('stand_at_table');
     this.todd = new Player(this, start.x, start.y, 'player');
     this.todd.faceDirection('up');
+    this.room.addColliders(this.todd);   // the flat's walls and furniture, as in the prologue
     this.cameras.main.startFollow(this.todd, true, 0.06, 0.06);
     this.cameras.main.setFollowOffset(0, 16);
 
@@ -82,13 +79,10 @@ export class FlashbackScene extends Phaser.Scene {
     await cine.wait(700);
     await cine.say('ch1_flashback_sleep');
 
-    // To bed.
-    await cine.wait(600);
-    await this.walk('down', ROUTE_Y);
-    await this.walk('right', BEDSIDE.x);
-    await this.walk('up', BEDSIDE.y);
-    this.todd.faceDirection('right');
-    await cine.wait(500);
+    // To bed: the player walks him there.
+    await cine.wait(400);
+    await this.walkToBed();
+    await cine.wait(400);
     await this.lampOff();
     await cine.wait(600);
     await this.getIntoBed();
@@ -123,24 +117,26 @@ export class FlashbackScene extends Phaser.Scene {
     this.todd.faceDirection('up');
   }
 
-  // Walks in a straight line (no diagonals) until x or y reaches `to`.
-  walk(direction, to) {
+  // The player walks him to the bed; E at the bed and he goes to sleep.
+  walkToBed() {
     return new Promise((resolve) => {
-      const axis = direction === 'left' || direction === 'right' ? 'x' : 'y';
-      const sign = direction === 'right' || direction === 'down' ? 1 : -1;
-      const step = () => {
-        if ((this.todd[axis] - to) * sign >= 0) {
-          this.events.off('update', step);
-          this.todd.stop();
-          this.todd[axis] = to;
+      this.bed = this.room.props.find((p) => p.propName === 'bed');
+      const bounds = this.bed.getBounds();
+      this.cine.playable(this.todd);
+      this.cine.interactions.add({
+        x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height, promptY: bounds.y - 2,
+        onInteract: () => {
+          this.cine.takeControl();
+          this.todd.faceTowards(bounds.centerX, bounds.centerY);
           resolve();
-          return;
-        }
-        this.todd.move(direction);
-      };
-      this.events.on('update', step);
-      this.events.once('shutdown', () => this.events.off('update', step));
+        },
+      });
+      this.cine.giveControl('ch1_go_to_bed');
     });
+  }
+
+  update(time) {
+    this.cine.update(time);
   }
 
   // The little bedside lamp goes out.
@@ -159,7 +155,6 @@ export class FlashbackScene extends Phaser.Scene {
 
   // He lies down: the made bed becomes the bed with him asleep in it.
   async getIntoBed() {
-    this.bed = this.room.props.find((p) => p.propName === 'bed');
     const asleep = this.add.image(this.bed.x, this.bed.y, propTextureKey('bed_sleeping'))
       .setOrigin(this.bed.originX, this.bed.originY).setDepth(this.bed.depth + 0.5).setAlpha(0);
     Sfx.paper();

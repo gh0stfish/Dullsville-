@@ -10,13 +10,26 @@
 // It also gives the scene a pause key (Esc / P, or the II button on phones),
 // with the on-screen joystick hidden ("cinematic" touch mode).
 //
+// Whenever Todd has to walk somewhere, the PLAYER walks him (this is a game):
+//
+//   cine.playable(todd);                          // once: he can be controlled
+//   cine.interactions.add({ ...the bed... });     // the usual E prompts
+//   cine.giveControl('ch1_go_to_bed');            // joystick back, objective shown
+//   // ...the scene's update() calls cine.update(time)...
+//   cine.takeControl();                           // cutscene again
+//
 // If the scene is stopped part-way (e.g. "Quit to Main Menu"), its timers
 // and tweens are thrown away, so a waiting cutscene simply never carries on.
 
 import { Controls } from './Controls.js';
+import { InteractionSystem } from './InteractionSystem.js';
 import { touchControls } from './TouchControls.js';
 import { openPause } from './Pause.js';
+import { openNotebook } from './Notebook.js';
+import { openTownMap } from './TownMap.js';
 import { gameState } from './GameState.js';
+
+const LETTERBOX = 18;   // the bars' height during cutscenes (they go while you play)
 
 export class Cinematic {
   constructor(scene) {
@@ -29,10 +42,20 @@ export class Cinematic {
     this.controls.setEnabled(false);
     touchControls.setMode('cinematic');
     this.controls.on('pause', () => this.pause());
+    this.controls.on('notebook', () => { if (this.inControl) openNotebook(scene, this.controls); });
+    // In town, once he has the paper map. (The scene says where he is on it.)
+    this.controls.on('map', () => {
+      if (this.inControl && gameState.getFlag('hasTownMap')) openTownMap(scene, this.controls, { you: scene.whereOnTownMap?.() ?? null });
+    });
+    this.player = null;
+    this.inControl = false;
+    this.directions = null;   // e.g. ['left', 'right'] in the train's narrow aisle
 
     // The letterbox stays up from one cutscene scene to the next. When a
     // cutscene ends and no other one has started a moment later (e.g. Quit
     // to Main Menu), the bars go away.
+    // (Raised here too, because the end of a playable bit clears the bars.)
+    this.letterbox(LETTERBOX, 800);
     this.ui.cutscenesRunning = (this.ui.cutscenesRunning ?? 0) + 1;
     scene.events.once('shutdown', () => {
       this.ui.cutscenesRunning -= 1;
@@ -44,7 +67,48 @@ export class Cinematic {
     if (this.scene.scene.isPaused()) return;
     openPause(this.scene, this.controls);
     // openPause hands the screen back in "gameplay" mode; a cutscene has no joystick.
-    if (this.scene.scene.isPaused()) this.scene.events.once('resume', () => touchControls.setMode('cinematic'));
+    if (this.scene.scene.isPaused()) this.scene.events.once('resume', () => { if (!this.inControl) touchControls.setMode('cinematic'); });
+  }
+
+  // --- Letting the player walk him -------------------------------------------
+
+  // Makes `player` (a Player) controllable, with E prompts (cine.interactions).
+  playable(player) {
+    this.player = player;
+    this.interactions = new InteractionSystem(this.scene, player, this.controls);
+    return this.interactions;
+  }
+
+  // Hands over control: the bars go, the joystick comes back, and the
+  // objective (an id from objectives.json) shows in the corner.
+  giveControl(objectiveId = null) {
+    this.inControl = true;
+    this.controls.setEnabled(true);
+    touchControls.setMode('gameplay');
+    this.letterbox(0, 600);
+    gameState.setObjective(objectiveId);
+  }
+
+  // Takes control back for the next bit of cutscene.
+  takeControl({ bars = true } = {}) {
+    this.inControl = false;
+    this.controls.setEnabled(false);
+    this.player?.stop();
+    touchControls.setMode('cinematic');
+    if (bars) this.letterbox(LETTERBOX, 600);
+    gameState.setObjective(null);
+  }
+
+  // Call from the scene's update(): walks him with the controls (while the
+  // player has control) and shows the E prompts.
+  update(time) {
+    if (!this.player) return;
+    if (this.inControl) {
+      let direction = this.controls.getDirection();
+      if (direction && this.directions && !this.directions.includes(direction)) direction = null;
+      this.player.move(direction);
+    }
+    this.interactions?.update(time);
   }
 
   wait(ms) {

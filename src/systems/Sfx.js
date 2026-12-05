@@ -69,4 +69,14 @@ export const Sfx = {
   paChime: play('pa_chime', { volume: 0.7 }),
   trainBrake: play('train_brake', { volume: 0.75 }),
   trainDoor: play('train_door', { volume: 0.7 }),
+
+  // Chapter 1: the motel
+  knock: play('knock', { volume: 0.8 }),
+  breaker: play('breaker', { volume: 0.8 }),
+  spark: play('spark', { volume: 0.7 }),
+  phoneBleeps: play('phone_bleeps', { volume: 0.5 }),
+  phoneLose: play('phone_lose', { volume: 0.55 }),
+  keyJingle: play('key_jingle', { volume: 0.7 }),
+  typing: play('typing', { volume: 0.6 }),
+  screwdriver: play('screwdriver', { volume: 0.6 }),
 };

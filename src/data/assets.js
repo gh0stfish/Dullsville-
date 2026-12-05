@@ -21,6 +21,8 @@ export const CHARACTER_SHEETS = [
   // Chapter 1
   'player_coat',     // the protagonist the next day, in his good coat
   'dream_woman',     // the dream (only ever shown as a silhouette)
+  'police_officer',  // sequence 2: the officer who recognises Todd
+  'receptionist',    // sequence 2: the motel receptionist
 ];
 
 // Sitting poses, side view facing right, 16x32 frames: 0 looking ahead,
@@ -34,6 +36,8 @@ export const MAPS = {
   street: 'assets/maps/street.json',
   apartment: 'assets/maps/apartment.json',
   town: 'assets/maps/town.json',
+  motel: 'assets/maps/motel.json',          // chapter 1: reception + electrical room
+  motel_room: 'assets/maps/motel_room.json', // chapter 1: Room 3
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.
@@ -47,9 +51,12 @@ export const propGlowKey = (name) => `prop_${name}_glow`;
 // dialogue.json uses in "portrait", e.g. "manager_neutral".
 export const PORTRAITS = [
   'protagonist_neutral', 'protagonist_thinking', 'protagonist_shocked',
-  'protagonist_coat_neutral', 'protagonist_coat_thinking',
+  'protagonist_coat_neutral', 'protagonist_coat_thinking', 'protagonist_coat_shocked', 'protagonist_coat_confused',
   'manager_neutral', 'manager_annoyed',
   'customer_friendly',
+  // Chapter 1, sequence 2: the motel.
+  'receptionist_bored', 'receptionist_annoyed', 'receptionist_shocked', 'receptionist_friendly',
+  'officer_neutral', 'officer_excited',
 ];
 
 // Interface images: assets/ui/<key>.png
@@ -57,6 +64,10 @@ export const UI_IMAGES = [
   'prompt_e', 'next_arrow', 'studio_logo',
   // The ending (milestone 10): close-ups and the title, from tools/art/closeup.mjs.
   'closeup_box', 'closeup_box_open', 'ticket', 'initials_card', 'flash_silhouette', 'title_logo',
+  // Chapter 1: the paper town map (tools/art/townPaperMap.mjs).
+  'town_map_paper',
+  // Chapter 1: the receptionist's phone game (tools/art/motel.mjs).
+  'phone_repercussion', 'phone_repercussion_lost',
 ];
 
 export const DIALOGUE_FILE = 'src/data/dialogue.json';

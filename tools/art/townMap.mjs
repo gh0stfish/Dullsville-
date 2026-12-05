@@ -26,6 +26,7 @@ import { T } from './tiles.mjs';
 import { MapBuilder } from './mapBuilder.mjs';
 import { PROPS } from './props.mjs';
 import { makeRandom } from './random.mjs';
+import { MOTEL_OFFICE_DOOR } from './motel.mjs';
 
 export const TOWN = { W: 128, H: 96 };
 
@@ -34,6 +35,7 @@ const MAIN_X = 62;                        // Main Street: columns 62-64
 const WEST_X = 20, EAST_X = 105;          // the two avenues
 const STATION_ROAD = 21, ELM = 48, ROUTE9 = 86;   // top row of each street
 const RIVER = { top: 73, bottom: 78 };
+export const PARK = { x: 44, y: 60, w: 40, h: 13 };   // (tiles; also shaded on the paper town map)
 
 export function makeTownMap() {
   const { W, H } = TOWN;
@@ -81,7 +83,7 @@ export function makeTownMap() {
   area(SQ.x1 + 2, 32, W - SQ.x1 - 2, 1, 'town_sidewalk', 'walk');
 
   // --- The park, its pond and the river -------------------------------------------
-  area(44, 60, 40, 13, (x, y) => (hash(x, y) % 9 === 0 ? 'town_grass_flowers' : 'town_grass'), 'park');
+  area(PARK.x, PARK.y, PARK.w, PARK.h, (x, y) => (hash(x, y) % 9 === 0 ? 'town_grass_flowers' : 'town_grass'), 'park');
   // Footpaths across the park.
   area(45, 66, 38, 1, 'town_dirt', 'path');
   area(76, 60, 1, 13, 'town_dirt', 'path');
@@ -132,6 +134,8 @@ export function makeTownMap() {
   for (let i = 0; i < 3; i++) set(MAIN_X + i, STATION_ROAD, 'town_road', 'road');
   // Parking in front of the motel.
   area(67, 82, 10, 3, (x) => (x % 2 ? 'town_road' : 'town_parking'), 'road');
+  // ...and on along to the motel office (chapter 1).
+  area(77, 82, 5, 3, (x) => (x % 2 ? 'town_road' : 'town_parking'), 'road');
 
   // The river last, so it runs under the roads (except on the bridges).
   area(0, RIVER.top, W, 1, 'town_bank_n', 'water');
@@ -161,7 +165,7 @@ export function makeTownMap() {
   };
   const prop = (name) => PROPS.find((p) => p.name === name);
   // Buildings stand on the pavement line ("frontage", in pixels).
-  const row = (frontage, list) => { for (const [name, x] of list) put(name, x, frontage); };
+  const row = (frontage, list) => list.map(([name, x]) => put(name, x, frontage));   // returns what it placed
 
   // Farmland: the barn, the silo and the water tower.
   put('town_barn', 66 * T, 8 * T);
@@ -184,7 +188,7 @@ export function makeTownMap() {
 
   // The north side of the square (facing it, across the pavement).
   const SQUARE_FRONT = 32 * T;
-  row(SQUARE_FRONT, [
+  const squareRow = row(SQUARE_FRONT, [
     ['town_library', 44 * T + 4], ['town_diner', 49 * T + 4], ['town_cinema', 55 * T + 2],
     ['town_hall', 66 * T], ['town_bank', 73 * T + 4], ['town_post_office', 77 * T + 12],
     ['town_house_2', 24 * T + 8], ['town_house_4', 28 * T + 8], ['town_house_big', 33 * T],
@@ -222,7 +226,7 @@ export function makeTownMap() {
 
   // Elm Street, south side: the sheriff, the school and more houses.
   const ELM_FRONT = 59 * T;
-  row(ELM_FRONT, [
+  const elmRow = row(ELM_FRONT, [
     ['town_sheriff', 54 * T + 8], ['town_school', 67 * T], ['town_house_big', 44 * T + 8],
     ['town_house_1', 24 * T + 8], ['town_house_3', 28 * T + 8], ['town_house_5', 32 * T + 8], ['town_house_2', 36 * T + 8],
     ['town_house_6', 2 * T], ['town_house_4', 6 * T + 8], ['town_house_1', 11 * T], ['town_house_3', 15 * T],
@@ -245,10 +249,12 @@ export function makeTownMap() {
   // Between the river and Route 9: the gas station, the motel, a diner of
   // and the last houses and farms.
   const ROUTE_FRONT = (ROUTE9 - 1) * T;
-  put('town_gas_station', 52 * T, ROUTE_FRONT - 20);
+  const gas = put('town_gas_station', 52 * T, ROUTE_FRONT - 20);
   for (const dx of [6, 28, 50]) put('town_gas_pump', 52 * T + dx, ROUTE_FRONT - 2, { keepClear: false });
   const motel = put('town_motel', 68 * T - 4, 82 * T);
   put('town_motel_sign', 76 * T + 4, ROUTE_FRONT);
+  // The motel office, just past the rooms (chapter 1, sequence 2).
+  const office = put('town_motel_office', 78 * T + 2, 82 * T);
   row(ROUTE_FRONT, [
     ['town_house_4', 26 * T], ['town_house_6', 30 * T + 4], ['town_house_2', 34 * T + 8],
     ['town_house_1', 3 * T], ['town_house_5', 8 * T], ['town_house_3', 13 * T],
@@ -308,6 +314,23 @@ export function makeTownMap() {
   m.path('walk_park', [[46 * T, 66 * T + 10], [82 * T, 66 * T + 10]]);
   m.path('walk_main', [[(MAIN_X - 1) * T + 6, 52 * T], [(MAIN_X - 1) * T + 6, 72 * T]]);
   m.point('train_track', 0, 12 * T + 4);   // the rails (the train runs along here)
+
+  // --- For walking around town (chapter 1, TownScene) --------------------------
+  // Nobody walks on the railway.
+  m.collision('railway', { x: 0, y: 11 * T, width: W * T, height: 2 * T });
+  // The station: off the platform, round the east end of the building.
+  m.point('from_station', station.x + station.width + 30, 18 * T);
+  // The motel office door (MotelScene), and Room 3's door (MotelRoomScene; the
+  // window above door 3 is the dark one). Their E prompts are set up in TownScene.
+  m.exit('motel_office', { x: office.x + MOTEL_OFFICE_DOOR.x, y: office.bottom, width: MOTEL_OFFICE_DOOR.w, height: 6 }, 'MotelScene', 'front_door');
+  m.point('from_motel_office', office.x + MOTEL_OFFICE_DOOR.x + MOTEL_OFFICE_DOOR.w / 2, office.bottom + 14);
+  m.point('room_3_door', motel.x + 44, motel.bottom);
+  m.point('from_room_3', motel.x + 44, motel.bottom + 14);
+  // The officer (sequence 2): walking along Station Road's sidewalk when Todd
+  // comes out of the station; the old lady who stops him comes from the east.
+  m.point('officer_start', 40 * T, (STATION_ROAD + 3) * T + 12);
+  m.point('officer_walk_to', 76 * T, (STATION_ROAD + 3) * T + 12);
+  m.point('interceptor_start', 84 * T, (STATION_ROAD + 3) * T + 12);
   m.point('train_stop', station.x + 64, 0);
 
   // Camera stops for the intro (the middle of the screen at each moment).
@@ -331,5 +354,25 @@ export function makeTownMap() {
   cam('shot_final_a', clock.x + 13, 34 * T);
   cam('shot_final_b', clock.x + 13, 40 * T);
   void fountain; void bandstand;
+
+  // Places named on the paper town map (chapter 1; labels in src/data/townMap.js):
+  // the middle of each one, in map pixels.
+  const middle = (p) => [p.x + p.width / 2, (p.top + p.bottom) / 2];
+  const named = (list, name) => list.find((p) => p.name === name);
+  const places = {
+    station: middle(station),
+    diner: middle(named(squareRow, 'town_diner')),
+    town_hall: middle(named(squareRow, 'town_hall')),
+    square: [clock.x + 13, 40 * T],
+    church: middle(church),
+    sheriff: middle(named(elmRow, 'town_sheriff')),
+    school: middle(named(elmRow, 'town_school')),
+    park: [66 * T, 66 * T],
+    river: [34 * T, (RIVER.top + RIVER.bottom + 1) / 2 * T],
+    gas_station: middle(gas),
+    motel: middle(motel),
+  };
+  void office;
+  for (const [name, [x, y]] of Object.entries(places)) m.point(`place_${name}`, Math.round(x), Math.round(y));
   return m.toJSON();
 }

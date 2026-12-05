@@ -5,6 +5,12 @@
   "volume": 0.65,
   "seconds": 24
  },
+ "amb_motel": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 20
+ },
  "amb_store": {
   "kind": "ambience",
   "loop": true,
@@ -16,6 +22,12 @@
   "loop": true,
   "volume": 0.65,
   "seconds": 40
+ },
+ "amb_town": {
+  "kind": "ambience",
+  "loop": true,
+  "volume": 0.65,
+  "seconds": 30
  },
  "amb_train": {
   "kind": "ambience",
@@ -107,6 +119,12 @@
   "volume": 1,
   "seconds": 0.43
  },
+ "breaker": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.33
+ },
  "car_pass": {
   "kind": "sfx",
   "loop": false,
@@ -191,6 +209,18 @@
   "volume": 1,
   "seconds": 0.72
  },
+ "key_jingle": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.59
+ },
+ "knock": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.33
+ },
  "lamp_flicker": {
   "kind": "sfx",
   "loop": false,
@@ -239,17 +269,41 @@
   "volume": 1,
   "seconds": 1.07
  },
+ "phone_bleeps": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.13
+ },
+ "phone_lose": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.39
+ },
  "register": {
   "kind": "sfx",
   "loop": false,
   "volume": 1,
   "seconds": 1.6
  },
+ "screwdriver": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.67
+ },
  "shelf": {
   "kind": "sfx",
   "loop": false,
   "volume": 1,
   "seconds": 0.37
+ },
+ "spark": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.82
  },
  "splash_chime": {
   "kind": "sfx",
@@ -346,6 +400,12 @@
   "loop": false,
   "volume": 1,
   "seconds": 0.55
+ },
+ "typing": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.7
  },
  "ui_back": {
   "kind": "sfx",

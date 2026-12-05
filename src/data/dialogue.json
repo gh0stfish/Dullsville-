@@ -585,7 +585,7 @@
   "_chapter1": "CHAPTER 1, SEQUENCE 1: THE TRAIN. Lines exactly as written in the storyboard.",
 
   "ch1_train_thoughts": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
     "lines": [
       "What am I doing here?",
       "I am looking for JC that's it",
@@ -594,12 +594,12 @@
   },
 
   "ch1_flashback_jc": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
     "lines": ["was that man in the store JC"]
   },
 
   "ch1_flashback_sleep": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
     "lines": ["Can't be JC has been missing for 5 years, the police said he was dead, again there was no body, I should get some sleep"]
   },
 
@@ -619,7 +619,46 @@
   },
 
   "ch1_arrival_thought": {
-    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking",
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
     "lines": ["What am I doing here?"]
-  }
+  },
+  "ch1_map_motel": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
+    "lines": ["I need to go to a motel."]
+  },
+
+  "ch1_rec_demon": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Hold on, hold on. I need to defeat this demon."}]},
+  "ch1_rec_lost": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_shocked", "text": "NOOO! Oh, come on!"}]},
+  "ch1_rec_repercussion": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_friendly", "text": "Have you played Repercussion before?"}, {"speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "What is that?"}, {"speaker": "receptionist", "portrait": "receptionist_annoyed", "text": "Ugh. No taste. Especially with that dressing."}]},
+  "ch1_rec_help": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Anyway, how can I help you?"}]},
+  "ch1_rec_room": {"speaker": "protagonist", "lines": [{"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "I need a room."}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Well, that's unfortunate."}, {"speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "Excuse me?"}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "We're fully booked. There's one room left, but the electricity isn't working."}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Can't someone fix it?"}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Our engineer. Except he's not going to be here any time soon."}]},
+  "ch1_rec_unless": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Unless you know how to fix a light, I can't really help you."}]},
+  "ch1_rec_fixed": {"speaker": "protagonist", "lines": [{"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "The electricity should be working now."}]},
+  "ch1_rec_worked": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_shocked", "text": "Oh! It actually worked."}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "So, about that room..."}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Right. Room's yours."}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "How much?"}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Nothing."}, {"speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "Nothing?"}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Consider it compensation for making you do maintenance work."}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Oh, right, thank-", "interrupt": true}, {"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Take the key and move on."}]},
+  "ch1_rec_enjoy": {"speaker": "receptionist", "lines": [{"speaker": "receptionist", "portrait": "receptionist_bored", "text": "Enjoy your stay."}]},
+  "ch1_panel_tripped": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Room 3's breaker is off."]},
+  "ch1_panel_trips_again": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["It trips straight away. Something on the line is shorting."]},
+  "ch1_panel_still_off": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No point flipping it again until the fault's fixed."]},
+  "ch1_panel_all_on": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Everything's on."]},
+  "ch1_junction_look": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["A junction box for Room 3."]},
+  "ch1_junction_fault": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["A loose wire. That's what keeps tripping it. I need a screwdriver."]},
+  "ch1_junction_fixed": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["That should hold."]},
+  "ch1_toolbox": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["A screwdriver. That'll do."]},
+  "ch1_toolbox_empty": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Nothing else I need."]},
+  "ch1_power_on": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["There. Power's back."]},
+  "ch1_side_door_locked": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Electrical room. Locked."]},
+  "ch1_officer_door": {"speaker": "officer", "lines": [{"speaker": "officer", "portrait": "officer_neutral", "text": "Mr... {protagonistName}?"}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Yes?"}, {"speaker": "officer", "portrait": "officer_excited", "text": "Oh my God. It really is you!"}, {"speaker": "officer", "portrait": "officer_excited", "text": "Sorry. Officer {officerName}, Dullsville police. I've read about every case you ever worked."}, {"speaker": "officer", "portrait": "officer_excited", "text": "Detective of the Year! I had that newspaper cutting on my locker for months."}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "That was a long time ago."}, {"speaker": "officer", "portrait": "officer_excited", "text": "So what brings you to Dullsville? Is it a case? It's a case, isn't it?"}, {"speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "I'm just passing through."}, {"speaker": "officer", "portrait": "officer_neutral", "text": "Right. Of course. Just passing through."}, {"speaker": "officer", "portrait": "officer_excited", "text": "Well, if you need anything at all, you come find me. Anything!"}]},
+  "ch1_officer_after": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["So much for a quick stop."]},
+  "motel_key_rack": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Seven hooks. Six keys gone. Fully booked, apparently."]},
+  "motel_vending": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Half of it is sold out. The other half expired."]},
+  "motel_chairs": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Nobody has ever waited long enough to sit in these."]},
+  "motel_leaflets": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Things to do in Dullsville. It's a short leaflet."]},
+  "motel_poster": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["\"Visit Dullsville.\" I already did."]},
+  "motel_water_heater": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Hot water. Allegedly."]},
+  "motel_shelf": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Spare bulbs, toilet rolls, a box marked \"misc\"."]},
+  "motel_room_bed": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["It'll do. I've slept in worse."]},
+  "motel_room_window": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["The parking lot. Nice view."]},
+  "motel_room_tv": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Twelve channels. Nothing on any of them."]},
+  "motel_room_bathroom": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["It's a bathroom. It works. That's all I need from it."]},
+  "motel_room_phone": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No one to call."]}
 }

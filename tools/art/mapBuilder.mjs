@@ -58,7 +58,7 @@ export class MapBuilder {
     if (index < 0) throw new Error(`No prop named ${name}`);
     const p = PROPS[index];
     this.objects.props.push({ id: this.nextId++, gid: TILES.length + 1 + index, name: '', type: '', x, y: bottomY, width: p.w, height: p.h, rotation: 0, visible: true });
-    return { x, bottom: bottomY, top: bottomY - p.h, width: p.w, base: p.base };
+    return { name, x, bottom: bottomY, top: bottomY - p.h, width: p.w, base: p.base };
   }
 
   // --- Objects -------------------------------------------------------------

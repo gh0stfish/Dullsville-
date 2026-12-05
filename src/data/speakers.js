@@ -12,6 +12,9 @@ export const SPEAKERS = {
   announcer: { name: 'Announcement', colour: PALETTE.silver },
   // Chapter 1's dream: the woman is never named (no name tab at all).
   dreamWoman: { name: '', colour: PALETTE.blush },
+  // Chapter 1, sequence 2: the motel.
+  receptionist: { name: 'Receptionist', colour: PALETTE.orchid },
+  officer: { name: 'Officer {officerName}', colour: PALETTE.cyan },
   // The mysterious man never gets a name (brief section 2).
   stranger: { name: '{strangerLabel}', colour: PALETTE.grey },
 };
