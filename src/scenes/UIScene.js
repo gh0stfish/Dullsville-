@@ -143,19 +143,51 @@ export class UIScene extends Phaser.Scene {
   createObjective() {
     this.objectiveText = addText(this, 7, 5, '', { colour: PALETTE.silver });
     this.objectiveBacking = this.add.rectangle(3, 3, 10, 11, PALETTE.black, 0.55).setOrigin(0);
-    this.objective = this.add.container(0, 0, [this.objectiveBacking, this.objectiveText]).setVisible(false);
+    // An objective can come with a to-do list (e.g. closing up the store):
+    // one line per job, with a box that is ticked when the job is done.
+    this.checklist = this.add.container(0, 0);
+    this.objective = this.add.container(0, 0, [this.objectiveBacking, this.objectiveText, this.checklist]).setVisible(false);
     this.shownObjective = null;
     gameState.on('changed', () => this.refreshObjective());
   }
 
   refreshObjective() {
     const id = gameState.objective;
-    if (id === this.shownObjective) return;
+    const entry = id ? this.cache.json.get('objectives')?.[id] : null;
+    const text = typeof entry === 'string' ? entry : entry?.text ?? null;
+    const items = entry?.checklist ?? [];
+    // Only redraw when something visible changed (the objective, or a tick).
+    const signature = `${id}|${items.map((item) => (gameState.getFlag(item.flag) ? 1 : 0)).join('')}`;
+    if (signature === this.shownSignature) return;
+    const isNewObjective = id !== this.shownObjective;
+    this.shownSignature = signature;
     this.shownObjective = id;
-    const text = id ? this.cache.json.get('objectives')?.[id] : null;
-    this.objectiveText.setText(text ? `> ${text}` : '');
-    this.objectiveBacking.width = Math.ceil(this.objectiveText.width) + 8;
-    if (!text) return;
+
+    // With a to-do list: "> Close up the store  2/6", then only the jobs left,
+    // so the list gets shorter (and covers less of the screen) as he works.
+    const doneCount = items.filter((item) => gameState.getFlag(item.flag)).length;
+    const count = items.length ? `  ${doneCount}/${items.length}` : '';
+    this.objectiveText.setText(text ? `> ${text}${count}` : '');
+    let width = Math.ceil(this.objectiveText.width) + 8;
+    this.checklist.removeAll(true);
+    const remaining = items.filter((item) => !gameState.getFlag(item.flag));
+    remaining.forEach((item, i) => {
+      const y = 16 + i * 9;
+      const box = this.add.rectangle(10, y + 2, 4, 4).setOrigin(0).setStrokeStyle(1, PALETTE.grey);
+      const label = addText(this, 18, y, item.text, { colour: PALETTE.silver });
+      this.checklist.add([box, label]);
+      width = Math.max(width, Math.ceil(label.width) + 22);
+    });
+    // A job just done: the header flashes green for a moment.
+    const justDone = !isNewObjective && doneCount > (this.shownDoneCount ?? 0);
+    this.shownDoneCount = doneCount;
+    if (justDone) {
+      this.objectiveText.setTint(PALETTE.mint);
+      this.time.delayedCall(1500, () => this.objectiveText.setTint(PALETTE.silver));
+    }
+    this.objectiveBacking.width = width;
+    this.objectiveBacking.height = 11 + remaining.length * 9 + (remaining.length ? 2 : 0);
+    if (!text || !isNewObjective) return;
     // Catch the eye: bright, then back to faint.
     this.objectiveText.setTint(PALETTE.butter);
     this.time.delayedCall(2500, () => this.objectiveText.setTint(PALETTE.silver));

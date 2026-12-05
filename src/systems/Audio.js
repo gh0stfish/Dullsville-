@@ -36,6 +36,7 @@ class AudioDirector {
     this.channelTarget = { music: 1, ambience: 1 };
     this.channelRate = { music: 0, ambience: 0 };
     this.lastStep = 0;
+    this.sweeps = new Set();                     // sounds moving from one side to the other (sfxSweep)
   }
 
   // Called once by PreloadScene, after the sound effects have loaded.
@@ -157,6 +158,13 @@ class AudioDirector {
       if (voice.stopping && voice.level <= 0) { this.stopVoice(voice); continue; }
       this.applyVolume(voice);
     }
+    for (const sweep of [...this.sweeps]) {
+      // Only touch a sound while it's still playing: changing a finished
+      // (destroyed) sound throws an error, which would stop the whole game.
+      if (!sweep.sound.isPlaying || !sweep.sound.manager) { this.sweeps.delete(sweep); continue; }
+      sweep.t = Math.min(1, sweep.t + delta / sweep.ms);
+      sweep.sound.setPan(sweep.from + (sweep.to - sweep.from) * sweep.t);
+    }
   }
 
   applyVolume(voice) {
@@ -186,6 +194,14 @@ class AudioDirector {
     sound.once('complete', () => sound.destroy());
     sound.play();
     return sound;
+  }
+
+  // A sound that moves from one side to the other while it plays (pan -1 left
+  // .. 1 right), e.g. a car driving past. The director moves it (see update),
+  // and stops as soon as the sound has finished.
+  sfxSweep(key, { volume = 1, from = 0, to = 0, ms = 3000 } = {}) {
+    const sound = this.sfxSound(key, { volume, pan: from });
+    if (sound) this.sweeps.add({ sound, from, to, ms, t: 0 });
   }
 
   // A footstep on 'tile' (the store), 'pavement' (the street) or 'wood' (the apartment).

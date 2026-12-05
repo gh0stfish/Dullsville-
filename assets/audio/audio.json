@@ -59,6 +59,12 @@
   "volume": 1,
   "seconds": 0.04
  },
+ "blinds": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.48
+ },
  "blip": {
   "kind": "sfx",
   "loop": false,
@@ -119,6 +125,18 @@
   "volume": 1,
   "seconds": 5
  },
+ "coffee_off": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.28
+ },
+ "coins": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.4
+ },
  "door_chime": {
   "kind": "sfx",
   "loop": false,
@@ -161,11 +179,23 @@
   "volume": 1,
   "seconds": 0.7
  },
+ "light_switch": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 1.41
+ },
  "low_tone": {
   "kind": "sfx",
   "loop": false,
   "volume": 1,
   "seconds": 6
+ },
+ "mop": {
+  "kind": "sfx",
+  "loop": false,
+  "volume": 1,
+  "seconds": 0.68
  },
  "notebook_open": {
   "kind": "sfx",
@@ -273,7 +303,7 @@
   "kind": "sfx",
   "loop": false,
   "volume": 1,
-  "seconds": 3.83
+  "seconds": 3.96
  },
  "transition": {
   "kind": "sfx",

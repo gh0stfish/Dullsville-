@@ -142,10 +142,83 @@
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
     "lines": ["The mop. We've been through a lot together."]
   },
+  "manager_closing": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": [
+      "Nearly ten. Close up for me tonight, would you? My back's killing me.",
+      "Till, blinds, coffee machine. And somebody dropped a can by the fridges. Mop's by my door.",
+      { "speaker": "manager", "portrait": "manager_annoyed", "text": "Lights last. Not first. Last." },
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "Got it." }
+    ]
+  },
+  "manager_closing_hint": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": ["You've got the list. Lights go last."]
+  },
+  "manager_idle": {
+    "speaker": "manager", "portrait": "manager_neutral",
+    "lines": ["Quiet tonight. Don't say it out loud, you'll jinx it."]
+  },
+  "customer_late": {
+    "speaker": "customer",
+    "lines": [
+      "Oh, you're still open. Thank god. Just these batteries.",
+      { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "Four twenty. We're closing." },
+      "I know, I know. Smoke alarm's been chirping all evening. Driving me mad."
+    ]
+  },
+  "customer_late_thanks": {
+    "speaker": "customer",
+    "lines": ["You're a lifesaver. Night!"]
+  },
+  "closing_till_wait": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Can't cash up with someone still waiting to pay."]
+  },
+  "closing_till": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_thinking",
+    "lines": [
+      "Twenties. Tens. Fives. Coins in stacks of ten.",
+      "Three hundred and eighty-six forty.",
+      "Matches the receipts to the penny. It always does."
+    ]
+  },
+  "closing_spill_look": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Orange soda. Sticky. I need the mop. It's by the staff door."]
+  },
+  "closing_mop_take": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Right. The spill's by the fridges."]
+  },
+  "closing_mop_have": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["I've already got the mop."]
+  },
+  "closing_spill_done": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Clean enough. Mop back in the bucket."]
+  },
+  "closing_blinds": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Blinds down. The street can't see in now."]
+  },
+  "closing_coffee": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Pot tipped out, machine off. Tomorrow's problem."]
+  },
+  "closing_lights_not_yet": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["Not yet. Lights go last. There's still stuff on the list."]
+  },
+  "closing_lights_off": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
+    "lines": ["...There. Just the fridges humming now."]
+  },
   "manager_end_shift": {
     "speaker": "manager", "portrait": "manager_neutral",
     "lines": [
-      "Alright, that's your shift. Go home, get some sleep.",
+      "Good work. That's your shift. Go home, get some sleep.",
       { "speaker": "protagonist", "portrait": "protagonist_neutral", "text": "...Night." }
     ]
   },

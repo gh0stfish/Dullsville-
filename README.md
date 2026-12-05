@@ -154,9 +154,19 @@ Choose **New game (store)** on the main menu. What happens:
    Serve her from behind the counter or by talking to her; the register rings.
 3. The manager comes out of the back room and sends you to face the shelves in aisle 2.
 4. Tidy the three messy spots on the aisle 2 shelves. Two other customers browse and can be talked to.
+5. The mysterious man comes in, swaps a cereal box and leaves; check the cameras in the back room.
+   The way out of the back room is lit, with a green EXIT sign; once the footage is marked, a
+   "Back to the store" marker points at it (it can be turned off: Settings > Marker).
+6. Take the swapped box. Then it's **closing time**: the manager leaves a to-do list, shown under the
+   objective (jobs still to do, and a count). In any order: serve a last-minute customer, count the till,
+   fetch the mop and mop up a spill by the fridges, pull down the blinds, switch off the coffee machine.
+   Lights go last (the switch right of the staff door); the shop goes dark and you're sent home.
+   Each job saves the game.
 
 The script is in `src/scenes/StoreScene.js`; each step sets a story flag (`customerServed`, `metManager`,
-`tutorialDone`, `shelvesFaced`). Walking routes are polylines in the map's `npc_paths` layer, and the messy
+`tutorialDone`, `shelvesFaced`, and for closing up `closingStarted`, `lastCustomerServed`, `tillCounted`,
+`spillMopped`, `blindsDown`, `coffeeOff`, `lightsOff`). A checklist objective is written in `objectives.json` as
+`{ text, checklist: [{ flag, text }] }`. Walking routes are polylines in the map's `npc_paths` layer, and the messy
 spots are points in `spawn_points`. Objective texts live in `src/data/objectives.json` (shown on screen from
 milestone 12). The door is locked until the shift ends (milestone 7).
 
@@ -165,7 +175,7 @@ milestone 12). The door is locked until the shift ends (milestone 7).
 The game saves itself at story checkpoints (after the manager talks to you, after the footage is marked,
 on arriving home, and at the title); a small **Saved** sign shows in the corner. **Continue** on the main
 menu picks up from the last save. Saves live in the browser (`localStorage`, key `dullsville.save`), so they
-stay on that device and browser. Settings (volume, text speed, objective, fullscreen) are saved separately,
+stay on that device and browser. Settings (volume, text speed, objective, marker, fullscreen) are saved separately,
 so they survive starting a new game. `src/systems/SaveGame.js` has a version number and an `upgradeSave` hook
 for when later chapters change what a save holds.
 
