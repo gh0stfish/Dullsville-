@@ -1,8 +1,10 @@
 // The end-of-sequence card (chapter 1): the letterbox closes like a curtain,
 // then "CHAPTER ONE / <title> / To be continued..." on black. A key press or
-// tap goes back to the main menu.
+// tap goes back to the main menu, or, with `next`, straight on into the next
+// sequence (next() is called; it starts the next scene).
 //
 //   await showEndCard(scene, cine, 'The Motel');
+//   await showEndCard(scene, cine, 'The Motel', { next: () => fadeToScene(...) });
 //
 // Save first, then clear the objective (gameState.setObjective(null)) so it
 // isn't shown over the card.
@@ -17,7 +19,7 @@ import { Sfx } from '../systems/Sfx.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { addText } from './text.js';
 
-export async function showEndCard(scene, cine, title) {
+export async function showEndCard(scene, cine, title, { next = null } = {}) {
   if (scene.ending) return;
   scene.ending = true;
   cine.letterbox(GAME_HEIGHT / 2 + 1, 1600);
@@ -34,8 +36,8 @@ export async function showEndCard(scene, cine, title) {
   const lines = [
     [72, 'C H A P T E R   O N E', PALETTE.amber],
     [86, title, PALETTE.silver],
-    [118, 'To be continued...', PALETTE.grey],
-    [160, touchControls.isTouchDevice ? 'Tap to return to the menu' : 'Press any key for the menu', PALETTE.greyDark],
+    [118, next ? 'Sequence complete' : 'To be continued...', PALETTE.grey],
+    [160, touchControls.isTouchDevice ? `Tap to ${next ? 'continue' : 'return to the menu'}` : `Press any key ${next ? 'to continue' : 'for the menu'}`, PALETTE.greyDark],
   ];
   cine.ui.setLetterbox(0, 0);
   lines.forEach(([y, text, colour], i) => {
@@ -50,7 +52,7 @@ export async function showEndCard(scene, cine, title) {
     scene.isTransitioning = true;
     Sfx.uiSelect();
     for (const cam of scene.cameras.cameras) cam.fadeOut(600, 0, 0, 0);
-    scene.time.delayedCall(650, () => scene.scene.start('MainMenuScene'));
+    scene.time.delayedCall(650, () => (next ? next() : scene.scene.start('MainMenuScene')));
   };
   scene.input.keyboard.on('keydown', leave);
   scene.input.on('pointerdown', leave);

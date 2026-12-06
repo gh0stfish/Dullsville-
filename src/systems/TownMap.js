@@ -6,6 +6,7 @@
 // objective sends him (src/data/townMap.js).
 //
 //   await openTownMap(scene, controls, { you: { x, y }, firstLook: true });
+//   markers: [{ x, y, label }]  other people to find (town map pixels)
 //
 // The scene underneath waits (paused) until the map is folded away again.
 
@@ -14,7 +15,7 @@ import { touchControls } from './TouchControls.js';
 // Resolves when the map closes. `you` is Todd's position in town map pixels
 // (leave it out when he isn't in town). `firstLook` plays his first thought
 // about it.
-export function openTownMap(scene, controls, { you = null, firstLook = false } = {}) {
+export function openTownMap(scene, controls, { you = null, firstLook = false, markers = [] } = {}) {
   return new Promise((resolve) => {
     const ui = scene.scene.get('UIScene');
     if (ui.isBusy() || scene.isTransitioning || scene.scene.isPaused()) { resolve(false); return; }
@@ -25,7 +26,7 @@ export function openTownMap(scene, controls, { you = null, firstLook = false } =
       controls.setEnabled(wasEnabled);
       resolve(true);
     });
-    scene.scene.launch('TownMapScene', { from: scene.sys.settings.key, you, firstLook });
+    scene.scene.launch('TownMapScene', { from: scene.sys.settings.key, you, firstLook, markers });
     scene.scene.pause();
   });
 }

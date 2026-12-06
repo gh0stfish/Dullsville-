@@ -3,7 +3,9 @@
 // The picture is drawn from the town map itself (tools/art/townPaperMap.mjs);
 // this scene writes the place names on it (src/data/townMap.js), marks where
 // Todd is standing ("you are here", a blinking red dot) and circles where the
-// current objective sends him, like a pencil ring.
+// current objective sends him, like a pencil ring. Other people the game
+// wants him to find (the officer on his tour) get a marker of their own
+// (`markers`), with a line in the key.
 //
 // Opened through openTownMap() in src/systems/TownMap.js; the game waits
 // underneath. The first time (firstLook), Todd works out where to go first.
@@ -30,6 +32,7 @@ export class TownMapScene extends Phaser.Scene {
   create(data = {}) {
     this.from = data.from;
     this.you = data.you;
+    this.markers = data.markers ?? [];   // [{ x, y, label }] in town map pixels
     // (Phaser reuses this scene object: reset everything.)
     this.closing = false;
     this.locked = !!data.firstLook;     // can't fold it away until he's had his thought
@@ -113,6 +116,22 @@ export class TownMapScene extends Phaser.Scene {
       add(this.add.rectangle(kx + 4, ky + 4, 3, 3, PENCIL).setOrigin(0));
       add(key.setPosition(kx + 10, ky + 1));
     }
+
+    // Someone to find (e.g. the officer showing him round): a blue pin with a
+    // white ring, gently bobbing, and a line in the key above "You are here".
+    this.markers.forEach((marker, i) => {
+      const p = toPaper(marker.x, marker.y);
+      const mx = Math.round(x0 + p.x), my = Math.round(y0 + p.y);
+      const pin = add(this.add.container(mx, my));
+      pin.add(this.add.rectangle(0, -3, 1, 3, INK).setOrigin(0.5, 0));
+      pin.add(this.add.circle(0, -5, 3, PALETTE.blue).setStrokeStyle(1, PALETTE.cream));
+      this.tweens.add({ targets: pin, y: my - 2, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      const key = addText(this, 0, 0, marker.label, { colour: INK });
+      const kx = x0 + 13, ky = y0 + paper.height - 25 - (this.you ? 13 : 0) - i * 13;
+      add(this.add.rectangle(kx, ky, Math.ceil(key.width) + 15, 11, PAPER_COLOUR).setOrigin(0).setStrokeStyle(1, INK));
+      add(this.add.circle(kx + 5, ky + 5, 2.5, PALETTE.blue).setStrokeStyle(1, PALETTE.cream));
+      add(key.setPosition(kx + 10, ky + 1));
+    });
 
     // How to fold it away.
     const hint = touchControls.isTouchDevice ? 'Tap outside the map to close' : 'M / Esc: close';

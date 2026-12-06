@@ -45,7 +45,7 @@ export class Cinematic {
     this.controls.on('notebook', () => { if (this.inControl) openNotebook(scene, this.controls); });
     // In town, once he has the paper map. (The scene says where he is on it.)
     this.controls.on('map', () => {
-      if (this.inControl && gameState.getFlag('hasTownMap')) openTownMap(scene, this.controls, { you: scene.whereOnTownMap?.() ?? null });
+      if (this.inControl && gameState.getFlag('hasTownMap')) openTownMap(scene, this.controls, { you: scene.whereOnTownMap?.() ?? null, markers: scene.townMapMarkers?.() ?? [] });
     });
     this.player = null;
     this.inControl = false;

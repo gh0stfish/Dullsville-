@@ -333,6 +333,33 @@ export function makeTownMap() {
   m.point('interceptor_start', 84 * T, (STATION_ROAD + 3) * T + 12);
   m.point('train_stop', station.x + 64, 0);
 
+  // The officer's tour of town (sequence 2, the next morning). He waits
+  // outside Room 3, then walks to each stop in turn and waits there for Todd.
+  // (TownScene works out the walking routes between them.) The stops are
+  // places already on the map: the park, the bandstand, the town hall, the
+  // diner, and last the sheriff's office, where he goes back to work.
+  const sheriff = elmRow.find((p) => p.name === 'town_sheriff');
+  const hall = squareRow.find((p) => p.name === 'town_hall');
+  const diner = squareRow.find((p) => p.name === 'town_diner');
+  const sheriffDoorX = sheriff.x + Math.round(sheriff.width / 2 - 4);   // (the door is in the middle)
+  m.point('tour_start', motel.x + 64, motel.bottom + 14);
+  m.point('tour_1', 67 * T, 66 * T + 10);                                    // the park, on the footpath
+  m.point('tour_2', bandstand.x + bandstand.width / 2, bandstand.bottom + 20); // in front of the bandstand
+  m.point('tour_3', hall.x + hall.width / 2 - 8, hall.bottom + 28);          // across from the town hall
+  m.point('tour_4', diner.x + diner.width / 2, diner.bottom + 28);           // outside the diner
+  m.point('tour_5', sheriffDoorX + 14, sheriff.bottom + 20);                 // outside the sheriff's office
+  m.point('sheriff_door', sheriffDoorX + 4, sheriff.bottom + 2);
+  // The sheriff's office door: the police station inside (sequence 3).
+  m.exit('police_station', { x: sheriffDoorX - 2, y: sheriff.bottom, width: 12, height: 6 }, 'PoliceStationScene', 'door');
+  m.point('from_police', sheriffDoorX + 4, sheriff.bottom + 16);
+  // Back at the motel: anywhere on the forecourt in front of the rooms.
+  m.rectObject('interactables', 'motel_grounds', 'zone', { x: motel.x - 12, y: motel.bottom, width: office.x + office.width - motel.x + 24, height: 3 * T });
+  // The man outside the station (sequence 3): his car, parked on Main Street
+  // just past the sheriff's office facing north (he drives off up the road),
+  // and where he gets out, on the sidewalk beside it.
+  m.point('stranger_car', MAIN_X * T + 12, sheriff.bottom + 28);
+  m.point('stranger_start', (MAIN_X - 1) * T + 8, sheriff.bottom + 26);
+
   // Camera stops for the intro (the middle of the screen at each moment).
   const cam = (name, x, y) => m.point(name, Math.round(x), Math.round(y));
   cam('shot_fields_a', 18 * T, 10 * T);

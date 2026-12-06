@@ -31,6 +31,8 @@ export const TOWN_LANDMARKS = [
 export const OBJECTIVE_DESTINATIONS = {
   ch1_go_to_motel: 'motel',
   ch1_go_to_room: 'motel',
+  ch1_return_motel: 'motel',      // after the tour, and after the stranger
+  ch1_go_police: 'sheriff',       // sequence 3: the police station is in the sheriff's office
 };
 
 // Town map pixels -> paper pixels (from the top-left corner of the paper).

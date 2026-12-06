@@ -41,6 +41,7 @@ import { makeStudioLogo, makeIcons } from './art/branding.mjs';
 import { CLOSEUP_IMAGES } from './art/closeup.mjs';
 import { MOTEL_UI_IMAGES } from './art/motel.mjs';
 import { makeMotelMap, makeMotelRoomMap } from './art/motelMap.mjs';
+import { makePoliceMap } from './art/policeMap.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (relativePath) => {
@@ -97,6 +98,7 @@ writeFileSync(out('assets/maps/street.json'), JSON.stringify(makeStreetMap(), nu
 writeFileSync(out('assets/maps/apartment.json'), JSON.stringify(makeApartmentMap(), null, 1));
 writeFileSync(out('assets/maps/motel.json'), JSON.stringify(makeMotelMap(), null, 1));
 writeFileSync(out('assets/maps/motel_room.json'), JSON.stringify(makeMotelRoomMap(), null, 1));
+writeFileSync(out('assets/maps/police.json'), JSON.stringify(makePoliceMap(), null, 1));
 const town = makeTownMap();
 writeFileSync(out('assets/maps/town.json'), JSON.stringify(town));   // big: no indenting
 // The paper map of the town (chapter 1), drawn from the town map itself.

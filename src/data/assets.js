@@ -23,6 +23,8 @@ export const CHARACTER_SHEETS = [
   'dream_woman',     // the dream (only ever shown as a silhouette)
   'police_officer',  // sequence 2: the officer who recognises Todd
   'receptionist',    // sequence 2: the motel receptionist
+  'police_sergeant', // sequence 3: the desk sergeant at the police station
+  'anon_man',        // sequence 3: the man outside the station
 ];
 
 // Sitting poses, side view facing right, 16x32 frames: 0 looking ahead,
@@ -38,6 +40,7 @@ export const MAPS = {
   town: 'assets/maps/town.json',
   motel: 'assets/maps/motel.json',          // chapter 1: reception + electrical room
   motel_room: 'assets/maps/motel_room.json', // chapter 1: Room 3
+  police: 'assets/maps/police.json',         // chapter 1: the police station
 };
 
 // Props (furniture) are listed in this file, written by `npm run assets`.
@@ -57,6 +60,8 @@ export const PORTRAITS = [
   // Chapter 1, sequence 2: the motel.
   'receptionist_bored', 'receptionist_annoyed', 'receptionist_shocked', 'receptionist_friendly',
   'officer_neutral', 'officer_excited',
+  // Chapter 1, sequence 3: the police station and the stranger.
+  'sergeant_neutral', 'sergeant_annoyed', 'anon_man_shadowed',
 ];
 
 // Interface images: assets/ui/<key>.png

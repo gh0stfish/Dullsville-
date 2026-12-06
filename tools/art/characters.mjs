@@ -380,6 +380,12 @@ export const CHARACTERS = {
   police_officer: { hair: C.brown, skin: C.amber, top: C.blue, cap: C.navy, tie: C.navy, nameTag: true, pants: C.navy, shoes: C.black },
   // The motel receptionist: young, purple hair, red motel polo with a name tag.
   receptionist: { hair: C.orchid, skin: C.skin, top: C.red, longHair: true, nameTag: true, pants: C.indigo, shoes: C.cream },
+  // Chapter 1, sequence 3 (the first lead).
+  // The desk sergeant at the police station: older, grey hair, glasses.
+  police_sergeant: { hair: C.silver, skin: C.tan, top: C.blue, tie: C.navy, nameTag: true, glasses: true, pants: C.navy, shoes: C.black },
+  // The man outside the station: a plain jacket, a cap pulled down, eyes in
+  // shadow. (Deliberately not the colours of anyone seen before.)
+  anon_man: { hair: C.black, skin: C.skin, top: C.moss, cap: C.greyDark, pants: C.slate, shoes: C.brown, hideEyes: true },
 };
 
 // ---------------------------------------------------------------------------

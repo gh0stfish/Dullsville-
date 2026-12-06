@@ -38,3 +38,32 @@ export function showBubble(scene, target, text, ms = 1100) {
     scene.events.once('shutdown', () => scene.events.off('postupdate', follow));
   });
 }
+
+// A bubble that stays up (gently bobbing) until it is removed: "come and
+// talk to me" over someone who is waiting for the player (the officer at each
+// stop of his tour). Returns an object with remove().
+//
+//   const marker = showMarker(scene, officer, '!');
+//   marker.remove();
+export function showMarker(scene, target, text) {
+  const label = addText(scene, 0, 0, text, { colour: PALETTE.black, origin: [0.5, 0] });
+  const w = Math.max(9, Math.ceil(label.width) + 6), h = 10;
+  const box = scene.add.graphics();
+  box.fillStyle(PALETTE.black).fillRect(-w / 2 - 1, -1, w + 2, h + 2);
+  box.fillStyle(PALETTE.butter).fillRect(-w / 2, 0, w, h);
+  box.fillStyle(PALETTE.butter).fillRect(-1, h, 3, 2);
+  box.fillStyle(PALETTE.black).fillRect(-2, h + 1, 1, 2).fillRect(2, h + 1, 1, 2).fillRect(-1, h + 2, 3, 1);
+  label.setPosition(0, 1);
+  const marker = scene.add.container(0, 0, [box, label]).setDepth(DEPTH.overlay - 5);
+  let bob = 0;
+  const follow = (time) => {
+    if (!target.active) return;
+    bob = Math.round(Math.sin((time ?? 0) / 220) * 1.5);
+    marker.setPosition(Math.round(target.x), Math.round(target.y - HEAD - h - 3 + bob));
+  };
+  follow(scene.time.now);
+  scene.events.on('postupdate', follow);
+  const remove = () => { scene.events.off('postupdate', follow); marker.destroy(); };
+  scene.events.once('shutdown', () => scene.events.off('postupdate', follow));
+  return { remove };
+}

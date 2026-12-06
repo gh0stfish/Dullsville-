@@ -22,6 +22,7 @@ import { TOWN_PROPS } from './town.mjs';
 import { TRAIN_PROPS } from './train.mjs';
 import { TOWN_MAP_PROPS } from './townPaperMap.mjs';
 import { MOTEL_PROPS } from './motel.mjs';
+import { POLICE_PROPS } from './police.mjs';
 
 // Draws one character of the game font (e.g. an aisle number) at (x, y).
 function drawGlyph(img, char, x, y, colour) {
@@ -475,6 +476,8 @@ export const PROPS = [
   ...TOWN_MAP_PROPS,          // the folded town map on the station bench
   // --- Chapter 1: the motel ---
   ...MOTEL_PROPS,
+  // --- Chapter 1: the police station and the stranger's car ---
+  ...POLICE_PROPS,
 ];
 
 // Returns { img, glow }. glow is null unless the prop has lights (glow: true):

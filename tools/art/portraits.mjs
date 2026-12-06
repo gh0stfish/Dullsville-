@@ -100,6 +100,8 @@ function drawBrows(img, look, style) {
 
 function drawEyes(img, look, style) {
   const skinShadow = shadowOf(look.skin);
+  // In the shadow of a cap's peak: a dark band, no eyes at all.
+  if (style === 'hidden') { img.fillRect(15, 16, 18, 9, shadowOf(skinShadow)); img.hLine(15, 25, 18, skinShadow); return; }
   for (const left of [18, 27]) {
     if (style === 'wide') {
       img.fillRect(left, 21, 3, 3, C.cream); img.setPixel(left + 1, 22, C.black);
@@ -133,7 +135,7 @@ function drawCap(img, look) {
   }
   img.hLine(12, 14, 24, C.black);                       // the band
   for (let x = 13; x <= 34; x++) img.setPixel(x, 15, dark);   // the peak
-  img.fillRect(22, 9, 3, 3, C.butter);                  // the badge on the front
+  if (!look.plainCap) img.fillRect(22, 9, 3, 3, C.butter);   // the badge on the front (police caps only)
 }
 
 function drawStubble(img, look) {
@@ -161,6 +163,8 @@ const EXPRESSIONS = {
   confused: { brows: 'worried', eyes: 'normal', mouth: 'wavy' },
   excited:  { brows: 'raised', eyes: 'wide', mouth: 'grin' },
   bored:    { brows: 'flat', eyes: 'sideTired', mouth: 'flat' },   // eyes on her phone
+  // Chapter 1, sequence 3.
+  shadowed: { brows: 'none', eyes: 'hidden', mouth: 'flat' },     // a cap pulled low: no eyes to read
 };
 
 const LOOKS = {
@@ -172,6 +176,9 @@ const LOOKS = {
   // Chapter 1, sequence 2: the motel receptionist and the town's police officer.
   receptionist: { skin: C.skin, hair: C.orchid, longHair: true, top: C.red },
   officer: { skin: C.amber, hair: C.brown, top: C.blue, tie: C.navy, cap: C.navy },
+  // Chapter 1, sequence 3: the desk sergeant, and the man outside the station.
+  sergeant: { skin: C.tan, hair: C.silver, top: C.blue, tie: C.navy, stubble: true },
+  anon_man: { skin: C.skin, hair: C.black, top: C.moss, cap: C.greyDark, plainCap: true, stubble: true },
 };
 
 // Which expressions each character needs (brief: protagonist needs at least 3).
@@ -182,6 +189,8 @@ export const PORTRAITS = {
   customer: ['friendly'],
   receptionist: ['bored', 'annoyed', 'shocked', 'friendly'],
   officer: ['neutral', 'excited'],
+  sergeant: ['neutral', 'annoyed'],
+  anon_man: ['shadowed'],
 };
 
 export function makePortrait(speaker, expressionName) {

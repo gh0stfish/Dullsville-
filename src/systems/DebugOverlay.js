@@ -17,7 +17,7 @@ const JUMP_TARGETS = [
   'StreetScene', 'ApartmentScene', 'TicketScene', 'TitleRevealScene', 'IntroScene',
   // Chapter 1
   'TrainExteriorScene', 'TrainInteriorScene', 'FlashbackScene', 'DreamScene', 'TownMapScene',
-  'TownScene', 'MotelScene', 'MotelRoomScene',
+  'TownScene', 'MotelScene', 'MotelRoomScene', 'PoliceStationScene',
 ];
 const REFRESH_MS = 250;
 

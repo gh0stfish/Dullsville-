@@ -31,6 +31,13 @@
   "ch1_go_to_room": "Go to your room (Room 3)",
   "ch1_settle_in": "Look around the room",
   "ch1_answer_door": "Answer the door",
+  "ch1_follow_officer": "Follow Officer {officerName}",
+  "ch1_return_motel": "Return to the motel.",
+  "ch1_go_police": "Go to the police station (the sheriff's office)",
+  "ch1_ask_police": "Ask about JR at the front desk",
+  "ch1_leave_police": "Leave the police station",
+  "ch1_go_to_room_note": "Go back to your room (Room 3)",
+  "ch1_solve_riddle": "Work out the stranger's riddle (the note on the bed)",
   "close_store": {
     "text": "Close up the store",
     "checklist": [

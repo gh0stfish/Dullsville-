@@ -588,19 +588,19 @@
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral",
     "lines": [
       "What am I doing here?",
-      "I am looking for JC that's it",
+      "I am looking for JR that's it",
       "I am not investigating, just a quick stop to see what's going on, I am not following any rabbit hole."
     ]
   },
 
   "ch1_flashback_jc": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
-    "lines": ["was that man in the store JC"]
+    "lines": ["was that man in the store JR"]
   },
 
   "ch1_flashback_sleep": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_neutral",
-    "lines": ["Can't be JC has been missing for 5 years, the police said he was dead, again there was no body, I should get some sleep"]
+    "lines": ["Can't be JR has been missing for 5 years, the police said he was dead, again there was no body, I should get some sleep"]
   },
 
   "ch1_dream_woman": {
@@ -660,5 +660,151 @@
   "motel_room_window": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["The parking lot. Nice view."]},
   "motel_room_tv": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Twelve channels. Nothing on any of them."]},
   "motel_room_bathroom": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["It's a bathroom. It works. That's all I need from it."]},
-  "motel_room_phone": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No one to call."]}
+  "motel_room_phone": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No one to call."]},
+
+  "ch1_tour_offer": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Morning, Mr. {protagonistName}! Sorry, I know it's early." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "I've got the morning off, so I thought I could show you around town. The grand tour!" },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "I'm fine." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "It's no trouble. Honestly. Dullsville's small, it won't take long." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "And if you're passing through, you might as well see it properly." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "..." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Fine. A short one." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Great! Great. Follow me!" }
+    ]
+  },
+  "ch1_tour_park": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "First stop: the park! Best part of town, if you ask me." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "The duck pond's over there. Those ducks have been here longer than most of us." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Every summer the whole town has a fair right here. Pie contest, a band, the works." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "I bet you've seen a lot bigger parks than this, working all those cases in the city." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "A few." }
+    ]
+  },
+  "ch1_tour_bandstand": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "The bandstand! The town band plays here every Sunday." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "They only know about six songs. But they play them with feeling." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "I read somewhere you used to go for long walks to think a case through. Is that true?" },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Sometimes." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "I knew it! I tried that. Mostly I just end up thinking about lunch." }
+    ]
+  },
+  "ch1_tour_hall": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "The town hall. The mayor's office, the records office, all the paperwork in Dullsville." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "They're slow in there, but they never lose anything." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Kind of like you with that fraud case. Every ledger, line by line, until it all added up. I still remember the article." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Hm." }
+    ]
+  },
+  "ch1_tour_diner": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "And this is Mae's Diner. Best coffee in town. Only coffee in town, really." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "Get the pie. Any pie. Trust me." },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "The cinema next door shows one film a week. This week it's a western. Last week, too." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "..." }
+    ]
+  },
+  "ch1_tour_final_1": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Last stop. The sheriff's office. That's where I work!" },
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Honestly, Mr. {protagonistName}, it's an honour. All those cases. Detective of the Year." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "Everybody knew your name. Case after case, you always got there." },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "Except... your last case. That one ended badly, didn't it?" }
+    ]
+  },
+  "ch1_tour_final_2": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "I still think you have so many wins so one loss doesn't matter" }
+    ]
+  },
+  "ch1_tour_final_3": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "I have to go back, I have work to do." }
+    ]
+  },
+  "ch1_tour_not_now": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Not now. He's waiting for me."]},
+
+  "ch1_police_hayes_before": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_excited", "text": "Mr. {protagonistName}! The sergeant's at the front desk." }
+    ]
+  },
+  "ch1_police_ask": {
+    "speaker": "sergeant",
+    "lines": [
+      { "speaker": "sergeant", "portrait": "sergeant_neutral", "text": "Can I help you?" },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "I'm looking into a missing person. JR. He went missing five years ago." },
+      { "speaker": "sergeant", "portrait": "sergeant_neutral", "text": "JR..." },
+      { "speaker": "sergeant", "portrait": "sergeant_neutral", "text": "That case is closed. He was declared dead." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "There was never a body." },
+      { "speaker": "sergeant", "portrait": "sergeant_annoyed", "text": "Doesn't change the paperwork. The investigation's closed." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_neutral", "text": "Has anything new come in? Anything at all?" },
+      { "speaker": "sergeant", "portrait": "sergeant_neutral", "text": "No. There's nothing new. Nothing I can give you." }
+    ]
+  },
+  "ch1_police_hayes_after": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "Sorry, Mr. {protagonistName}. If it's closed, it's closed." }
+    ]
+  },
+  "ch1_police_after": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Closed. Just like that.", "I didn't come all this way for a closed file."]},
+  "ch1_police_again": {
+    "speaker": "sergeant",
+    "lines": [
+      { "speaker": "sergeant", "portrait": "sergeant_annoyed", "text": "Like I said. The case is closed." }
+    ]
+  },
+  "ch1_police_hayes_again": {
+    "speaker": "officer",
+    "lines": [
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "If anything comes up, I'll let you know. Promise." }
+    ]
+  },
+  "police_board": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Notices about town events. Nothing about JR."]},
+  "police_cabinets": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["Filing cabinets. Locked."]},
+  "ch1_police_not_now": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No reason to go in there now."]},
+  "ch1_police_done": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["They've told me all they're going to."]},
+  "ch1_motel_office_not_now": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_neutral", "lines": ["No need to go back to reception."]},
+  "ch1_stranger_1": {
+    "speaker": "anonMan",
+    "lines": [
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "You're the one asking about JR." },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "Who are you?" },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Doesn't matter." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "They won't help you in there. As far as they're concerned, it's over." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "If you want answers about JR, you won't find them here. You'll have to look somewhere else." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Here." }
+    ]
+  },
+  "ch1_stranger_note": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["The note says:", "{riddleText}"]},
+  "ch1_stranger_2": {
+    "speaker": "protagonist",
+    "lines": [
+      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "What is this supposed to-", "interrupt": true}
+    ]
+  },
+  "ch1_stranger_after": {
+    "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_confused",
+    "lines": [
+      "No name. Kept his face hidden the whole time.",
+      "How did he know I was asking about JR?",
+      "And if he knows something, why not just say it?"
+    ]
+  },
+  "ch1_room_note": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["Time to look at that note properly."]},
+  "ch1_riddle_solved": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["A face and two hands... a clock.", "The clock tower. In the square."]}
 }
