@@ -265,13 +265,13 @@ The end card now comes at the end of this sequence (`src/ui/EndCard.js`, shared 
 | `MotelScene` | Back at the desk: "Oh! It actually worked." The room is free; the key (checkpoint). Room 3's door in town now opens |
 | `MotelRoomScene` | Room 3: look around (bed, window, TV, bathroom, phone; checkpoint). After three, a knock: **you answer the door**. The officer: "Mr... Todd?", a huge fan of his detective career |
 | `MotelRoomScene` `morning` | "The next morning": another knock. The officer offers a tour of town; Todd says no, then gives in (checkpoint) |
-| `TownScene` `tour` | **A walk around town: you follow the officer.** He walks to a stop (the park, the bandstand, the town hall, the diner), stops and waits with a **!** over him, and only talks when you walk up and press E. Then on to the next stop (checkpoint after each). He never gets far ahead: if you fall behind he stops, turns and waits ("This way!"). Off-screen, an arrow at the edge of the screen points at him; on the paper map (M) he has a blue pin and a line in the key. The last stop, the sheriff's office: his successes, then his last case. Todd goes quiet. "I still think you have so many wins so one loss doesn't matter". No answer. "I have to go back, I have work to do." He goes inside |
+| `TownScene` `tour` | **A walk around town: you follow the officer.** He walks to a stop (the park, the bandstand, the town hall, the diner), stops and waits with a **!** over him, and only talks when you walk up and press E. Then on to the next stop (checkpoint after each). He never gets far ahead: if you fall behind he stops, turns and waits ("This way!"). Off-screen, an arrow at the edge of the screen points at him; on the paper map (M) he has a blue pin and a line in the key. The last stop, the sheriff's office: his successes, then his last case (the wrong man convicted; the evidence that would have cleared him turned up too late). Todd goes quiet. "I still think you have so many wins so one loss doesn't matter". No answer. "I have to go back, I have work to do." He goes inside |
 | `TownScene` | "Return to the motel." Reaching the motel forecourt ends the sequence: "CHAPTER ONE / The Motel / Sequence complete", and any key carries on into sequence 3 (checkpoint) |
 
 - Speech bubbles over heads (`?`, `!`, `...`): `showBubble()` in `src/ui/Bubble.js`.
 - New story flags: `officerNoticedTodd`, `metReceptionist`, `panelFound`, `faultFound`, `hasScrewdriver`,
   `wireFixed`, `powerRestored`, `hasRoomKey`, `officerVisited`. Every motel scene sets itself up from them.
-- `storyConfig.officerName` (**Hayes**, [TBD]) names the officer.
+- `storyConfig.officerName` (**Hayes**) names the officer. `storyConfig.js` also notes the backstory of Todd's last case.
 - New art (all generated): the police officer and the receptionist (sprites and portraits), Todd's
   `shocked` and `confused` faces, the motel office in town, the reception, the electrical room, Room 3
   and the phone game screens (`tools/art/motel.mjs`, maps in `tools/art/motelMap.mjs`). New sounds:
@@ -280,7 +280,10 @@ The end card now comes at the end of this sequence (`src/ui/EndCard.js`, shared 
 
 - The officer's routes between stops are worked out in the game (`src/systems/PathFinder.js`) from the same
   solid things that stop Todd, preferring long straight lines and the open street over the backs of buildings.
-  If he ever stops moving with nothing in his way, he hops on to his next corner, so he can't get stuck.
+  If he ever stops moving with nothing in his way, he works out his route again from where he stands and
+  walks on, so he can't get stuck (he never jumps ahead).
+- Characters walk everywhere: when a cutscene needs Todd to take a step or two on his own (e.g. up to the
+  door he's answering), `cine.stepPlayerTo(x, y)` in `src/systems/Cinematic.js` walks him there.
 
 ## Chapter 1, sequence 3: The First Lead
 
@@ -288,14 +291,14 @@ The end card now comes at the end of this sequence (`src/ui/EndCard.js`, shared 
 | --- | --- |
 | `TownScene` `seq3_start` | "The next day": out of Room 3. Objective: the police station (the sheriff's office; circled on the map) (checkpoint) |
 | `PoliceStationScene` | Inside: walk up to the counter and talk to the desk sergeant. JR was declared dead, the case is closed, there is nothing new. Officer Hayes is at his desk. Todd isn't satisfied (checkpoints) |
-| `TownScene` `from_police` | Outside, a man he doesn't know comes over: if he wants answers about JR he'll have to look somewhere else. He hands over a note (the riddle), walks back to his car and drives off up Main Street. Todd: no name, face hidden... "Return to the motel." (checkpoint) |
+| `TownScene` `from_police` | Outside, a dark car drives up Main Street and a man he doesn't know gets out. He talks like someone out of the Middle Ages ("Hark! Thou art the one who goeth about asking after JR..."): if Todd wants answers about JR he'll have to seek them elsewhere. He hands over a note (the riddle), gets back in his car and drives off up Main Street. Todd: no name, face hidden... "Return to the motel." (checkpoint) |
 | `MotelRoomScene` | Back in Room 3, the **Detective Standing** is introduced (it is in the pause menu from now on). The note lies on the bed: E opens the riddle screen (`RiddleScene`). Solving it ends the sequence: "CHAPTER ONE / The First Lead" (checkpoint) |
 
 ### Detective Standing
 
 Not experience points: Todd starts at the top, **HOLMES**, and the player tries to keep it. Five ranks, best
-first: HOLMES, [Rank 4], [Rank 3], [Rank 2], AVERAGE (the three middle names are for the game's creator to
-choose: `name` in `src/data/detectiveStanding.js`).
+first: **HOLMES**, **INSPECTOR**, **DETECTIVE**, **GUMSHOE**, **AVERAGE** (`RANKS` in
+`src/data/detectiveStanding.js`).
 
 - A score from 0 to 100 (a new game starts at 90). Each rank starts at a score (`min`).
 - Events change it (`STANDING_EVENTS`): solving a riddle (more if certain than on a hunch), finding a
@@ -306,7 +309,10 @@ choose: `name` in `src/data/detectiveStanding.js`).
   "Narrow it down" option, more detailed dialogue through `DetectiveStanding.pick()`), so mistakes cost more
   there (`penaltyScale`) and gains count for less (`rewardScale`). Each hint taken on a puzzle makes a later
   mistake on that same puzzle cost more. The story never locks anything behind a rank.
-- Code: `DetectiveStanding.record(event, { puzzle })`, `useHint(puzzle)`, `rank()`, `assistance()` in
+- Points go up and down continuously; enough lost and the rank drops, enough won and it rises. The one
+  exception is the stranger's riddle, which only introduces the system: its answers still win or lose
+  points, but never below the current rank (`keepRank` in `src/data/riddle.js`, passed to `record()`).
+- Code: `DetectiveStanding.record(event, { puzzle, keepRank })`, `useHint(puzzle)`, `rank()`, `assistance()` in
   `src/systems/DetectiveStanding.js`. It lives in `gameState.standing` (`{ score, history, hints }`), saved with
   everything else. A small message shows whenever it rises or falls, and when the rank changes.
 - The profile (`StandingScene`): the five ranks with the current one marked, a bar, what the rank means and
@@ -317,8 +323,11 @@ choose: `name` in `src/data/detectiveStanding.js`).
 Everything about it is in `src/data/riddle.js`: `text` (the note), `answer` (the id of the place it points
 to, from `places`), `hints` (one per assistance level), and the list for "Narrow it down". After changing the
 riddle, also rewrite Todd's thought once he has it (`ch1_riddle_solved` in `src/data/dialogue.json`).
-**The riddle in there now is a stand-in**: a traditional riddle ("What has a face and two hands, but no arms or
-legs?" A clock), until the creator supplies the real one.
+The riddle is the creator's:
+
+> Tis true I have both face and hands, / And move before your eyes, / Yet when I go, my body stands, / And when I stand, I lie.
+
+The answer is a clock: the clock tower in the square.
 
 On the riddle screen: **Think it over** (a hint), **Narrow it down** (higher ranks), **It points to...** (choose
 a place, then "That's it. I'm sure." or "Worth a look. A hunch."), **Put it down**. Wrong answers never block

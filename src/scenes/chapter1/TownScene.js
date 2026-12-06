@@ -66,7 +66,9 @@ const TOUR_SPEED = 40;      // the officer's walking speed (Todd walks at 60)
 const LEASH_FAR = 110;      // if Todd falls this far behind, the officer stops and waits...
 const LEASH_NEAR = 70;      // ...until he's this close again
 const CALL_EVERY_MS = 5000; // how often he calls "This way!" while waiting for him to catch up
-const STUCK_MS = 3000;      // not moving this long (and nothing in his way): skip to his next corner
+const STUCK_MS = 3000;      // not moving this long (and nothing in his way): he works out his route again
+const CAR_FROM_BELOW = 260; // the stranger's car drives in from this far down Main Street
+const CAR_SIDE = 8;         // how far left of the car's middle he gets in and out
 
 export class TownScene extends Phaser.Scene {
   constructor() {
@@ -320,9 +322,13 @@ export class TownScene extends Phaser.Scene {
     tour.state = 'walking';
     tour.marker?.remove();
     tour.marker = null;
+    // (Each walk gets a number. If he has to set off again from where he is,
+    // the old walk ends, and its number no longer matches, so it's ignored.)
+    tour.leg = (tour.leg ?? 0) + 1;
+    const leg = tour.leg;
     const route = this.finder.find({ x: officer.x, y: officer.y }, target) ?? [target];
     officer.walkPath(route, { speed: TOUR_SPEED }).then(() => {
-      if (!this.tour || this.tour.state !== 'walking' || !officer.active) return;
+      if (!this.tour || this.tour.leg !== leg || this.tour.state !== 'walking' || !officer.active) return;
       // There: he turns to look for Todd, and waits.
       tour.state = 'waiting';
       officer.paused = false;
@@ -351,15 +357,15 @@ export class TownScene extends Phaser.Scene {
         showBubble(this, officer, 'This way!', 1200);
       }
       // Never stuck: if he hasn't moved for a while (and isn't waiting for
-      // Todd or for Todd to get out of his way), he hops on to his next corner.
+      // Todd or for Todd to get out of his way), he works out his route again
+      // from where he's standing and walks on. (He never jumps ahead.)
       const route = officer.route;
       const moved = Math.abs(officer.x - tour.stuck.x) + Math.abs(officer.y - tour.stuck.y) > 0.5;
       tour.stuck.x = officer.x; tour.stuck.y = officer.y;
       if (moved || officer.paused || !route || route.blockedMs > 0 || route.waitMs > 0) tour.stuck.ms = 0;
       else if ((tour.stuck.ms += delta) > STUCK_MS) {
-        const next = route.points[route.index];
-        if (next) officer.setPosition(next.x, next.y);
         tour.stuck.ms = 0;
+        this.walkToStop();
       }
     }
     if (tour.state === 'waiting' && this.cine.inControl) officer.faceTowards(this.todd);
@@ -505,15 +511,25 @@ export class TownScene extends Phaser.Scene {
     const todd = this.todd;
     cine.takeControl();
     this.finder = new PathFinder(this, this.room);
-    // His car, parked on Main Street, facing north.
+    // A dark car comes up Main Street from the south and pulls in.
     const at = this.room.getSpawnPoint('stranger_car');
-    const car = this.add.image(at.x, at.y, propTextureKey('car_dark_rear')).setOrigin(0.5, 1).setDepth(at.y);
+    const car = this.add.image(at.x, at.y + CAR_FROM_BELOW, propTextureKey('car_dark_rear')).setOrigin(0.5, 1).setDepth(at.y + CAR_FROM_BELOW);
+    await cine.wait(500);
+    Sfx.carPass(0, 0.5);
+    todd.faceTowards(car.x, car.y);
+    await cine.tween({ targets: car, y: at.y, duration: 2600, ease: 'Quad.easeOut', onUpdate: () => car.setDepth(car.y) });
+    await cine.wait(500);
+    // A man gets out (the driver's side, on the left) and steps away from it.
     const from = this.room.getSpawnPoint('stranger_start');
-    const man = new NPC(this, from.x, from.y, 'anon_man', { facing: 'left', speed: 34 });
+    const carSide = { x: at.x - CAR_SIDE, y: from.y };
+    const man = new NPC(this, carSide.x, carSide.y, 'anon_man', { facing: 'left', speed: 34 });
     man.setAlpha(0);
-    await cine.wait(700);
+    Sfx.door();
+    man.appear(200);
+    await man.walkTo(from.x, from.y);
+    Sfx.doorClose();
+    await cine.wait(400);
     // He comes over.
-    man.appear(300);
     const meet = { x: Math.round(todd.x + 20), y: Math.round(todd.y) };
     await man.walkPath(this.finder.find(from, meet) ?? [meet]);
     man.faceTowards(todd);
@@ -534,9 +550,11 @@ export class TownScene extends Phaser.Scene {
     todd.faceTowards(man.x, man.y);
     await cine.say('ch1_stranger_2');
     await walkingAway;
-    // Into the car, and away up Main Street. Todd watches him go.
-    man.faceDirection('right');
-    await man.disappear(250);
+    // Into the car (he steps in as the door opens), and away up Main Street.
+    // Todd watches him go.
+    Sfx.door();
+    man.walkTo(carSide.x, carSide.y);
+    await man.disappear(300);
     Sfx.doorClose();
     todd.faceTowards(car.x, car.y);
     await cine.wait(900);

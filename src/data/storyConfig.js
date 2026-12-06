@@ -14,13 +14,20 @@ export const STORY = {
   managerName: 'Manager',      // [TBD]
   cityName: 'the city',        // [TBD]
   storeName: 'QuikStop',       // [TBD]
-  officerName: 'Hayes',        // [TBD] the Dullsville police officer (chapter 1, sequence 2)
+  officerName: 'Hayes',        // the Dullsville police officer (chapter 1, sequence 2). Decided.
   // The mysterious man has no name on purpose (decided, not TBD).
   strangerLabel: '???',
   // The stranger's note (chapter 1, sequence 3): set in src/data/riddle.js.
   riddleText: RIDDLE.text,
   riddleAnswer: (RIDDLE.places.find((p) => p.id === RIDDLE.answer)?.label ?? '?').toLowerCase(),
 };
+
+// BACKSTORY (decided by the game's creator; not shown on screen as-is).
+// Todd's last case: he got the wrong man convicted. The crucial evidence (or
+// the deduction that would have cleared him) only came to light after it was
+// already too late. Officer Hayes brings it up at the end of the tour
+// ("ch1_tour_final_1"). Anything more about it is for later chapters.
+
 
 // Replaces every {key} in a piece of text with the value from STORY.
 // Unknown keys are left as they are so a typo is easy to spot on screen.

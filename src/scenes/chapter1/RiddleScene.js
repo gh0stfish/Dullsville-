@@ -14,7 +14,9 @@
 // Right + certain: solved, standing up. Right + hunch: solved, up a little.
 // Wrong + hunch: exploring a possibility (costs very little).
 // Wrong + certain: a confident, unsupported deduction (costs more).
-// A wrong answer never blocks anything: he just thinks again.
+// A wrong answer never blocks anything: he just thinks again. (This riddle
+// introduces the standing: its points move, but it never costs a rank. See
+// RIDDLE.keepRank.)
 //
 // The riddle, its answer and its hints are in src/data/riddle.js.
 //
@@ -68,6 +70,7 @@ export class RiddleScene extends Phaser.Scene {
     this.messageColour = PALETTE.slate;
     this.choice = null;             // the place being considered
     this.narrowed = false;
+    this.placesNote = null;         // e.g. "I've already ruled that out." over the list
     this.ruledOut = new Set();      // places already tried and found wrong
     touchControls.setMode('menu');
     this.scene.bringToTop();
@@ -105,8 +108,9 @@ export class RiddleScene extends Phaser.Scene {
     let y = y0 + 12 + Math.ceil(riddle.height) + 6;
     add(this.add.rectangle(x0 + 16, y, PAPER.width - 32, 1, PALETTE.silver).setOrigin(0));
     y += 5;
-    // A hint, or what he thinks of his last guess.
-    if (this.message) {
+    // A hint, or what he thinks of his last guess. (Not on the list of places:
+    // it's long, and needs the room.)
+    if (this.message && this.page !== 'places') {
       const msg = add(addText(this, cx, y, this.message, { origin: [0.5, 0], colour: this.messageColour, align: 1 }));
       msg.setMaxWidth(PAPER.width - 24);
       y += Math.ceil(msg.height) + 5;
@@ -171,7 +175,10 @@ export class RiddleScene extends Phaser.Scene {
       onChoose: () => this.consider(place),
     }));
     items.push({ label: 'Back', onChoose: () => this.goTo('main') });
-    return { title: 'Where does it point?', items };
+    // (A note about the last choice replaces the title for a moment.)
+    const title = this.placesNote ?? 'Where does it point?';
+    this.placesNote = null;
+    return { title, items };
   }
 
   sureItems() {
@@ -211,7 +218,7 @@ export class RiddleScene extends Phaser.Scene {
   }
 
   consider(place) {
-    if (this.ruledOut.has(place.id)) { this.say(ALREADY_RULED_OUT, PALETTE.grey, 'places'); return; }
+    if (this.ruledOut.has(place.id)) { this.placesNote = ALREADY_RULED_OUT; Sfx.advance(); this.build(); return; }
     this.choice = place;
     this.goTo('sure');
   }
@@ -220,7 +227,7 @@ export class RiddleScene extends Phaser.Scene {
   answer(certain) {
     const place = this.choice;
     if (place.id === RIDDLE.answer) {
-      DetectiveStanding.record(certain ? 'riddle_solved' : 'riddle_solved_hunch', { puzzle: RIDDLE.id });
+      DetectiveStanding.record(certain ? 'riddle_solved' : 'riddle_solved_hunch', { puzzle: RIDDLE.id, keepRank: RIDDLE.keepRank });
       Sfx.uiSelect();
       this.onResult({ solved: true, certain });
       this.close(true);
@@ -228,7 +235,7 @@ export class RiddleScene extends Phaser.Scene {
     }
     this.ruledOut.add(place.id);
     // Exploring a possibility costs little; being sure without good reason costs more.
-    DetectiveStanding.record(certain ? 'deduction_incorrect' : 'exploration_miss', { puzzle: RIDDLE.id });
+    DetectiveStanding.record(certain ? 'deduction_incorrect' : 'exploration_miss', { puzzle: RIDDLE.id, keepRank: RIDDLE.keepRank });
     Sfx.uiBack();
     this.say(certain ? WRONG_CERTAIN : WRONG_HUNCH, PALETTE.red);
   }

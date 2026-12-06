@@ -120,7 +120,7 @@ export class UIScene extends Phaser.Scene {
       if (delta === 0) return;
       this.showToast(delta > 0 ? 'Detective Standing rose' : 'Detective Standing fell');
       if (before !== after) {
-        const name = after.name ?? after.placeholder ?? after.id;
+        const name = after.name ?? after.id;
         this.time.delayedCall(2600, () => this.showToast(`Standing: ${name}`));
       }
     });

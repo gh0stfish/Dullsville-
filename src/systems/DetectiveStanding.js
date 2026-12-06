@@ -6,6 +6,7 @@
 //   DetectiveStanding.assistance();                 // 4 (HOLMES) ... 0 (AVERAGE)
 //   DetectiveStanding.useHint('stranger_riddle');   // a hint was taken on this puzzle
 //   DetectiveStanding.record('deduction_incorrect', { puzzle: 'stranger_riddle' });
+//   DetectiveStanding.record('exploration_miss', { keepRank: true });  // points only, never the rank
 //   DetectiveStanding.pick('note_look', exists);    // 'note_look_a4' ... or 'note_look'
 //
 // The state lives in gameState.standing, so it is saved with everything else
@@ -14,7 +15,10 @@
 //
 // record() changes the score: the event's delta, times the rank's
 // rewardScale or penaltyScale, and for mistakes also times the hints already
-// used on that puzzle. It returns the change, and tells the UI (a small toast;
+// used on that puzzle. Lose enough points and the rank drops; win enough and
+// it rises. With keepRank (e.g. the first riddle, which only introduces the
+// system) the points still move, but never below the current rank. It
+// returns the change, and tells the UI (a small toast;
 // another when the rank changes).
 
 import { gameState } from './GameState.js';
@@ -31,9 +35,9 @@ export const DetectiveStanding = {
     return RANKS.find((r) => score >= r.min) ?? RANKS[RANKS.length - 1];
   },
 
-  // The name to show for a rank (the middle ranks may not be named yet).
+  // The name to show for a rank.
   rankName(rank = DetectiveStanding.rank()) {
-    return rank.name ?? rank.placeholder ?? rank.id;
+    return rank.name ?? rank.id;
   },
 
   assistance: () => DetectiveStanding.rank().assistance,
@@ -55,7 +59,7 @@ export const DetectiveStanding = {
   hintsUsed: (puzzle) => state().hints[puzzle] ?? 0,
 
   // Applies an event (see STANDING_EVENTS). Returns the change in score.
-  record(event, { puzzle = null } = {}) {
+  record(event, { puzzle = null, keepRank = false } = {}) {
     const info = STANDING_EVENTS[event];
     if (!info) { console.warn(`Unknown Detective Standing event "${event}".`); return 0; }
     const before = DetectiveStanding.rank();
@@ -68,7 +72,8 @@ export const DetectiveStanding = {
     }
     delta = Math.round(delta);   // (a tiny loss at AVERAGE rounds to nothing)
     const s = state();
-    const score = Math.max(0, Math.min(STANDING.MAX, s.score + delta));
+    const floor = keepRank ? before.min : 0;
+    const score = Math.max(floor, Math.min(STANDING.MAX, s.score + delta));
     delta = score - s.score;
     s.score = score;
     s.history.unshift({ event, delta, puzzle });

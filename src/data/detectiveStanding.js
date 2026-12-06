@@ -13,8 +13,7 @@
 export const STANDING = { MAX: 100, START: 90 };
 
 // The five classifications, best first. Every one of them is still a detective.
-//   name           shown on screen. The three middle names are for the creator
-//                  to choose: leave name null and the screen shows `placeholder`.
+//   name           shown on screen
 //   min            the lowest score that still counts as this rank
 //   assistance     how much help the game gives at this rank (4 = most, 0 = none):
 //                  more detailed observations, extra deduction options, stronger
@@ -23,9 +22,9 @@ export const STANDING = { MAX: 100, START: 90 };
 //   rewardScale    multiplies standing GAINED (easier to climb back from low down)
 export const RANKS = [
   { id: 'holmes', name: 'HOLMES', min: 80, assistance: 4, penaltyScale: 1.5, rewardScale: 0.75 },
-  { id: 'rank4', name: null, placeholder: '[Rank 4]', min: 60, assistance: 3, penaltyScale: 1.25, rewardScale: 0.9 },
-  { id: 'rank3', name: null, placeholder: '[Rank 3]', min: 40, assistance: 2, penaltyScale: 1.0, rewardScale: 1.0 },
-  { id: 'rank2', name: null, placeholder: '[Rank 2]', min: 20, assistance: 1, penaltyScale: 0.75, rewardScale: 1.1 },
+  { id: 'inspector', name: 'INSPECTOR', min: 60, assistance: 3, penaltyScale: 1.25, rewardScale: 0.9 },
+  { id: 'detective', name: 'DETECTIVE', min: 40, assistance: 2, penaltyScale: 1.0, rewardScale: 1.0 },
+  { id: 'gumshoe', name: 'GUMSHOE', min: 20, assistance: 1, penaltyScale: 0.75, rewardScale: 1.1 },
   { id: 'average', name: 'AVERAGE', min: 0, assistance: 0, penaltyScale: 0.5, rewardScale: 1.25 },
 ];
 
