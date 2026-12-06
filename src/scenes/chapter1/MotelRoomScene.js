@@ -146,8 +146,9 @@ export class MotelRoomScene extends Phaser.Scene {
     this.knockAgain?.remove();
     this.knocked = false;
     cine.takeControl();
+    // He walks the last step or two to the door.
     const at = this.points.answer_door;
-    this.todd.setPosition(at.x, at.y);
+    await cine.stepPlayerTo(at.x, at.y);
     this.todd.faceDirection('down');
     await this.todd.playInteract(350);
     Sfx.door();

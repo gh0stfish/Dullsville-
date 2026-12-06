@@ -18,6 +18,11 @@
 //   // ...the scene's update() calls cine.update(time)...
 //   cine.takeControl();                           // cutscene again
 //
+// Only for a step or two in a cutscene (lining him up with a door he has
+// just used) does the game move him itself, and then he walks, never jumps:
+//
+//   await cine.stepPlayerTo(x, y);
+//
 // If the scene is stopped part-way (e.g. "Quit to Main Menu"), its timers
 // and tweens are thrown away, so a waiting cutscene simply never carries on.
 
@@ -109,6 +114,34 @@ export class Cinematic {
       this.player.move(direction);
     }
     this.interactions?.update(time);
+  }
+
+  // A few steps on his own during a cutscene (not while the player has
+  // control). Straight lines, sideways first, then up or down, at his normal
+  // walking speed. If something is in the way he gives up after maxMs and
+  // stays where he got to.
+  stepPlayerTo(x, y, { maxMs = 2000 } = {}) {
+    const player = this.player;
+    const scene = this.scene;
+    const CLOSE = 2;   // pixels: close enough to call it there
+    return new Promise((resolve) => {
+      const started = scene.time.now;
+      const step = () => {
+        const dx = x - player.x, dy = y - player.y;
+        const there = Math.abs(dx) < CLOSE && Math.abs(dy) < CLOSE;
+        if (there || !player.active || scene.time.now - started > maxMs) {
+          scene.events.off('update', step);
+          if (!player.active) { resolve(); return; }
+          player.stop();
+          if (there) player.setPosition(x, y);   // (the last pixel or two)
+          resolve();
+          return;
+        }
+        player.move(Math.abs(dx) >= CLOSE ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+      };
+      scene.events.on('update', step);
+      scene.events.once('shutdown', () => scene.events.off('update', step));
+    });
   }
 
   wait(ms) {

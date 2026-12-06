@@ -719,7 +719,8 @@
       { "speaker": "officer", "portrait": "officer_excited", "text": "Last stop. The sheriff's office. That's where I work!" },
       { "speaker": "officer", "portrait": "officer_excited", "text": "Honestly, Mr. {protagonistName}, it's an honour. All those cases. Detective of the Year." },
       { "speaker": "officer", "portrait": "officer_neutral", "text": "Everybody knew your name. Case after case, you always got there." },
-      { "speaker": "officer", "portrait": "officer_neutral", "text": "Except... your last case. That one ended badly, didn't it?" }
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "Except... your last case. That one ended badly, didn't it?" },
+      { "speaker": "officer", "portrait": "officer_neutral", "text": "The wrong man convicted. And the evidence that would have cleared him turned up after. When it was already too late." }
     ]
   },
   "ch1_tour_final_2": {
@@ -782,29 +783,31 @@
   "ch1_stranger_1": {
     "speaker": "anonMan",
     "lines": [
-      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "You're the one asking about JR." },
-      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "Who are you?" },
-      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Doesn't matter." },
-      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "They won't help you in there. As far as they're concerned, it's over." },
-      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "If you want answers about JR, you won't find them here. You'll have to look somewhere else." },
-      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Here." }
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Hark! Thou art the one who goeth about asking after JR, art thou not?" },
+      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "...Who are you?" },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "A name? Nay, nay. Names are for tavern ledgers and wanted posters." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Thou shalt find no help within yon walls. They have closed the book upon the lad, and sealed it with wax." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "If answers thou wouldst have of JR, thou must seek them elsewhere, good sir." },
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Take this. Read it well. Read it twice, if thou must." }
     ]
   },
   "ch1_stranger_note": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["The note says:", "{riddleText}"]},
   "ch1_stranger_2": {
     "speaker": "protagonist",
     "lines": [
-      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "What is this supposed to-", "interrupt": true}
+      { "speaker": "protagonist", "portrait": "protagonist_coat_confused", "text": "What is this supposed to-", "interrupt": true},
+      { "speaker": "anonMan", "portrait": "anon_man_shadowed", "text": "Fare thee well, Detective! Godspeed!" }
     ]
   },
   "ch1_stranger_after": {
     "speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_confused",
     "lines": [
       "No name. Kept his face hidden the whole time.",
+      "And who talks like that?",
       "How did he know I was asking about JR?",
       "And if he knows something, why not just say it?"
     ]
   },
   "ch1_room_note": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["Time to look at that note properly."]},
-  "ch1_riddle_solved": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["A face and two hands... a clock.", "The clock tower. In the square."]}
+  "ch1_riddle_solved": {"speaker": "protagonist", "type": "thought", "portrait": "protagonist_coat_thinking", "lines": ["A face and hands. It goes, but its body stands still.", "And when it stops, it lies. It shows the wrong time.", "A clock. The clock tower, in the square."]}
 }
