@@ -30,7 +30,12 @@ export class MenuList {
     this.setItems(items);
 
     const keyboard = scene.input.keyboard;
-    const on = (keys, fn) => keys.forEach((k) => keyboard.on(`keydown-${k}`, () => { if (this.enabled) fn(); }));
+    this.keyHandlers = [];   // (kept, so destroy() can take them off again)
+    const on = (keys, fn) => keys.forEach((k) => {
+      const handler = () => { if (this.enabled && !this.destroyed) fn(); };
+      keyboard.on(`keydown-${k}`, handler);
+      this.keyHandlers.push([`keydown-${k}`, handler]);
+    });
     on(['UP', 'W'], () => this.move(-1));
     on(['DOWN', 'S'], () => this.move(1));
     on(['ENTER', 'E', 'SPACE'], () => this.choose());
@@ -95,7 +100,7 @@ export class MenuList {
     if (!item) return;
     if (item.onChoose) { Sfx.uiSelect(); item.onChoose(); }
     else if (item.onRight) this.side('onRight');
-    this.refresh();
+    if (!this.destroyed) this.refresh();   // (choosing may have replaced this menu)
   }
 
   side(which) {
@@ -103,7 +108,7 @@ export class MenuList {
     if (!item?.[which]) return;
     item[which]();
     Sfx.uiToggle();
-    this.refresh();
+    if (!this.destroyed) this.refresh();
   }
 
   setVisible(visible) {
@@ -111,7 +116,11 @@ export class MenuList {
     this.cursor.setVisible(visible);
   }
 
+  // Removes the menu (and its keys), e.g. to put a different one in its place.
   destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.keyHandlers.forEach(([event, handler]) => this.scene.input.keyboard?.off(event, handler));
     this.texts.forEach((t) => { t.hit.destroy(); t.valueText?.destroy(); t.destroy(); });
     this.cursor.destroy();
   }

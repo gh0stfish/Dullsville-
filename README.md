@@ -179,10 +179,11 @@ milestone 12). The door is locked until the shift ends (milestone 7).
 ## Saving
 
 The game saves itself at story checkpoints (after the manager talks to you, after the footage is marked,
-on arriving home, at the title, and in chapter 1 at the start of the train ride, on waking before the station and on arriving, and through sequence 2 in town, at the motel and in Room 3); a small **Saved** sign shows in the corner. **Continue** on the main
+on arriving home, at the title, and in chapter 1 at the start of the train ride, on waking before the station and on arriving, through sequence 2 in town, at the motel, in Room 3 and after every stop of the tour, and through sequence 3 at the police station, after the note and in Room 3); a small **Saved** sign shows in the corner. **Continue** on the main
 menu picks up from the last save. Saves live in the browser (`localStorage`, key `dullsville.save`), so they
 stay on that device and browser. Settings (volume, text speed, objective, marker, fullscreen) are saved separately,
-so they survive starting a new game. `src/systems/SaveGame.js` has a version number and an `upgradeSave` hook
+so they survive starting a new game. The Detective Standing (sequence 3) is part of the save; older saves
+load with a fresh one. `src/systems/SaveGame.js` has a version number and an `upgradeSave` hook
 for when later chapters change what a save holds.
 
 ## Music and sound
@@ -262,7 +263,10 @@ The end card now comes at the end of this sequence (`src/ui/EndCard.js`, shared 
 | `MotelScene` | The office. The receptionist is losing a fight in **Repercussion** on her phone (shown beside the desk); fully booked, one room with no electricity, the engineer isn't coming. She opens the electrical room (checkpoint) |
 | `BreakerPanelScene` | The puzzle: on the breaker panel ROOM 3 is off; flipping it sparks and trips it again. The fault is a loose wire in Room 3's junction box; the screwdriver is in the toolbox on the workbench. Fix the wire, flip ROOM 3: power (checkpoint). The objective's checklist tracks it |
 | `MotelScene` | Back at the desk: "Oh! It actually worked." The room is free; the key (checkpoint). Room 3's door in town now opens |
-| `MotelRoomScene` | Room 3: look around (bed, window, TV, bathroom, phone; checkpoint). After three, a knock: **you answer the door**. The officer: "Mr... Todd?", a huge fan of his detective career. The end card "CHAPTER ONE / The Motel" (checkpoint) |
+| `MotelRoomScene` | Room 3: look around (bed, window, TV, bathroom, phone; checkpoint). After three, a knock: **you answer the door**. The officer: "Mr... Todd?", a huge fan of his detective career |
+| `MotelRoomScene` `morning` | "The next morning": another knock. The officer offers a tour of town; Todd says no, then gives in (checkpoint) |
+| `TownScene` `tour` | **A walk around town: you follow the officer.** He walks to a stop (the park, the bandstand, the town hall, the diner), stops and waits with a **!** over him, and only talks when you walk up and press E. Then on to the next stop (checkpoint after each). He never gets far ahead: if you fall behind he stops, turns and waits ("This way!"). Off-screen, an arrow at the edge of the screen points at him; on the paper map (M) he has a blue pin and a line in the key. The last stop, the sheriff's office: his successes, then his last case. Todd goes quiet. "I still think you have so many wins so one loss doesn't matter". No answer. "I have to go back, I have work to do." He goes inside |
+| `TownScene` | "Return to the motel." Reaching the motel forecourt ends the sequence: "CHAPTER ONE / The Motel / Sequence complete", and any key carries on into sequence 3 (checkpoint) |
 
 - Speech bubbles over heads (`?`, `!`, `...`): `showBubble()` in `src/ui/Bubble.js`.
 - New story flags: `officerNoticedTodd`, `metReceptionist`, `panelFound`, `faultFound`, `hasScrewdriver`,
@@ -273,6 +277,57 @@ The end card now comes at the end of this sequence (`src/ui/EndCard.js`, shared 
   and the phone game screens (`tools/art/motel.mjs`, maps in `tools/art/motelMap.mjs`). New sounds:
   `amb_town`, `amb_motel`, `knock`, `breaker`, `spark`, `phone_bleeps`, `phone_lose`, `key_jingle`,
   `typing`, `screwdriver`.
+
+- The officer's routes between stops are worked out in the game (`src/systems/PathFinder.js`) from the same
+  solid things that stop Todd, preferring long straight lines and the open street over the backs of buildings.
+  If he ever stops moving with nothing in his way, he hops on to his next corner, so he can't get stuck.
+
+## Chapter 1, sequence 3: The First Lead
+
+| Scene | What happens |
+| --- | --- |
+| `TownScene` `seq3_start` | "The next day": out of Room 3. Objective: the police station (the sheriff's office; circled on the map) (checkpoint) |
+| `PoliceStationScene` | Inside: walk up to the counter and talk to the desk sergeant. JR was declared dead, the case is closed, there is nothing new. Officer Hayes is at his desk. Todd isn't satisfied (checkpoints) |
+| `TownScene` `from_police` | Outside, a man he doesn't know comes over: if he wants answers about JR he'll have to look somewhere else. He hands over a note (the riddle), walks back to his car and drives off up Main Street. Todd: no name, face hidden... "Return to the motel." (checkpoint) |
+| `MotelRoomScene` | Back in Room 3, the **Detective Standing** is introduced (it is in the pause menu from now on). The note lies on the bed: E opens the riddle screen (`RiddleScene`). Solving it ends the sequence: "CHAPTER ONE / The First Lead" (checkpoint) |
+
+### Detective Standing
+
+Not experience points: Todd starts at the top, **HOLMES**, and the player tries to keep it. Five ranks, best
+first: HOLMES, [Rank 4], [Rank 3], [Rank 2], AVERAGE (the three middle names are for the game's creator to
+choose: `name` in `src/data/detectiveStanding.js`).
+
+- A score from 0 to 100 (a new game starts at 90). Each rank starts at a score (`min`).
+- Events change it (`STANDING_EVENTS`): solving a riddle (more if certain than on a hunch), finding a
+  relevant clue, reading evidence correctly, connecting evidence, a supported deduction (all up); a possibility
+  checked that went nowhere (a little down), an unsupported conclusion, being certain and wrong, ignoring
+  important evidence (more down). Nothing rewards just looking at everything.
+- Higher ranks get more help (`assistance` 4 at HOLMES down to 0 at AVERAGE: stronger riddle hints, a
+  "Narrow it down" option, more detailed dialogue through `DetectiveStanding.pick()`), so mistakes cost more
+  there (`penaltyScale`) and gains count for less (`rewardScale`). Each hint taken on a puzzle makes a later
+  mistake on that same puzzle cost more. The story never locks anything behind a rank.
+- Code: `DetectiveStanding.record(event, { puzzle })`, `useHint(puzzle)`, `rank()`, `assistance()` in
+  `src/systems/DetectiveStanding.js`. It lives in `gameState.standing` (`{ score, history, hints }`), saved with
+  everything else. A small message shows whenever it rises or falls, and when the rank changes.
+- The profile (`StandingScene`): the five ranks with the current one marked, a bar, what the rank means and
+  the last few changes. Pause menu → **Detective Standing**.
+
+### The stranger's riddle
+
+Everything about it is in `src/data/riddle.js`: `text` (the note), `answer` (the id of the place it points
+to, from `places`), `hints` (one per assistance level), and the list for "Narrow it down". After changing the
+riddle, also rewrite Todd's thought once he has it (`ch1_riddle_solved` in `src/data/dialogue.json`).
+**The riddle in there now is a stand-in**: a traditional riddle ("What has a face and two hands, but no arms or
+legs?" A clock), until the creator supplies the real one.
+
+On the riddle screen: **Think it over** (a hint), **Narrow it down** (higher ranks), **It points to...** (choose
+a place, then "That's it. I'm sure." or "Worth a look. A hunch."), **Put it down**. Wrong answers never block
+anything; a wrong hunch costs very little, a wrong certainty costs more.
+
+- New story flags: `tourOffered`, `tourStop1`-`tourStop4`, `tourDone`, `sequence2Complete`, `seq3Started`,
+  `askedPoliceAboutJR`, `metStranger`, `hasStrangerNote`, `standingIntroduced`, `riddleSolved`.
+- New art (generated): the desk sergeant and the man outside the station (sprites and portraits), the police
+  station (`tools/art/police.mjs`, map `tools/art/policeMap.mjs`), the man's car seen from behind.
 
 ## Maps (Tiled)
 
@@ -299,5 +354,6 @@ adds the tutorial, customers and manager.
 - [x] 11. Main menu, pause menu, settings, saving and Continue
 - [x] Extra: music and sound effects for every scene; the town of Dullsville and its intro
 - [x] Chapter 1, sequence 1: The Train
-- [x] Chapter 1, sequence 2: The Motel
+- [x] Chapter 1, sequence 2: The Motel (with its ending, A Walk Around Town)
+- [x] Chapter 1, sequence 3: The First Lead
 - [ ] 12–15. See the brief, section 18

@@ -34,6 +34,9 @@ import { TrainInteriorScene } from './scenes/chapter1/TrainInteriorScene.js';
 import { FlashbackScene } from './scenes/chapter1/FlashbackScene.js';
 import { DreamScene } from './scenes/chapter1/DreamScene.js';
 import { TownMapScene } from './scenes/TownMapScene.js';
+import { StandingScene } from './scenes/StandingScene.js';
+import { PoliceStationScene } from './scenes/chapter1/PoliceStationScene.js';
+import { RiddleScene } from './scenes/chapter1/RiddleScene.js';
 // Chapter 1, sequence 2: the motel.
 import { TownScene } from './scenes/chapter1/TownScene.js';
 import { MotelScene } from './scenes/chapter1/MotelScene.js';
@@ -68,7 +71,7 @@ const config = {
     BootScene, PreloadScene, SplashScene, MainMenuScene, SettingsScene,
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TicketScene, TitleRevealScene, IntroScene,
     TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene,
-    TownScene, MotelScene, MotelRoomScene, BreakerPanelScene, TownMapScene,
+    TownScene, MotelScene, MotelRoomScene, PoliceStationScene, BreakerPanelScene, RiddleScene, TownMapScene, StandingScene,
     UIScene, PauseScene,
   ],
 };

@@ -13,5 +13,8 @@
   "badge": { "kind": "personal", "text": "My old badge. Still carry it. Habit.", "tags": ["past", "career"] },
   "case_file": { "kind": "personal", "text": "The last case file. Taped shut. CLOSED. Not tonight.", "tags": ["past", "wrongful_conviction"] },
   "frame": { "kind": "personal", "text": "A photo frame, face down. Leave it.", "tags": ["past", "girlfriend"] },
-  "ticket": { "kind": "case", "text": "Train ticket to Dullsville. One way, 06:10. Initials: {traineeInitials}.", "tags": ["ticket", "trainee", "dullsville"] }
+  "ticket": { "kind": "case", "text": "Train ticket to Dullsville. One way, 06:10. Initials: {traineeInitials}.", "tags": ["ticket", "trainee", "dullsville"] },
+  "police_jr": { "kind": "case", "text": "Dullsville police: JR's case is closed. Declared dead. Nothing new.", "tags": ["trainee", "police", "dullsville"] },
+  "stranger_note": { "kind": "case", "text": "A man outside the police station gave me a note. A riddle. No name, face hidden. He drove off.", "tags": ["stranger_note", "trainee", "dullsville"] },
+  "riddle_answer": { "kind": "case", "text": "The note points to {riddleAnswer}.", "tags": ["stranger_note", "dullsville"] }
 }

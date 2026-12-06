@@ -1422,5 +1422,53 @@
   "base": 0,
   "wall": true,
   "glow": false
+ },
+ {
+  "name": "police_counter",
+  "width": 84,
+  "height": 30,
+  "base": 12,
+  "wall": false,
+  "glow": true
+ },
+ {
+  "name": "police_desk",
+  "width": 44,
+  "height": 26,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "police_cabinet",
+  "width": 18,
+  "height": 36,
+  "base": 10,
+  "wall": false,
+  "glow": false
+ },
+ {
+  "name": "police_board",
+  "width": 38,
+  "height": 24,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "police_sign",
+  "width": 70,
+  "height": 11,
+  "base": 0,
+  "wall": true,
+  "glow": false
+ },
+ {
+  "name": "car_dark_rear",
+  "width": 26,
+  "height": 24,
+  "base": 0,
+  "wall": false,
+  "glow": true
  }
 ]

@@ -4,9 +4,9 @@
 // apartment is the real apartment map from the prologue, lit the same way,
 // with the cereal box still on the table where he opened it.
 //
-//   He stands at the table:  "was that man in the store JC"
+//   He stands at the table:  "was that man in the store JR"
 //   (the man from the store flickers at the edge of the memory, unseen face)
-//   "Can't be JC has been missing for 5 years, ... I should get some sleep"
+//   "Can't be JR has been missing for 5 years, ... I should get some sleep"
 //   Then the player walks him to bed (only the bed can be used: nothing else
 //   in the flat is part of this memory). At the bed he switches off the
 //   bedside lamp and goes to sleep. Then the dream (DreamScene).
@@ -15,7 +15,7 @@ import * as Phaser from 'phaser';
 import { DEPTH } from '../../config.js';
 import { PALETTE } from '../../data/palette.js';
 import { propTextureKey } from '../../data/assets.js';
-import { addText } from '../../ui/text.js';
+import { showCaption } from '../../ui/Caption.js';
 import { buildTiledMap } from '../../systems/TiledMap.js';
 import { gameState } from '../../systems/GameState.js';
 import { Audio } from '../../systems/Audio.js';
@@ -65,10 +65,7 @@ export class FlashbackScene extends Phaser.Scene {
     await cine.fadeIn(1800, [242, 240, 229]);
 
     // A small caption, so it's clear when this is.
-    const label = addText(this, 10, 25, 'The night before', { colour: PALETTE.cream });
-    const backing = this.add.rectangle(6, 23, Math.ceil(label.width) + 8, 12, PALETTE.black, 0.6).setOrigin(0);
-    const caption = this.add.container(0, 0, [backing, label]).setScrollFactor(0).setDepth(DEPTH.overlay + 5).setAlpha(0);
-    this.tweens.chain({ targets: caption, tweens: [{ alpha: 1, duration: 900 }, { alpha: 1, duration: 2400 }, { alpha: 0, duration: 900 }] });
+    showCaption(this, 'The night before');
 
     await cine.wait(2000);
     await cine.say('ch1_flashback_jc');

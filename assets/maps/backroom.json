@@ -2249,7 +2249,7 @@
    "columns": 0,
    "margin": 0,
    "spacing": 0,
-   "tilecount": 178,
+   "tilecount": 184,
    "tilewidth": 360,
    "tileheight": 116,
    "grid": {
@@ -3325,6 +3325,42 @@
      "image": "../props/motel_room_door_open.png",
      "imagewidth": 24,
      "imageheight": 16
+    },
+    {
+     "id": 178,
+     "image": "../props/police_counter.png",
+     "imagewidth": 84,
+     "imageheight": 30
+    },
+    {
+     "id": 179,
+     "image": "../props/police_desk.png",
+     "imagewidth": 44,
+     "imageheight": 26
+    },
+    {
+     "id": 180,
+     "image": "../props/police_cabinet.png",
+     "imagewidth": 18,
+     "imageheight": 36
+    },
+    {
+     "id": 181,
+     "image": "../props/police_board.png",
+     "imagewidth": 38,
+     "imageheight": 24
+    },
+    {
+     "id": 182,
+     "image": "../props/police_sign.png",
+     "imagewidth": 70,
+     "imageheight": 11
+    },
+    {
+     "id": 183,
+     "image": "../props/car_dark_rear.png",
+     "imagewidth": 26,
+     "imageheight": 24
     }
    ]
   }

@@ -5,6 +5,7 @@
 // debug overlay show exactly where the player is in the story.
 
 import * as Phaser from 'phaser';
+import { STANDING, HISTORY_LENGTH } from '../data/detectiveStanding.js';
 
 // Bump this when the shape of the saved data changes, so old saves can be
 // upgraded or safely ignored instead of breaking the game (milestone 11).
@@ -47,6 +48,21 @@ export const STORY_FLAGS = [
   'powerRestored',       // Room 3's breaker stays on
   'hasRoomKey',          // the receptionist gave him Room 3's key
   'officerVisited',      // the officer knocked on Room 3's door
+  // Chapter 1, sequence 2 (ending): a walk around town.
+  'tourOffered',         // the next morning: the officer offered a tour (and Todd gave in)
+  'tourStop1',           // each stop of the tour talked through, in order
+  'tourStop2',
+  'tourStop3',
+  'tourStop4',
+  'tourDone',            // the last stop: the officer went back to work
+  'sequence2Complete',   // back at the motel after the tour
+  // Chapter 1, sequence 3: the first lead.
+  'seq3Started',         // the next day: out of the room, to the police station
+  'askedPoliceAboutJR',  // asked at the police station (the case is closed)
+  'metStranger',         // the man outside the station
+  'hasStrangerNote',     // ...who left him a note
+  'standingIntroduced',  // the Detective Standing profile was introduced (pause menu entry)
+  'riddleSolved',        // worked out where the note points
 ];
 
 class GameState extends Phaser.Events.EventEmitter {
@@ -65,6 +81,7 @@ class GameState extends Phaser.Events.EventEmitter {
     this.examined = {};      // optional objects the player has looked at, e.g. { award: true }
     this.notebook = [];      // notebook entry ids, in the order they were found (milestone 9)
     this.objective = null;   // current objective id from src/data/objectives.json, or null
+    this.standing = freshStanding();   // Detective Standing (see src/systems/DetectiveStanding.js)
     this.emit('changed');
   }
 
@@ -107,6 +124,7 @@ class GameState extends Phaser.Events.EventEmitter {
     this.objective = data.objective ?? null;
     this.examined = { ...(data.examined ?? {}) };
     this.notebook = [...(data.notebook ?? [])];
+    this.standing = readStanding(data.standing);   // (saves from before sequence 3 have none: a fresh one)
     this.emit('changed');
   }
 
@@ -120,8 +138,26 @@ class GameState extends Phaser.Events.EventEmitter {
       objective: this.objective,
       examined: { ...this.examined },
       notebook: [...this.notebook],
+      standing: { score: this.standing.score, history: this.standing.history.map((h) => ({ ...h })), hints: { ...this.standing.hints } },
     };
   }
+}
+
+// Detective Standing's saved part: { score, history, hints }. (Here rather than
+// in DetectiveStanding.js so the two files don't import each other.)
+export function freshStanding() {
+  return { score: STANDING.START, history: [], hints: {} };
+}
+
+// A saved standing, checked and filled in.
+export function readStanding(data) {
+  const fresh = freshStanding();
+  if (!data || typeof data !== 'object') return fresh;
+  return {
+    score: Number.isFinite(data.score) ? Math.max(0, Math.min(STANDING.MAX, data.score)) : fresh.score,
+    history: Array.isArray(data.history) ? data.history.slice(0, HISTORY_LENGTH) : [],
+    hints: data.hints && typeof data.hints === 'object' ? { ...data.hints } : {},
+  };
 }
 
 // One shared instance for the whole game.

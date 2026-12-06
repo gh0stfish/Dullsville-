@@ -1,0 +1,2971 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.10.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "compressionlevel": -1,
+ "width": 20,
+ "height": 11,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "nextlayerid": 9,
+ "nextobjectid": 19,
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 20,
+   "height": 11,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "name": "walls",
+   "type": "tilelayer",
+   "width": 20,
+   "height": 11,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    3,
+    3,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": 3,
+   "name": "decor",
+   "type": "tilelayer",
+   "width": 20,
+   "height": 11,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 4,
+   "name": "props",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 1,
+     "gid": 237,
+     "name": "",
+     "type": "",
+     "x": 124,
+     "y": 26,
+     "width": 70,
+     "height": 11,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 2,
+     "gid": 233,
+     "name": "",
+     "type": "",
+     "x": 118,
+     "y": 100,
+     "width": 84,
+     "height": 30,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 5,
+     "gid": 75,
+     "name": "",
+     "type": "",
+     "x": 214,
+     "y": 22,
+     "width": 10,
+     "height": 10,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 6,
+     "gid": 234,
+     "name": "",
+     "type": "",
+     "x": 28,
+     "y": 86,
+     "width": 44,
+     "height": 26,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 8,
+     "gid": 234,
+     "name": "",
+     "type": "",
+     "x": 28,
+     "y": 138,
+     "width": 44,
+     "height": 26,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 9,
+     "gid": 236,
+     "name": "",
+     "type": "",
+     "x": 230,
+     "y": 42,
+     "width": 38,
+     "height": 24,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 11,
+     "gid": 235,
+     "name": "",
+     "type": "",
+     "x": 262,
+     "y": 66,
+     "width": 18,
+     "height": 36,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 13,
+     "gid": 235,
+     "name": "",
+     "type": "",
+     "x": 282,
+     "y": 66,
+     "width": 18,
+     "height": 36,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 14,
+     "gid": 214,
+     "name": "",
+     "type": "",
+     "x": 222,
+     "y": 150,
+     "width": 36,
+     "height": 22,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 15,
+     "gid": 66,
+     "name": "",
+     "type": "",
+     "x": 200,
+     "y": 152,
+     "width": 14,
+     "height": 24,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 16,
+     "gid": 67,
+     "name": "",
+     "type": "",
+     "x": 104,
+     "y": 152,
+     "width": 12,
+     "height": 16,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "collisions",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": []
+  },
+  {
+   "id": 6,
+   "name": "interactables",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 10,
+     "name": "police_board",
+     "type": "examine",
+     "x": 230,
+     "y": 32,
+     "width": 38,
+     "height": 20,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "value": "police_board",
+       "type": "string"
+      },
+      {
+       "name": "promptY",
+       "value": 17,
+       "type": "int"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "name": "police_cabinets",
+     "type": "examine",
+     "x": 262,
+     "y": 56,
+     "width": 18,
+     "height": 10,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "dialogue",
+       "value": "police_cabinets",
+       "type": "string"
+      },
+      {
+       "name": "promptY",
+       "value": 29,
+       "type": "int"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "front_door",
+     "type": "exit",
+     "x": 144,
+     "y": 170,
+     "width": 32,
+     "height": 6,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "toScene",
+       "value": "TownScene",
+       "type": "string"
+      },
+      {
+       "name": "toSpawn",
+       "value": "from_police",
+       "type": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "npc_paths",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": []
+  },
+  {
+   "id": 8,
+   "name": "spawn_points",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "objects": [
+    {
+     "id": 3,
+     "name": "sergeant",
+     "type": "",
+     "point": true,
+     "x": 160,
+     "y": 76,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 4,
+     "name": "at_counter",
+     "type": "",
+     "point": true,
+     "x": 160,
+     "y": 114,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 7,
+     "name": "hayes",
+     "type": "",
+     "point": true,
+     "x": 84,
+     "y": 84,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    },
+    {
+     "id": 18,
+     "name": "door",
+     "type": "",
+     "point": true,
+     "x": 160,
+     "y": 162,
+     "width": 0,
+     "height": 0,
+     "rotation": 0,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "placeholder-tiles",
+   "image": "../tilesets/placeholder-tiles.png",
+   "imagewidth": 128,
+   "imageheight": 112,
+   "columns": 8,
+   "tilecount": 54,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "margin": 0,
+   "spacing": 0,
+   "tiles": [
+    {
+     "id": 0,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_store"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_mat"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_top"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_store_upper"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_store_lower"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_backroom"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_apartment"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "pavement"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road_line"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "void"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_back_upper"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_back_lower"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "sky_night_a"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "sky_night_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "skyline_top"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "skyline"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "pavement_wall"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "pavement_kerb"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "pavement_crack"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road_gutter"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road_drain"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "road_manhole"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_apt_upper"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "wall_apt_lower"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_kitchen"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "floor_apartment_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_grass_flowers"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_dirt"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_sidewalk"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_road_dash_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_kerb_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_h"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_crossing_v"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_plaza"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_water_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_n"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bank_s"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_rail"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_platform"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_field_b"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parking"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_bridge"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_w"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "properties": [
+      {
+       "name": "name",
+       "type": "string",
+       "value": "town_parapet_e"
+      },
+      {
+       "name": "collides",
+       "type": "bool",
+       "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "firstgid": 55,
+   "name": "props",
+   "columns": 0,
+   "margin": 0,
+   "spacing": 0,
+   "tilecount": 184,
+   "tilewidth": 360,
+   "tileheight": 116,
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "../props/shelf_cereal.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 1,
+     "image": "../props/shelf_breakfast.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 2,
+     "image": "../props/shelf_snacks.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 3,
+     "image": "../props/shelf_cans.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 4,
+     "image": "../props/shelf_household.png",
+     "imagewidth": 48,
+     "imageheight": 32
+    },
+    {
+     "id": 5,
+     "image": "../props/shelf_end.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 6,
+     "image": "../props/fridge.png",
+     "imagewidth": 32,
+     "imageheight": 44
+    },
+    {
+     "id": 7,
+     "image": "../props/counter.png",
+     "imagewidth": 64,
+     "imageheight": 36
+    },
+    {
+     "id": 8,
+     "image": "../props/freezer.png",
+     "imagewidth": 32,
+     "imageheight": 22
+    },
+    {
+     "id": 9,
+     "image": "../props/magazine_rack.png",
+     "imagewidth": 32,
+     "imageheight": 30
+    },
+    {
+     "id": 10,
+     "image": "../props/coffee_station.png",
+     "imagewidth": 32,
+     "imageheight": 30
+    },
+    {
+     "id": 11,
+     "image": "../props/plant.png",
+     "imagewidth": 14,
+     "imageheight": 24
+    },
+    {
+     "id": 12,
+     "image": "../props/trash_bin.png",
+     "imagewidth": 12,
+     "imageheight": 16
+    },
+    {
+     "id": 13,
+     "image": "../props/wet_floor_sign.png",
+     "imagewidth": 10,
+     "imageheight": 16
+    },
+    {
+     "id": 14,
+     "image": "../props/boxes_stack.png",
+     "imagewidth": 18,
+     "imageheight": 22
+    },
+    {
+     "id": 15,
+     "image": "../props/basket_stack.png",
+     "imagewidth": 14,
+     "imageheight": 12
+    },
+    {
+     "id": 16,
+     "image": "../props/staff_door.png",
+     "imagewidth": 22,
+     "imageheight": 32
+    },
+    {
+     "id": 17,
+     "image": "../props/window.png",
+     "imagewidth": 48,
+     "imageheight": 26
+    },
+    {
+     "id": 18,
+     "image": "../props/poster_sale.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 19,
+     "image": "../props/poster_lottery.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 20,
+     "image": "../props/clock.png",
+     "imagewidth": 10,
+     "imageheight": 10
+    },
+    {
+     "id": 21,
+     "image": "../props/cctv_camera.png",
+     "imagewidth": 12,
+     "imageheight": 10
+    },
+    {
+     "id": 22,
+     "image": "../props/price_board.png",
+     "imagewidth": 30,
+     "imageheight": 14
+    },
+    {
+     "id": 23,
+     "image": "../props/shelf_end_1.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 24,
+     "image": "../props/shelf_end_2.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 25,
+     "image": "../props/shelf_end_3.png",
+     "imagewidth": 16,
+     "imageheight": 32
+    },
+    {
+     "id": 26,
+     "image": "../props/cereal_swapped.png",
+     "imagewidth": 7,
+     "imageheight": 7
+    },
+    {
+     "id": 27,
+     "image": "../props/box_in_hand_new.png",
+     "imagewidth": 4,
+     "imageheight": 6
+    },
+    {
+     "id": 28,
+     "image": "../props/box_in_hand_old.png",
+     "imagewidth": 4,
+     "imageheight": 6
+    },
+    {
+     "id": 29,
+     "image": "../props/cctv_desk.png",
+     "imagewidth": 64,
+     "imageheight": 40
+    },
+    {
+     "id": 30,
+     "image": "../props/office_chair.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 31,
+     "image": "../props/metal_rack.png",
+     "imagewidth": 32,
+     "imageheight": 42
+    },
+    {
+     "id": 32,
+     "image": "../props/lockers.png",
+     "imagewidth": 32,
+     "imageheight": 38
+    },
+    {
+     "id": 33,
+     "image": "../props/filing_cabinet.png",
+     "imagewidth": 16,
+     "imageheight": 28
+    },
+    {
+     "id": 34,
+     "image": "../props/mop_bucket.png",
+     "imagewidth": 14,
+     "imageheight": 22
+    },
+    {
+     "id": 35,
+     "image": "../props/safe.png",
+     "imagewidth": 16,
+     "imageheight": 18
+    },
+    {
+     "id": 36,
+     "image": "../props/notice_board.png",
+     "imagewidth": 30,
+     "imageheight": 20
+    },
+    {
+     "id": 37,
+     "image": "../props/wall_calendar.png",
+     "imagewidth": 12,
+     "imageheight": 14
+    },
+    {
+     "id": 38,
+     "image": "../props/shelf_mess.png",
+     "imagewidth": 18,
+     "imageheight": 7
+    },
+    {
+     "id": 39,
+     "image": "../props/spill.png",
+     "imagewidth": 26,
+     "imageheight": 12
+    },
+    {
+     "id": 40,
+     "image": "../props/store_mop_bucket.png",
+     "imagewidth": 16,
+     "imageheight": 24
+    },
+    {
+     "id": 41,
+     "image": "../props/held_mop.png",
+     "imagewidth": 8,
+     "imageheight": 26
+    },
+    {
+     "id": 42,
+     "image": "../props/window_blinds.png",
+     "imagewidth": 48,
+     "imageheight": 26
+    },
+    {
+     "id": 43,
+     "image": "../props/light_switch.png",
+     "imagewidth": 7,
+     "imageheight": 10
+    },
+    {
+     "id": 44,
+     "image": "../props/bld_end_left.png",
+     "imagewidth": 32,
+     "imageheight": 96
+    },
+    {
+     "id": 45,
+     "image": "../props/bld_store.png",
+     "imagewidth": 144,
+     "imageheight": 80
+    },
+    {
+     "id": 46,
+     "image": "../props/alley.png",
+     "imagewidth": 32,
+     "imageheight": 96
+    },
+    {
+     "id": 47,
+     "image": "../props/bld_laundry.png",
+     "imagewidth": 112,
+     "imageheight": 72
+    },
+    {
+     "id": 48,
+     "image": "../props/bld_brick_a.png",
+     "imagewidth": 112,
+     "imageheight": 96
+    },
+    {
+     "id": 49,
+     "image": "../props/bld_townhouse.png",
+     "imagewidth": 48,
+     "imageheight": 88
+    },
+    {
+     "id": 50,
+     "image": "../props/bld_office.png",
+     "imagewidth": 128,
+     "imageheight": 96
+    },
+    {
+     "id": 51,
+     "image": "../props/bld_cafe.png",
+     "imagewidth": 112,
+     "imageheight": 64
+    },
+    {
+     "id": 52,
+     "image": "../props/bld_brick_b.png",
+     "imagewidth": 112,
+     "imageheight": 96
+    },
+    {
+     "id": 53,
+     "image": "../props/bld_kiosk.png",
+     "imagewidth": 96,
+     "imageheight": 72
+    },
+    {
+     "id": 54,
+     "image": "../props/bld_townhouse_b.png",
+     "imagewidth": 48,
+     "imageheight": 88
+    },
+    {
+     "id": 55,
+     "image": "../props/bld_home.png",
+     "imagewidth": 176,
+     "imageheight": 96
+    },
+    {
+     "id": 56,
+     "image": "../props/bld_end_right.png",
+     "imagewidth": 64,
+     "imageheight": 96
+    },
+    {
+     "id": 57,
+     "image": "../props/streetlight.png",
+     "imagewidth": 22,
+     "imageheight": 64
+    },
+    {
+     "id": 58,
+     "image": "../props/bench.png",
+     "imagewidth": 32,
+     "imageheight": 18
+    },
+    {
+     "id": 59,
+     "image": "../props/street_bin.png",
+     "imagewidth": 12,
+     "imageheight": 18
+    },
+    {
+     "id": 60,
+     "image": "../props/bus_shelter.png",
+     "imagewidth": 56,
+     "imageheight": 44
+    },
+    {
+     "id": 61,
+     "image": "../props/bus_sign.png",
+     "imagewidth": 11,
+     "imageheight": 40
+    },
+    {
+     "id": 62,
+     "image": "../props/hydrant.png",
+     "imagewidth": 10,
+     "imageheight": 14
+    },
+    {
+     "id": 63,
+     "image": "../props/newspaper_box.png",
+     "imagewidth": 14,
+     "imageheight": 18
+    },
+    {
+     "id": 64,
+     "image": "../props/street_tree.png",
+     "imagewidth": 32,
+     "imageheight": 58
+    },
+    {
+     "id": 65,
+     "image": "../props/dumpster.png",
+     "imagewidth": 36,
+     "imageheight": 24
+    },
+    {
+     "id": 66,
+     "image": "../props/a_board.png",
+     "imagewidth": 12,
+     "imageheight": 16
+    },
+    {
+     "id": 67,
+     "image": "../props/planter.png",
+     "imagewidth": 28,
+     "imageheight": 16
+    },
+    {
+     "id": 68,
+     "image": "../props/car_blue.png",
+     "imagewidth": 48,
+     "imageheight": 20
+    },
+    {
+     "id": 69,
+     "image": "../props/car_red.png",
+     "imagewidth": 48,
+     "imageheight": 20
+    },
+    {
+     "id": 70,
+     "image": "../props/car_cream.png",
+     "imagewidth": 48,
+     "imageheight": 20
+    },
+    {
+     "id": 71,
+     "image": "../props/apt_window.png",
+     "imagewidth": 40,
+     "imageheight": 32
+    },
+    {
+     "id": 72,
+     "image": "../props/radiator.png",
+     "imagewidth": 28,
+     "imageheight": 12
+    },
+    {
+     "id": 73,
+     "image": "../props/kitchen_counter.png",
+     "imagewidth": 52,
+     "imageheight": 28
+    },
+    {
+     "id": 74,
+     "image": "../props/wall_cupboards.png",
+     "imagewidth": 52,
+     "imageheight": 14
+    },
+    {
+     "id": 75,
+     "image": "../props/stove.png",
+     "imagewidth": 18,
+     "imageheight": 28
+    },
+    {
+     "id": 76,
+     "image": "../props/apt_fridge.png",
+     "imagewidth": 20,
+     "imageheight": 40
+    },
+    {
+     "id": 77,
+     "image": "../props/bathroom_door.png",
+     "imagewidth": 20,
+     "imageheight": 34
+    },
+    {
+     "id": 78,
+     "image": "../props/dining_table.png",
+     "imagewidth": 34,
+     "imageheight": 22
+    },
+    {
+     "id": 79,
+     "image": "../props/chair_left.png",
+     "imagewidth": 12,
+     "imageheight": 20
+    },
+    {
+     "id": 80,
+     "image": "../props/chair_right.png",
+     "imagewidth": 12,
+     "imageheight": 20
+    },
+    {
+     "id": 81,
+     "image": "../props/cereal_on_table.png",
+     "imagewidth": 8,
+     "imageheight": 11
+    },
+    {
+     "id": 82,
+     "image": "../props/tv_unit.png",
+     "imagewidth": 44,
+     "imageheight": 30
+    },
+    {
+     "id": 83,
+     "image": "../props/bookshelf.png",
+     "imagewidth": 32,
+     "imageheight": 40
+    },
+    {
+     "id": 84,
+     "image": "../props/sofa_back.png",
+     "imagewidth": 52,
+     "imageheight": 24
+    },
+    {
+     "id": 85,
+     "image": "../props/coffee_table.png",
+     "imagewidth": 30,
+     "imageheight": 14
+    },
+    {
+     "id": 86,
+     "image": "../props/rug.png",
+     "imagewidth": 64,
+     "imageheight": 34
+    },
+    {
+     "id": 87,
+     "image": "../props/floor_lamp.png",
+     "imagewidth": 12,
+     "imageheight": 40
+    },
+    {
+     "id": 88,
+     "image": "../props/coat_rack.png",
+     "imagewidth": 14,
+     "imageheight": 36
+    },
+    {
+     "id": 89,
+     "image": "../props/hall_table.png",
+     "imagewidth": 22,
+     "imageheight": 18
+    },
+    {
+     "id": 90,
+     "image": "../props/bed.png",
+     "imagewidth": 38,
+     "imageheight": 46
+    },
+    {
+     "id": 91,
+     "image": "../props/nightstand.png",
+     "imagewidth": 16,
+     "imageheight": 24
+    },
+    {
+     "id": 92,
+     "image": "../props/desk.png",
+     "imagewidth": 34,
+     "imageheight": 24
+    },
+    {
+     "id": 93,
+     "image": "../props/wardrobe.png",
+     "imagewidth": 30,
+     "imageheight": 44
+    },
+    {
+     "id": 94,
+     "image": "../props/shoe_mat.png",
+     "imagewidth": 32,
+     "imageheight": 10
+    },
+    {
+     "id": 95,
+     "image": "../props/framed_print.png",
+     "imagewidth": 22,
+     "imageheight": 16
+    },
+    {
+     "id": 96,
+     "image": "../props/rug_small.png",
+     "imagewidth": 40,
+     "imageheight": 22
+    },
+    {
+     "id": 97,
+     "image": "../props/book_stack.png",
+     "imagewidth": 14,
+     "imageheight": 12
+    },
+    {
+     "id": 98,
+     "image": "../props/laundry_basket.png",
+     "imagewidth": 16,
+     "imageheight": 14
+    },
+    {
+     "id": 99,
+     "image": "../props/town_station.png",
+     "imagewidth": 128,
+     "imageheight": 82
+    },
+    {
+     "id": 100,
+     "image": "../props/town_water_tower.png",
+     "imagewidth": 66,
+     "imageheight": 100
+    },
+    {
+     "id": 101,
+     "image": "../props/town_clock_tower.png",
+     "imagewidth": 26,
+     "imageheight": 96
+    },
+    {
+     "id": 102,
+     "image": "../props/town_fountain.png",
+     "imagewidth": 40,
+     "imageheight": 30
+    },
+    {
+     "id": 103,
+     "image": "../props/town_bandstand.png",
+     "imagewidth": 44,
+     "imageheight": 42
+    },
+    {
+     "id": 104,
+     "image": "../props/town_hall.png",
+     "imagewidth": 112,
+     "imageheight": 92
+    },
+    {
+     "id": 105,
+     "image": "../props/town_church.png",
+     "imagewidth": 64,
+     "imageheight": 116
+    },
+    {
+     "id": 106,
+     "image": "../props/town_diner.png",
+     "imagewidth": 80,
+     "imageheight": 56
+    },
+    {
+     "id": 107,
+     "image": "../props/town_cinema.png",
+     "imagewidth": 72,
+     "imageheight": 72
+    },
+    {
+     "id": 108,
+     "image": "../props/town_bank.png",
+     "imagewidth": 64,
+     "imageheight": 64
+    },
+    {
+     "id": 109,
+     "image": "../props/town_post_office.png",
+     "imagewidth": 76,
+     "imageheight": 58
+    },
+    {
+     "id": 110,
+     "image": "../props/town_sheriff.png",
+     "imagewidth": 72,
+     "imageheight": 58
+    },
+    {
+     "id": 111,
+     "image": "../props/town_hardware.png",
+     "imagewidth": 64,
+     "imageheight": 54
+    },
+    {
+     "id": 112,
+     "image": "../props/town_barber.png",
+     "imagewidth": 44,
+     "imageheight": 54
+    },
+    {
+     "id": 113,
+     "image": "../props/town_pharmacy.png",
+     "imagewidth": 56,
+     "imageheight": 54
+    },
+    {
+     "id": 114,
+     "image": "../props/town_grocery.png",
+     "imagewidth": 72,
+     "imageheight": 54
+    },
+    {
+     "id": 115,
+     "image": "../props/town_library.png",
+     "imagewidth": 76,
+     "imageheight": 62
+    },
+    {
+     "id": 116,
+     "image": "../props/town_school.png",
+     "imagewidth": 112,
+     "imageheight": 64
+    },
+    {
+     "id": 117,
+     "image": "../props/town_motel.png",
+     "imagewidth": 128,
+     "imageheight": 50
+    },
+    {
+     "id": 118,
+     "image": "../props/town_gas_station.png",
+     "imagewidth": 72,
+     "imageheight": 50
+    },
+    {
+     "id": 119,
+     "image": "../props/town_gas_pump.png",
+     "imagewidth": 10,
+     "imageheight": 20
+    },
+    {
+     "id": 120,
+     "image": "../props/town_motel_sign.png",
+     "imagewidth": 22,
+     "imageheight": 72
+    },
+    {
+     "id": 121,
+     "image": "../props/town_welcome_sign.png",
+     "imagewidth": 70,
+     "imageheight": 44
+    },
+    {
+     "id": 122,
+     "image": "../props/town_house_1.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 123,
+     "image": "../props/town_house_2.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 124,
+     "image": "../props/town_house_3.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 125,
+     "image": "../props/town_house_4.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 126,
+     "image": "../props/town_house_5.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 127,
+     "image": "../props/town_house_6.png",
+     "imagewidth": 48,
+     "imageheight": 56
+    },
+    {
+     "id": 128,
+     "image": "../props/town_house_big.png",
+     "imagewidth": 72,
+     "imageheight": 64
+    },
+    {
+     "id": 129,
+     "image": "../props/town_barn.png",
+     "imagewidth": 64,
+     "imageheight": 62
+    },
+    {
+     "id": 130,
+     "image": "../props/town_silo.png",
+     "imagewidth": 20,
+     "imageheight": 66
+    },
+    {
+     "id": 131,
+     "image": "../props/town_tree.png",
+     "imagewidth": 32,
+     "imageheight": 40
+    },
+    {
+     "id": 132,
+     "image": "../props/town_tree_light.png",
+     "imagewidth": 28,
+     "imageheight": 36
+    },
+    {
+     "id": 133,
+     "image": "../props/town_tree_autumn.png",
+     "imagewidth": 30,
+     "imageheight": 38
+    },
+    {
+     "id": 134,
+     "image": "../props/town_pine.png",
+     "imagewidth": 24,
+     "imageheight": 46
+    },
+    {
+     "id": 135,
+     "image": "../props/town_bush.png",
+     "imagewidth": 18,
+     "imageheight": 14
+    },
+    {
+     "id": 136,
+     "image": "../props/town_hedge.png",
+     "imagewidth": 32,
+     "imageheight": 14
+    },
+    {
+     "id": 137,
+     "image": "../props/town_fence.png",
+     "imagewidth": 32,
+     "imageheight": 12
+    },
+    {
+     "id": 138,
+     "image": "../props/town_lamp.png",
+     "imagewidth": 8,
+     "imageheight": 30
+    },
+    {
+     "id": 139,
+     "image": "../props/town_bench.png",
+     "imagewidth": 20,
+     "imageheight": 14
+    },
+    {
+     "id": 140,
+     "image": "../props/town_mailbox.png",
+     "imagewidth": 8,
+     "imageheight": 16
+    },
+    {
+     "id": 141,
+     "image": "../props/town_grave.png",
+     "imagewidth": 10,
+     "imageheight": 13
+    },
+    {
+     "id": 142,
+     "image": "../props/town_grave_cross.png",
+     "imagewidth": 10,
+     "imageheight": 15
+    },
+    {
+     "id": 143,
+     "image": "../props/town_bridge_rail.png",
+     "imagewidth": 64,
+     "imageheight": 10
+    },
+    {
+     "id": 144,
+     "image": "../props/town_flowerbed.png",
+     "imagewidth": 32,
+     "imageheight": 10
+    },
+    {
+     "id": 145,
+     "image": "../props/town_duck_pond_reeds.png",
+     "imagewidth": 16,
+     "imageheight": 14
+    },
+    {
+     "id": 146,
+     "image": "../props/train_loco.png",
+     "imagewidth": 64,
+     "imageheight": 32
+    },
+    {
+     "id": 147,
+     "image": "../props/train_car.png",
+     "imagewidth": 60,
+     "imageheight": 30
+    },
+    {
+     "id": 148,
+     "image": "../props/train_interior.png",
+     "imagewidth": 360,
+     "imageheight": 96
+    },
+    {
+     "id": 149,
+     "image": "../props/train_door.png",
+     "imagewidth": 14,
+     "imageheight": 44
+    },
+    {
+     "id": 150,
+     "image": "../props/train_view_far.png",
+     "imagewidth": 160,
+     "imageheight": 36
+    },
+    {
+     "id": 151,
+     "image": "../props/train_view_near.png",
+     "imagewidth": 192,
+     "imageheight": 36
+    },
+    {
+     "id": 152,
+     "image": "../props/train_view_platform.png",
+     "imagewidth": 320,
+     "imageheight": 36
+    },
+    {
+     "id": 153,
+     "image": "../props/bed_sleeping.png",
+     "imagewidth": 38,
+     "imageheight": 46
+    },
+    {
+     "id": 154,
+     "image": "../props/town_map_folded.png",
+     "imagewidth": 10,
+     "imageheight": 7
+    },
+    {
+     "id": 155,
+     "image": "../props/town_motel_office.png",
+     "imagewidth": 56,
+     "imageheight": 46
+    },
+    {
+     "id": 156,
+     "image": "../props/motel_desk.png",
+     "imagewidth": 76,
+     "imageheight": 30
+    },
+    {
+     "id": 157,
+     "image": "../props/motel_key_rack.png",
+     "imagewidth": 30,
+     "imageheight": 18
+    },
+    {
+     "id": 158,
+     "image": "../props/motel_vending.png",
+     "imagewidth": 24,
+     "imageheight": 42
+    },
+    {
+     "id": 159,
+     "image": "../props/motel_chairs.png",
+     "imagewidth": 36,
+     "imageheight": 22
+    },
+    {
+     "id": 160,
+     "image": "../props/motel_leaflets.png",
+     "imagewidth": 14,
+     "imageheight": 28
+    },
+    {
+     "id": 161,
+     "image": "../props/motel_poster.png",
+     "imagewidth": 22,
+     "imageheight": 28
+    },
+    {
+     "id": 162,
+     "image": "../props/motel_side_door.png",
+     "imagewidth": 16,
+     "imageheight": 40
+    },
+    {
+     "id": 163,
+     "image": "../props/motel_sign_electrical.png",
+     "imagewidth": 16,
+     "imageheight": 12
+    },
+    {
+     "id": 164,
+     "image": "../props/motel_breaker_panel.png",
+     "imagewidth": 24,
+     "imageheight": 30
+    },
+    {
+     "id": 165,
+     "image": "../props/motel_junction_box.png",
+     "imagewidth": 22,
+     "imageheight": 16
+    },
+    {
+     "id": 166,
+     "image": "../props/motel_junction_box_fixed.png",
+     "imagewidth": 22,
+     "imageheight": 16
+    },
+    {
+     "id": 167,
+     "image": "../props/motel_workbench.png",
+     "imagewidth": 44,
+     "imageheight": 26
+    },
+    {
+     "id": 168,
+     "image": "../props/motel_water_heater.png",
+     "imagewidth": 18,
+     "imageheight": 36
+    },
+    {
+     "id": 169,
+     "image": "../props/motel_shelf.png",
+     "imagewidth": 30,
+     "imageheight": 36
+    },
+    {
+     "id": 170,
+     "image": "../props/motel_bed.png",
+     "imagewidth": 46,
+     "imageheight": 48
+    },
+    {
+     "id": 171,
+     "image": "../props/motel_nightstand.png",
+     "imagewidth": 18,
+     "imageheight": 26
+    },
+    {
+     "id": 172,
+     "image": "../props/motel_tv.png",
+     "imagewidth": 40,
+     "imageheight": 34
+    },
+    {
+     "id": 173,
+     "image": "../props/motel_room_window.png",
+     "imagewidth": 44,
+     "imageheight": 30
+    },
+    {
+     "id": 174,
+     "image": "../props/motel_painting.png",
+     "imagewidth": 26,
+     "imageheight": 16
+    },
+    {
+     "id": 175,
+     "image": "../props/motel_armchair.png",
+     "imagewidth": 22,
+     "imageheight": 24
+    },
+    {
+     "id": 176,
+     "image": "../props/motel_room_door.png",
+     "imagewidth": 24,
+     "imageheight": 16
+    },
+    {
+     "id": 177,
+     "image": "../props/motel_room_door_open.png",
+     "imagewidth": 24,
+     "imageheight": 16
+    },
+    {
+     "id": 178,
+     "image": "../props/police_counter.png",
+     "imagewidth": 84,
+     "imageheight": 30
+    },
+    {
+     "id": 179,
+     "image": "../props/police_desk.png",
+     "imagewidth": 44,
+     "imageheight": 26
+    },
+    {
+     "id": 180,
+     "image": "../props/police_cabinet.png",
+     "imagewidth": 18,
+     "imageheight": 36
+    },
+    {
+     "id": 181,
+     "image": "../props/police_board.png",
+     "imagewidth": 38,
+     "imageheight": 24
+    },
+    {
+     "id": 182,
+     "image": "../props/police_sign.png",
+     "imagewidth": 70,
+     "imageheight": 11
+    },
+    {
+     "id": 183,
+     "image": "../props/car_dark_rear.png",
+     "imagewidth": 26,
+     "imageheight": 24
+    }
+   ]
+  }
+ ]
+}

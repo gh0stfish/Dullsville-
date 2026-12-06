@@ -13,6 +13,7 @@ import { addText } from '../ui/text.js';
 import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { settings } from '../systems/Settings.js';
+import { fillPlaceholders } from '../data/storyConfig.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -24,6 +25,7 @@ export class UIScene extends Phaser.Scene {
     this.createLetterbox();
     this.createPrompt();
     this.createObjective();
+    this.watchStanding();
 
     // Re-arrange when the screen size changes (e.g. a phone is rotated).
     this.scale.on('resize', (gameSize) => {
@@ -111,6 +113,19 @@ export class UIScene extends Phaser.Scene {
     });
   }
 
+  // A small message whenever the Detective Standing changes (and another if
+  // the rank changes). See src/systems/DetectiveStanding.js.
+  watchStanding() {
+    gameState.on('standing', ({ delta, before, after }) => {
+      if (delta === 0) return;
+      this.showToast(delta > 0 ? 'Detective Standing rose' : 'Detective Standing fell');
+      if (before !== after) {
+        const name = after.name ?? after.placeholder ?? after.id;
+        this.time.delayedCall(2600, () => this.showToast(`Standing: ${name}`));
+      }
+    });
+  }
+
   // A small "Saving..." in the bottom-right corner after a checkpoint save.
   showSaving() {
     const x = this.scale.width - 6, y = 180 - 6;
@@ -182,7 +197,8 @@ export class UIScene extends Phaser.Scene {
   refreshObjective() {
     const id = gameState.objective;
     const entry = id ? this.cache.json.get('objectives')?.[id] : null;
-    const text = typeof entry === 'string' ? entry : entry?.text ?? null;
+    const raw = typeof entry === 'string' ? entry : entry?.text ?? null;
+    const text = raw && fillPlaceholders(raw);   // e.g. "Follow Officer {officerName}"
     const items = entry?.checklist ?? [];
     // Only redraw when something visible changed (the objective, or a tick).
     const signature = `${id}|${items.map((item) => (gameState.getFlag(item.flag) ? 1 : 0)).join('')}`;

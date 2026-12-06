@@ -6,6 +6,8 @@
 // In dialogue data, write a placeholder as {key}, e.g.
 //   "Welcome to {storeName}."  ->  "Welcome to QuikStop."
 
+import { RIDDLE } from './riddle.js';
+
 export const STORY = {
   protagonistName: 'Todd',     // named in chapter 1
   traineeInitials: 'J.R.',     // [TBD] initials on the train ticket
@@ -15,6 +17,9 @@ export const STORY = {
   officerName: 'Hayes',        // [TBD] the Dullsville police officer (chapter 1, sequence 2)
   // The mysterious man has no name on purpose (decided, not TBD).
   strangerLabel: '???',
+  // The stranger's note (chapter 1, sequence 3): set in src/data/riddle.js.
+  riddleText: RIDDLE.text,
+  riddleAnswer: (RIDDLE.places.find((p) => p.id === RIDDLE.answer)?.label ?? '?').toLowerCase(),
 };
 
 // Replaces every {key} in a piece of text with the value from STORY.
