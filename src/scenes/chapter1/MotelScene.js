@@ -34,6 +34,8 @@ import { NPC } from '../../objects/NPC.js';
 import { showBubble } from '../../ui/Bubble.js';
 import { addText } from '../../ui/text.js';
 import { openBreakerPanel } from './BreakerPanelScene.js';
+import { PulseWorld } from '../../systems/PulseWorld.js';
+import { openPulseTalk } from '../PulseTalkScene.js';
 
 const DIVIDER_X = 15 * 16;      // the wall between the reception and the electrical room
 
@@ -110,6 +112,8 @@ export class MotelScene extends Phaser.Scene {
   }
 
   async talk() {
+    // The sandbox (after the story so far): talking is PULSE's.
+    if (gameState.getFlag('riddleSolved')) return openPulseTalk(this, 'receptionist');
     if (!gameState.getFlag('metReceptionist')) return this.sceneReception();
     if (gameState.getFlag('powerRestored') && !gameState.getFlag('hasRoomKey')) return this.sceneReward();
     await this.say(gameState.getFlag('hasRoomKey') ? 'ch1_rec_enjoy' : 'ch1_rec_unless');
@@ -327,6 +331,8 @@ export class MotelScene extends Phaser.Scene {
   // Room 3 has power. Back to the desk.
   async powerRestored() {
     gameState.setFlag('powerRestored');
+    // PULSE: she saw him get her power back on.
+    PulseWorld.observe('Todd got the motel power back on', { actor: 'player', act: 'fixed_motel_power', target: 'receptionist', place: 'the motel', tags: [] }, ['receptionist']);
     Sfx.lightSwitch();
     // The bulb in here brightens for a moment as the load comes on.
     this.tweens.add({ targets: this.bulb, alpha: { from: 0.5, to: 0.18 }, duration: 600 });

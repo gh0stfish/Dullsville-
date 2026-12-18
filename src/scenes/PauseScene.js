@@ -11,6 +11,7 @@ import { touchControls } from '../systems/TouchControls.js';
 import { Sfx } from '../systems/Sfx.js';
 import { describeSave, hasSave } from '../systems/SaveGame.js';
 import { gameState } from '../systems/GameState.js';
+import { openPulseInspector } from './PulseInspectorScene.js';
 
 const PANEL = { width: 150, height: 92 };
 
@@ -31,6 +32,8 @@ export class PauseScene extends Phaser.Scene {
       { label: 'Quit to Main Menu', onChoose: () => this.quit() },
     ];
     if (gameState.getFlag('standingIntroduced')) items.splice(1, 0, { label: 'Detective Standing', onChoose: () => this.openStanding() });
+    // The PULSE testing tools (see README, "PULSE testing ground").
+    items.splice(items.length - 1, 0, { label: 'PULSE inspector', onChoose: () => { this.menu.enabled = false; openPulseInspector(this); } });
     const panelHeight = PANEL.height + (items.length - 3) * 15;   // taller for the extra item
 
     const w = this.scale.width, h = this.scale.height;

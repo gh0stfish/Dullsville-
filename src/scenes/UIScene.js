@@ -14,6 +14,8 @@ import { touchControls } from '../systems/TouchControls.js';
 import { gameState } from '../systems/GameState.js';
 import { settings } from '../systems/Settings.js';
 import { fillPlaceholders } from '../data/storyConfig.js';
+import { PulseWorld } from '../systems/PulseWorld.js';
+import { openPulseInspector } from './PulseInspectorScene.js';
 
 export class UIScene extends Phaser.Scene {
   constructor() {
@@ -26,6 +28,7 @@ export class UIScene extends Phaser.Scene {
     this.createPrompt();
     this.createObjective();
     this.watchStanding();
+    this.input.keyboard.addKey('F9').on('down', () => this.openInspector());
 
     // Re-arrange when the screen size changes (e.g. a phone is rotated).
     this.scale.on('resize', (gameSize) => {
@@ -243,5 +246,16 @@ export class UIScene extends Phaser.Scene {
     const playing = gameState.currentScene && scenes.isActive(gameState.currentScene)
       && !scenes.isActive('FootageScene') && !scenes.isActive('NotebookScene') && !scenes.isActive('PauseScene');
     this.objective.setVisible(settings.showObjective && !!this.shownObjective && playing && !this.dialogueBox.isOpen && this.prompt.alpha < 0.05);
+    // PULSE's game clock only runs while the game is being played (not in
+    // menus, talks or overlays), so NPCs don't change while nobody's looking.
+    const overlay = scenes.isActive('PulseTalkScene') || scenes.isActive('PulseInspectorScene');
+    if (playing && !overlay) PulseWorld.update(delta);
+  }
+
+  // F9: the PULSE inspector, over whatever is being played.
+  openInspector() {
+    const scenes = this.scene.manager, key = gameState.currentScene;
+    if (!key || !scenes.isActive(key) || scenes.isActive('PauseScene') || scenes.isActive('PulseTalkScene') || scenes.isActive('PulseInspectorScene')) return;
+    openPulseInspector(scenes.getScene(key));
   }
 }

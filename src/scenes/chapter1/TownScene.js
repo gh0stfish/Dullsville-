@@ -25,6 +25,11 @@
 //   spawn 'from_police'        coming out of the police station (the man
 //                              with the note is waiting, the first time)
 //
+// THE SANDBOX  After the riddle (the story so far), the town is open: every
+//             door works, and townsfolk wander the streets, each with a
+//             random PULSE personality (src/systems/PulseWorld.js). Walk up
+//             and press E to talk; F9 shows what PULSE is thinking.
+//
 // The motel office door is a doorway (MotelScene). Room 3's door opens with
 // the key (MotelRoomScene). The sheriff's office door is the police station.
 
@@ -48,6 +53,9 @@ import { NPC } from '../../objects/NPC.js';
 import { showBubble, showMarker } from '../../ui/Bubble.js';
 import { showCaption } from '../../ui/Caption.js';
 import { showEndCard } from '../../ui/EndCard.js';
+import { GameClock } from '../../systems/GameClock.js';
+import { PulseWorld } from '../../systems/PulseWorld.js';
+import { openPulseTalk } from '../PulseTalkScene.js';
 
 const MORNING = { colour: PALETTE.amber, alpha: 0.12 };   // the same low sun as the station
 const NOTICE_NEAR = 70;     // the officer "clocks" Todd when they pass this close...
@@ -69,6 +77,12 @@ const CALL_EVERY_MS = 5000; // how often he calls "This way!" while waiting for 
 const STUCK_MS = 3000;      // not moving this long (and nothing in his way): he works out his route again
 const CAR_FROM_BELOW = 260; // the stranger's car drives in from this far down Main Street
 const CAR_SIDE = 8;         // how far left of the car's middle he gets in and out
+const WANDER_PAUSE_MS = [1500, 6000];  // sandbox townsfolk: how long they stand about between walks
+const WANDER_SPEED = [22, 34];         // ...and how fast they walk
+const FAR_FROM_TODD = 60;              // they start at least this far from him
+const SEES_FROM = 90;                  // townsfolk this close see what Todd does to someone
+const CHAT_NEAR = 18;                  // two townsfolk passing this close may stop for a word
+const CHAT_CHANCE = 0.3;
 
 export class TownScene extends Phaser.Scene {
   constructor() {
@@ -86,6 +100,7 @@ export class TownScene extends Phaser.Scene {
     this.ending = false;
     this.toldToGoToRoom = false;
     this.footstepSurface = 'pavement';
+    this.townsfolk = [];
     fadeIn(this);
     Audio.music(null, { fade: 2500 });
     Audio.ambience('amb_town', { fade: 2000 });
@@ -118,6 +133,7 @@ export class TownScene extends Phaser.Scene {
     // The officer: only the first time through town.
     if (!gameState.getFlag('officerNoticedTodd') && (spawn === 'from_station' || spawn === 'platform')) this.addOfficer();
 
+    if (gameState.getFlag('riddleSolved')) this.startSandbox();
     this.cine.giveControl(this.currentObjective());
     // Checkpoint: in town, on the way to the motel.
     if (spawn === 'from_station' || spawn === 'platform') {
@@ -140,7 +156,7 @@ export class TownScene extends Phaser.Scene {
     if (!flag('sequence2Complete')) return 'ch1_return_motel';
     if (!flag('askedPoliceAboutJR')) return 'ch1_go_police';
     if (!flag('riddleSolved')) return this.toldToGoToRoom ? 'ch1_go_to_room_note' : 'ch1_return_motel';
-    return null;
+    return 'ch1_free_roam';
   }
 
   // For the paper map's "you are here".
@@ -184,6 +200,7 @@ export class TownScene extends Phaser.Scene {
   // The doorways in the map (the motel office, the police station).
   canUseDoor(exit) {
     const flag = (name) => gameState.getFlag(name);
+    if (flag('riddleSolved')) return true;   // the sandbox: everywhere is open
     if (exit.name === 'motel_office') return !flag('tourOffered');   // (reception is done with by then)
     if (exit.name === 'police_station') return flag('sequence2Complete') && !flag('askedPoliceAboutJR');
     return true;
@@ -412,7 +429,8 @@ export class TownScene extends Phaser.Scene {
     await showBubble(this, officer, '...', 1100);
     await cine.wait(400);
     await cine.say('ch1_tour_final_2');
-    // No answer. Todd doesn't look round. The officer understands.
+    // No answer. Todd doesn't look round. The officer understands. (So does PULSE.)
+    PulseWorld.observe("Todd didn't answer Hayes", { actor: 'player', act: 'ignored_kind_words', target: 'hayes', place: 'street', tags: [] }, ['hayes']);
     await cine.wait(1800);
     await showBubble(this, officer, '...', 1100);
     await cine.wait(1200);
@@ -430,6 +448,7 @@ export class TownScene extends Phaser.Scene {
     this.tour = null;
     this.edgeArrow?.clear();
     gameState.setFlag('tourDone');
+    PulseWorld.record('hayes', { type: 'shared_activity', activity: 'walk', enjoyment: 40 });   // (the tour, for PULSE: a walk together)
     await cine.wait(600);
     cine.giveControl('ch1_return_motel');
     // Checkpoint: outside the sheriff's office, on the way back.
@@ -495,6 +514,7 @@ export class TownScene extends Phaser.Scene {
   async playNextDay() {
     const cine = this.cine;
     cine.takeControl({ bars: false });
+    if (!gameState.getFlag('seq3Started')) GameClock.skipToHour(9);   // (once: not again on Continue)
     gameState.setFlag('seq3Started');
     Sfx.doorClose();
     await showCaption(this, 'The next day');
@@ -569,6 +589,102 @@ export class TownScene extends Phaser.Scene {
     cine.ui.showSaving();
   }
 
+  // ---------------------------------------------------------------------------
+  // The sandbox: townsfolk with PULSE minds
+  // ---------------------------------------------------------------------------
+
+  startSandbox() {
+    this.finder = new PathFinder(this, this.room);
+    for (const person of PulseWorld.ensureTownsfolk()) {
+      const at = this.randomSpot(FAR_FROM_TODD);
+      if (!at) continue;
+      const npc = new NPC(this, at.x, at.y, person.sheet, { facing: 'down', speed: Phaser.Math.Between(...WANDER_SPEED) });
+      npc.person = person;
+      npc.blocker = this.todd;
+      this.physics.add.collider(this.todd, npc);
+      this.cine.interactions.add({
+        getRect: () => npc.getInteractRect(),
+        getPromptY: () => npc.y - 38,
+        priority: 1,
+        isAvailable: () => npc.active && !npc.chatting,
+        onInteract: () => this.talkToTownsperson(npc),
+      });
+      this.townsfolk.push(npc);
+      this.time.delayedCall(Phaser.Math.Between(0, 3000), () => this.wander(npc));
+    }
+  }
+
+  // A free spot on the map that Todd could walk to (so not inside a building).
+  randomSpot(awayFromTodd = 0) {
+    const f = this.finder;
+    for (let tries = 0; tries < 40; tries++) {
+      const c = Phaser.Math.Between(0, f.cols - 1), r = Phaser.Math.Between(0, f.rows - 1);
+      if (!f.isFree(c, r)) continue;
+      const spot = { x: c * 8 + 4, y: r * 8 + 7 };
+      if (Phaser.Math.Distance.Between(spot.x, spot.y, this.todd.x, this.todd.y) < awayFromTodd) continue;
+      if (f.find({ x: this.todd.x, y: this.todd.y }, spot)) return spot;
+    }
+    return null;
+  }
+
+  // Off somewhere else, a rest, and again.
+  async wander(npc) {
+    if (!npc.active || npc.talking || npc.chatting) return;
+    const to = this.randomSpot();
+    const route = to && this.finder.find({ x: npc.x, y: npc.y }, to);
+    if (route) await npc.walkPath(route);
+    if (!npc.active || npc.talking || npc.chatting) return;   // (stopped to talk: they carry on afterwards)
+    this.time.delayedCall(Phaser.Math.Between(...WANDER_PAUSE_MS), () => this.wander(npc));
+  }
+
+  // Two townsfolk passing close: sometimes they stop and have a word. (Only
+  // for show: what PULSE has them pass on to each other is in the inspector.)
+  checkTownsfolkChats() {
+    for (let i = 0; i < this.townsfolk.length; i++) {
+      for (let j = i + 1; j < this.townsfolk.length; j++) {
+        const a = this.townsfolk[i], b = this.townsfolk[j];
+        if (a.chatting || b.chatting || a.talking || b.talking) continue;
+        const near = Phaser.Math.Distance.Between(a.x, a.y, b.x, b.y) < CHAT_NEAR;
+        const pairKey = `${a.person.id}|${b.person.id}`;
+        if (!near) { this.lastPairs?.delete(pairKey); continue; }
+        this.lastPairs ??= new Set();
+        if (this.lastPairs.has(pairKey)) continue;   // (one roll per meeting)
+        this.lastPairs.add(pairKey);
+        if (Math.random() < CHAT_CHANCE) this.townsfolkChat(a, b);
+      }
+    }
+  }
+
+  async townsfolkChat(a, b) {
+    for (const npc of [a, b]) { npc.chatting = true; npc.stopWalking(); }
+    a.faceTowards(b); b.faceTowards(a);
+    showBubble(this, a, '...', 1400);
+    await this.cine.wait(1600);
+    showBubble(this, b, '...', 1400);
+    await this.cine.wait(1600);
+    for (const npc of [a, b]) { npc.chatting = false; this.wander(npc); }
+  }
+
+  talkToTownsperson(npc) {
+    npc.talking = true;
+    npc.stopWalking();
+    npc.faceTowards(this.todd);
+    this.todd.faceTowards(npc.x, npc.y);
+    // Who else is close enough to see how Todd treats them.
+    const nearby = this.townsfolk.filter((other) => other !== npc && other.active)
+      .map((other) => ({ id: other.person.id, distance: Phaser.Math.Distance.Between(other.x, other.y, this.todd.x, this.todd.y) }))
+      .filter((w) => w.distance < SEES_FROM);
+    openPulseTalk(this, npc.person.id, {
+      nearby,
+      onClose: () => {
+        npc.talking = false;
+        this.time.delayedCall(800, () => this.wander(npc));
+        // Talking moves PULSE on: keep it (and the townsfolk) in the save.
+        saveGame({ scene: 'TownScene', spawn: 'from_room_3' });
+      },
+    });
+  }
+
   // Is Todd on the motel forecourt?
   atMotel() {
     const z = this.motelGrounds;
@@ -579,6 +695,7 @@ export class TownScene extends Phaser.Scene {
     this.cine.update(time);
     if (this.officerState === 'walking') this.watchOfficer();
     if (this.tour) this.updateTour(delta);
+    if (this.townsfolk.length) this.checkTownsfolkChats();
     if (!this.cine.inControl || this.ending || this.cine.ui.isBusy()) return;
     // Back at the motel.
     if (this.atMotel()) {

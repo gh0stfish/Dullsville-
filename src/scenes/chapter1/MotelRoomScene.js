@@ -14,7 +14,8 @@
 //   spawn 'door'      coming in from town
 //   spawn 'morning'   the next morning (also Continue)
 //   spawn 'end'       (older saves: the end of sequence 2 used to be here)
-//   spawn 'seq3_end'  Continue after sequence 3: the end card again
+//   spawn 'seq3_end'  Continue after sequence 3: the end card again, then on
+//   spawn 'free'      after the end card: the sandbox (free roam, PULSE townsfolk)
 //
 // Which part plays comes from the story flags, so every Continue lands in
 // the right one.
@@ -38,6 +39,7 @@ import { NPC } from '../../objects/NPC.js';
 import { showBubble } from '../../ui/Bubble.js';
 import { showCaption } from '../../ui/Caption.js';
 import { showEndCard } from '../../ui/EndCard.js';
+import { GameClock } from '../../systems/GameClock.js';
 import { openRiddle } from './RiddleScene.js';
 
 // The things to look at in the room (map interactables), and how many he
@@ -87,6 +89,7 @@ export class MotelRoomScene extends Phaser.Scene {
     this.addDoor();
 
     const flag = (name) => gameState.getFlag(name);
+    if (flag('riddleSolved') && data.spawn === 'free') { this.playSandbox(); return; }
     if (flag('riddleSolved')) { this.playEnd('The First Lead'); return; }
     if (flag('hasStrangerNote')) { this.playBackWithNote(); return; }
     if (flag('officerVisited') && !flag('tourOffered')) { this.playMorning(); return; }
@@ -181,7 +184,8 @@ export class MotelRoomScene extends Phaser.Scene {
     await cine.say('ch1_officer_door');
     await cine.wait(500);
     await cine.say('ch1_officer_after');
-    // The night passes. Checkpoint: the next morning.
+    // The night passes (PULSE's clock too). Checkpoint: the next morning.
+    GameClock.skipToHour(8);
     saveGame({ scene: 'MotelRoomScene', spawn: 'morning' });
     cine.ui.showSaving();
     await cine.wait(900);
@@ -274,14 +278,30 @@ export class MotelRoomScene extends Phaser.Scene {
     cine.ui.showSaving();
     gameState.setObjective(null);
     await cine.wait(1600);
-    showEndCard(this, cine, 'The First Lead');
+    showEndCard(this, cine, 'The First Lead', { next: () => this.toSandbox() });
   }
 
   // Continue after the end: the room, then the card.
   async playEnd(title) {
     if (gameState.getFlag('hasStrangerNote')) this.addNote();
     await this.cine.wait(1800);
-    showEndCard(this, this.cine, title);
+    showEndCard(this, this.cine, title, { next: () => this.toSandbox() });
+  }
+
+  // ---------------------------------------------------------------------------
+  // After the story so far: the sandbox. Dullsville is open to walk around,
+  // with townsfolk to meet, each run by a random PULSE personality (TownScene).
+  // ---------------------------------------------------------------------------
+
+  toSandbox() {
+    saveGame({ scene: 'MotelRoomScene', spawn: 'free' });
+    this.scene.start('MotelRoomScene', { spawn: 'free' });
+  }
+
+  playSandbox() {
+    this.mode = 'free';
+    if (gameState.getFlag('hasStrangerNote')) this.addNote();
+    this.cine.giveControl('ch1_free_roam');
   }
 
   // ---------------------------------------------------------------------------

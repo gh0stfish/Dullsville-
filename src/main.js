@@ -28,6 +28,8 @@ import { TitleRevealScene } from './scenes/TitleRevealScene.js';
 import { IntroScene } from './scenes/IntroScene.js';
 import { UIScene } from './scenes/UIScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
+import { PulseTalkScene } from './scenes/PulseTalkScene.js';
+import { PulseInspectorScene } from './scenes/PulseInspectorScene.js';
 // Chapter 1, sequence 1: the train.
 import { TrainExteriorScene } from './scenes/chapter1/TrainExteriorScene.js';
 import { TrainInteriorScene } from './scenes/chapter1/TrainInteriorScene.js';
@@ -72,7 +74,7 @@ const config = {
     TestRoomScene, StoreScene, CCTVScene, FootageScene, StreetScene, ApartmentScene, NotebookScene, TicketScene, TitleRevealScene, IntroScene,
     TrainExteriorScene, TrainInteriorScene, FlashbackScene, DreamScene,
     TownScene, MotelScene, MotelRoomScene, PoliceStationScene, BreakerPanelScene, RiddleScene, TownMapScene, StandingScene,
-    UIScene, PauseScene,
+    UIScene, PauseScene, PulseTalkScene, PulseInspectorScene,
   ],
 };
 
