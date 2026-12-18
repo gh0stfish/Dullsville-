@@ -34,6 +34,7 @@ this was added can still be up to 10 minutes old, once.
 | N / Tab | Open or close the notebook |
 | M | Open or close the town map (chapter 1, once Todd has it) |
 | ` (backquote) or F2 | Debug overlay |
+| F9 | PULSE inspector (see "PULSE testing ground") |
 
 ### Phones and tablets
 
@@ -337,6 +338,45 @@ anything; a wrong hunch costs very little, a wrong certainty costs more.
   `askedPoliceAboutJR`, `metStranger`, `hasStrangerNote`, `standingIntroduced`, `riddleSolved`.
 - New art (generated): the desk sergeant and the man outside the station (sprites and portraits), the police
   station (`tools/art/police.mjs`, map `tools/art/policeMap.mjs`), the man's car seen from behind.
+
+## PULSE testing ground
+
+This version of Dullsville is also where [PULSE](https://github.com/gh0stfish/PULSE)
+gets tested in a real game. PULSE is the NPC brain library: it decides how
+each NPC feels about Todd, what they remember, what they believe and say, and
+whom they tell. The game reports what happened and shows what PULSE decided.
+
+- **The library** is copied into `lib/pulse/` (`lib/pulse/VERSION.txt` says
+  which PULSE commit). To update it to the latest PULSE on GitHub, run
+  `npm run pulse`; to copy it from a local checkout, run `npm run pulse -- ../PULSE`.
+  The import map in `index.html` maps `pulse` to it.
+- **The game clock** (`src/systems/GameClock.js`): PULSE runs on game hours.
+  One game day lasts 45 real minutes, and the clock only runs while you're
+  playing. The story's overnight jumps move it on. PULSE ticks once a game hour.
+- **The NPCs** (`src/data/pulseWorld.js`): Officer Hayes, the receptionist and
+  the sergeant, each with a PULSE personality preset, plus how they know each
+  other, Dullsville's world card and its own actions. All of PULSE's state
+  is saved with the game.
+- **Story moments feed PULSE**: getting the motel power back on (the
+  receptionist sees it), asking about JR's case (the sergeant and Hayes
+  hear), not answering Hayes at the end of the tour, and the tour itself.
+- **The sandbox** opens after the riddle. Once the end card has shown,
+  Dullsville is open to walk around, with every door working. Eight townsfolk
+  wander the streets, each with a random PULSE personality rolled the first
+  time the sandbox opens and kept in the save (`src/data/townsfolk.js`). Each
+  knows a couple of the others, so gossip can spread. Townsfolk standing
+  nearby see whether Todd is nice to someone or teases them. In the sandbox,
+  Hayes, the sergeant and the receptionist talk through PULSE too.
+- **Talking** (walk up to someone and press E): quick interactions (hello,
+  a compliment, teasing...) and *Talk about...*, PULSE's conversations with
+  answers to choose from.
+- **The PULSE inspector** (F9, or Pause -> PULSE inspector): for each NPC,
+  their personality, opinion of Todd, mood, beliefs, intentions, memories and
+  the latest PULSE log. Left/Right picks an NPC, Up/Down scrolls.
+
+PULSE's lines can contain emoji and curly quotes, which the pixel font can't
+draw. They are swapped for plain characters or dropped, and the inspector's
+log notes when that happens.
 
 ## Maps (Tiled)
 

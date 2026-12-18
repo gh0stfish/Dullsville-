@@ -82,6 +82,7 @@ class GameState extends Phaser.Events.EventEmitter {
     this.notebook = [];      // notebook entry ids, in the order they were found (milestone 9)
     this.objective = null;   // current objective id from src/data/objectives.json, or null
     this.standing = freshStanding();   // Detective Standing (see src/systems/DetectiveStanding.js)
+    for (const part of Object.values(this.saveParts ?? {})) part.reset();
     this.emit('changed');
   }
 
@@ -125,6 +126,10 @@ class GameState extends Phaser.Events.EventEmitter {
     this.examined = { ...(data.examined ?? {}) };
     this.notebook = [...(data.notebook ?? [])];
     this.standing = readStanding(data.standing);   // (saves from before sequence 3 have none: a fresh one)
+    // Other systems' saved data (older saves have none: each part starts fresh).
+    for (const [name, part] of Object.entries(this.saveParts ?? {})) {
+      if (data[name] !== undefined) part.load(data[name]);
+    }
     this.emit('changed');
   }
 
@@ -139,7 +144,18 @@ class GameState extends Phaser.Events.EventEmitter {
       examined: { ...this.examined },
       notebook: [...this.notebook],
       standing: { score: this.standing.score, history: this.standing.history.map((h) => ({ ...h })), hints: { ...this.standing.hints } },
+      ...Object.fromEntries(Object.entries(this.saveParts ?? {}).map(([name, part]) => [name, part.save()])),
     };
+  }
+
+  // Lets another system keep its own data in the save, without this file
+  // having to know about it (and without the two files importing each other):
+  //   gameState.addSavePart('clock', { save: () => data, load: (data) => {...}, reset: () => {...} });
+  // reset() runs for a new game and before a save is loaded; load() only if
+  // the save has that part.
+  addSavePart(name, part) {
+    this.saveParts = { ...(this.saveParts ?? {}), [name]: part };
+    part.reset();
   }
 }
 

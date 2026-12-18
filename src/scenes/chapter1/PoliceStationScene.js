@@ -20,6 +20,8 @@ import { addNotebookEntry } from '../../systems/Notebook.js';
 import { fadeIn } from '../../systems/SceneTransition.js';
 import { Player } from '../../objects/Player.js';
 import { NPC } from '../../objects/NPC.js';
+import { PulseWorld } from '../../systems/PulseWorld.js';
+import { openPulseTalk } from '../PulseTalkScene.js';
 
 export class PoliceStationScene extends Phaser.Scene {
   constructor() {
@@ -70,12 +72,18 @@ export class PoliceStationScene extends Phaser.Scene {
     // The counter: talk to the sergeant across it.
     this.cine.interactions.add({
       x: at.x - 18, y: at.y - 26, width: 36, height: 16, promptY: this.sergeant.y - 40, priority: 1,
-      onInteract: () => (gameState.getFlag('askedPoliceAboutJR') ? this.talk(this.sergeant, 'ch1_police_again') : this.askAboutJR()),
+      onInteract: () => {
+        if (gameState.getFlag('riddleSolved')) return openPulseTalk(this, 'sergeant');   // (the sandbox: PULSE)
+        return gameState.getFlag('askedPoliceAboutJR') ? this.talk(this.sergeant, 'ch1_police_again') : this.askAboutJR();
+      },
     });
     this.cine.interactions.add({
       getRect: () => this.hayes.getInteractRect(),
       getPromptY: () => this.hayes.y - 40,
-      onInteract: () => this.talk(this.hayes, gameState.getFlag('askedPoliceAboutJR') ? 'ch1_police_hayes_again' : 'ch1_police_hayes_before'),
+      onInteract: () => {
+        if (gameState.getFlag('riddleSolved')) return openPulseTalk(this, 'hayes');
+        return this.talk(this.hayes, gameState.getFlag('askedPoliceAboutJR') ? 'ch1_police_hayes_again' : 'ch1_police_hayes_before');
+      },
     });
   }
 
@@ -100,6 +108,8 @@ export class PoliceStationScene extends Phaser.Scene {
     await cine.say('ch1_police_ask');
     gameState.setFlag('askedPoliceAboutJR');
     addNotebookEntry(this, 'police_jr');
+    // PULSE: the sergeant, and Hayes a few steps away, hear him ask.
+    PulseWorld.observe('Todd asked about the closed JR case', { actor: 'player', act: 'asked_about_closed_case', place: 'the station', tags: [] }, ['sergeant', { id: 'hayes', distance: 4 }]);
     await cine.wait(400);
     // Hayes has been listening.
     this.hayes.faceTowards(this.todd);
